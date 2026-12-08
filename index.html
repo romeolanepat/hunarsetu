@@ -381,7 +381,7 @@ slot:{en:{weekday_eve:"Weekday evenings",weekend_morn:"Weekend mornings",weekend
 /*I18N-END*/
 
 const S={lang:"en",photo:null,analysis:null,token:null,text:"",aLang:"en",source:"",note:"",model:"",photoUsed:"none",nlp:null,skillBy:"",agrees:false,
-  blocked:null,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",repairedDone:false,answer:"",
+  blocked:null,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",statusKey:"",repairedDone:false,answer:"",
   profiles:[],stats:null,repaired:0,busy:false,aiOn:false,models:[],loading:""};
 
 const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==="function"?v(...a):(v===undefined?k:v)};
@@ -423,7 +423,7 @@ function applyStatic(){
   $("mic").textContent=listening?t("mic_stop"):t("mic");$("mic").classList.toggle("rec",!!listening);
   $("analyze").textContent=S.busy==="analyze"?t("analysing"):t("analyze");
   $("photo-remove").textContent=t("photo_remove");
-  if(!SR)$("voice-status").textContent=t("v_na");
+  if(S.statusKey)$("voice-status").textContent=t(S.statusKey);
   $("counter").textContent=S.repaired;
   $("samples").replaceChildren(...EXAMPLES.map(k=>el("button",{type:"button",class:"chip btnlike",onclick:()=>{$("problem").value=t(k);$("problem").focus()}},t(k))));
   $("ai-dot").className="dot "+(STATIC?"":S.aiOn?"on":"off");
@@ -538,6 +538,9 @@ function renderChart(){
 }
 function renderAll(){applyStatic();renderProgress();renderResult();renderHelpers();renderPlan();renderChart()}
 
+/* ---------- status line (stored as a key so it re-translates) ---------- */
+function setStatus(key,err){S.statusKey=key||"";const e=$("voice-status");e.textContent=key?t(key):"";e.classList.toggle("err",!!err)}
+
 /* ---------- photo ---------- */
 function setThumb(){
   $("thumb").hidden=!S.photo;if(!S.photo)return;
@@ -557,19 +560,20 @@ async function compress(file){
   return{dataUrl:out,b64,mime:"image/jpeg",kb:Math.round(b64.length*0.75/1024)};
 }
 async function onPhoto(file){
-  const vs=$("voice-status");vs.classList.remove("err");
-  if(!file)return;
-  if(!/^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type)||file.size>25*1024*1024){vs.textContent=file.size>25*1024*1024?t("photo_big"):t("photo_bad");vs.classList.add("err");$("photo").value="";return}
-  try{S.photo=await compress(file);vs.textContent="";setThumb()}catch(e){S.photo=null;setThumb();vs.textContent=e.message==="big"?t("photo_big"):t("photo_bad");vs.classList.add("err")}
+  if(!file)return;setStatus("");
+  const tooBig=file.size>25*1024*1024;
+  if(!/^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type)||tooBig){setStatus(tooBig?"photo_big":"photo_bad",true);$("photo").value="";return}
+  try{S.photo=await compress(file);setThumb()}catch(e){S.photo=null;setThumb();setStatus(e.message==="big"?"photo_big":"photo_bad",true)}
   $("photo").value="";
 }
-function clearPhoto(){S.photo=null;setThumb()}
+function clearPhoto(){S.photo=null;setThumb();setStatus("")}
 
 /* ---------- actions ---------- */
 const me=()=>({teach:$("teach").value,area:$("area").value,free:$("free").value,lang:S.lang});
 async function doAnalyze(){
-  const text=$("problem").value.trim();const vs=$("voice-status");vs.classList.remove("err");
-  if(!text){vs.textContent=t("v_empty");vs.classList.add("err");$("problem").focus();return}
+  const text=$("problem").value.trim();
+  if(!text){setStatus("v_empty",true);$("problem").focus();return}
+  setStatus("");
   await runAnalysis(text,false);
 }
 const retryAnalysis=()=>runAnalysis(S.text||$("problem").value.trim(),true);
@@ -633,15 +637,15 @@ async function setLang(l){
 /* ---------- voice (Web Speech API) ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recog=null,listening=false;
 function toggleMic(){
-  const vs=$("voice-status");vs.classList.remove("err");
-  if(!SR){vs.textContent=t("v_na");vs.classList.add("err");return}
+  if(!SR){setStatus("v_na",true);return}
   if(listening){recog.stop();return}
+  setStatus("");
   recog=new SR();recog.lang=S.lang==="hi"?"hi-IN":"en-IN";recog.interimResults=true;recog.continuous=false;
   const base=$("problem").value.trim();
   recog.onresult=ev=>{let s="";for(const r of ev.results)s+=r[0].transcript;$("problem").value=(base?base+" ":"")+s};
-  recog.onerror=()=>{vs.textContent=t("v_err");vs.classList.add("err")};
-  recog.onend=()=>{listening=false;if(vs.textContent===t("v_listening"))vs.textContent="";$("mic").textContent=t("mic");$("mic").classList.remove("rec")};
-  try{recog.start();listening=true;vs.textContent=t("v_listening");$("mic").textContent=t("mic_stop");$("mic").classList.add("rec")}catch(e){vs.textContent=t("v_err");vs.classList.add("err")}
+  recog.onerror=()=>setStatus("v_err",true);
+  recog.onend=()=>{listening=false;if(S.statusKey==="v_listening")setStatus("");$("mic").textContent=t("mic");$("mic").classList.remove("rec")};
+  try{recog.start();listening=true;setStatus("v_listening");$("mic").textContent=t("mic_stop");$("mic").classList.add("rec")}catch(e){setStatus("v_err",true)}
 }
 
 /* ---------- join form ---------- */
@@ -788,7 +792,7 @@ const drop=$("drop");
 ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
 drop.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)onPhoto(f)});
 ["teach","area","free"].forEach(id=>$(id).addEventListener("change",()=>{S.plan=null;if(S.analysis)doMatch()}));
-if(!SR){$("mic").disabled=true}
+if(!SR){$("mic").disabled=true;setStatus("v_na",true)}
 applyStatic();renderProgress();loadProfiles();
 </script>
 </body>

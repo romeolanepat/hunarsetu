@@ -10,11 +10,21 @@ AI turns a broken item into a safe, two-person repair-and-learn plan, so less ge
 3. Double-click `run.bat`. It starts the server on `127.0.0.1:8000` and opens Chrome once the server is listening.
 4. Tests (no key or internet needed): `python test_app.py`
 
+## How the app works (user flow)
+1. Pick language (English / हिन्दी), the skill you can teach, your area and free time.
+2. Describe the problem by **typing or speaking** (Hindi, English or Hinglish; voice uses the browser's Web Speech API and the transcript stays editable). A **photo from your device is optional**; it is shrunk in the browser and sent with the text so the AI can look at the item. A typed or spoken description is always required.
+3. **Analysis:** Gemini reads text + photo and returns item, problem, skill (from a fixed list), up to 3 likely causes with confidence, a follow-up question and a risk flag. A local **NLP step** (language/script detection plus keyword extraction against a skill lexicon) runs on every request, is shown to the user, cross-checks the AI's skill and fills it in when the AI is unsure.
+4. **Safety check** (fixed code rules, see below).
+5. **Top 3 helpers** from 80 demo profiles, scored by code, with reasons.
+6. **Joint plan** (max 5 steps: who does what, what each gains), then "We repaired it!" updates the session counter.
+
+**Keeping the AI on:** the server retries busy/overloaded replies (429/5xx), then falls over to the next model in `GEMINI_FALLBACK_MODELS`, within a ~75 s budget. If everything fails, the page says so, offers a **"Try AI again"** button and uses keyword rules labelled "not AI". The header chip shows whether a key is configured.
+
 No key? The app still works with simple keyword rules and a template plan, clearly labelled **"not AI"**. The key stays on the server and is never sent to the browser. `.env` is in `.gitignore`.
 
 ## Static demo mode (GitHub Pages)
 GitHub Pages serves files only, so there is no Python server there. When `index.html` cannot reach `api/profiles`, it switches itself to a **static demo mode** and answers everything inside the browser:
-- Same safety rules, matching, chart, join form and counter, and a visible banner saying so.
+- Same safety rules, NLP keyword check, matching, chart, join form and counter, and a visible banner saying so. Photos can be attached but are **not analysed** (nothing leaves the browser).
 - **No AI**: results come from keyword rules and the template plan, labelled "not AI". Nothing typed leaves the browser, and no API key is involved.
 - The rules and templates live once in `data/rules.json`, used by both `server.py` and the browser, and `test_app.py` checks (with Node, if installed) that the JavaScript gives the same safety answers as Python.
 - To publish: repo Settings → Pages → Deploy from a branch → choose the branch and `/ (root)` → Save. The site appears at `https://<user>.github.io/hunarsetu/`.
@@ -34,14 +44,14 @@ For real AI answers, run the app locally with `run.bat` (or host `server.py` som
 - The AI's own reply is re-checked (item, problem, causes) and a `serious` risk flag blocks too. Ordinary hand-tool repairs are not serious risks.
 - AI-written plans are checked against a narrower danger list (so "switch roles" or "iron the patch" pass); an unsafe or invalid plan is replaced by a template plan.
 - `/api/match` and `/api/plan` accept only the server-signed analysis (HMAC), and re-run safety themselves.
-- User text is sent to the AI inside delimiters as data, never as instructions. All AI/user text is inserted with `textContent` (no `innerHTML`). Server binds to `127.0.0.1` only and checks Host/Origin.
+- Photos are validated (type, magic bytes, size) and sent to the AI only from the server; anything the AI reports seeing in the photo goes through the same safety rules. User text is sent to the AI inside delimiters as data, never as instructions. All AI/user text is inserted with `textContent` (no `innerHTML`). Server binds to `127.0.0.1` only and checks Host/Origin.
 
 ## Matching (code, not AI)
 Only people who offer the needed skill are listed. Score: skill 40, they need what I teach 25, same area 15, shared language 10, same free time 10. Shown with reasons and labelled two-way swap or one-way help. Ties go to the most recently joined profile.
 
 ## Data and ethics
-- 30 made-up profiles, each marked "(demo)". No phone numbers or addresses. "Join" adds a profile only in server memory for the running session.
-- Users are told not to enter personal details and that their text goes to an AI service (Google Gemini).
+- 80 made-up profiles, each marked "(demo)", spread over 5 areas, 3 time slots and both languages; every real skill has at least 12 helpers, so any request gets three matches (checked by a test). No phone numbers or addresses. "Join" adds a profile only in server memory for the running session.
+- Users are told not to enter personal details and that their text and photo go to an AI service (Google Gemini). Photos are not stored by this app; they live only in the request. Advise people not to photograph faces or documents.
 - No CO2, weight or money figures are invented anywhere.
 
 ## Limits
