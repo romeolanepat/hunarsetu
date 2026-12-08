@@ -17,6 +17,7 @@ h1{margin:0;font-size:1.6rem}
 .langs button:first-child{border-radius:6px 0 0 6px}.langs button:last-child{border-radius:0 6px 6px 0;border-left:0}
 .langs button[aria-pressed=true]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:700}
 .counter{background:#163a2b;border-radius:6px;padding:4px 10px;font-size:.9rem;display:inline-block;margin-top:8px}
+.notice[hidden]{display:none}
 .notice{background:#fff3d1;border:1px solid #e9cf86;border-radius:8px;padding:10px 12px;margin:14px 0;font-size:.92rem}
 section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
 h2{margin:0 0 10px;font-size:1.2rem;color:var(--green)}
@@ -65,7 +66,8 @@ footer{padding:20px 12px;color:var(--muted);font-size:.85rem;text-align:center}
 </div></header>
 
 <main class="wrap">
-  <div class="notice" data-i="privacy"></div>
+  <div class="notice" id="privacy" data-i="privacy"></div>
+  <div class="notice" id="static-note" data-i="static_note" hidden></div>
 
   <section class="card" id="s1">
     <h2 data-i="s1"></h2>
@@ -128,6 +130,7 @@ const T={
 en:{
 title:"HunarSetu",tagline:"Before you throw it away, find the hands that can help you save it.",
 counter:"Repairs reported this session",
+static_note:"Static demo mode: no server was found, so everything runs inside your browser. No AI is used (answers come from simple keyword rules and a template plan, labelled “not AI”) and nothing you type is sent anywhere. Joined profiles and the counter reset when you reload.",note_static:"Demo mode: no AI is used here.",
 privacy:"Please do not enter personal details (real names, phone numbers, addresses). The text you type or speak is sent to an AI service (Google Gemini) for analysis. If the AI is unavailable, simple keyword rules are used and clearly labelled “not AI”. All demo profiles are made up.",
 s1:"1. About you",teach:"A skill I can teach",area:"My area",free:"My free time",none:"Nothing in particular",
 s2:"2. What is broken?",transcript:"Type or speak the problem. What we heard appears here and you can edit it:",
@@ -170,6 +173,7 @@ loading:"Working…"
 hi:{
 title:"हुनरसेतु",tagline:"फेंकने से पहले, उन हाथों को ढूँढिए जो इसे बचाने में आपकी मदद कर सकें।",
 counter:"इस सत्र में दर्ज मरम्मतें",
+static_note:"स्थिर डेमो मोड: कोई सर्वर नहीं मिला, इसलिए सब कुछ आपके ब्राउज़र में चलता है। यहाँ AI इस्तेमाल नहीं होता (जवाब साधारण कीवर्ड नियमों और तैयार योजना से आते हैं, जिन पर “AI नहीं” लिखा है) और आप जो लिखते हैं वह कहीं नहीं भेजा जाता। पेज दोबारा खोलने पर जुड़ी प्रोफ़ाइलें और गिनती मिट जाती हैं।",note_static:"डेमो मोड: यहाँ AI इस्तेमाल नहीं होता।",
 privacy:"कृपया निजी जानकारी (असली नाम, फोन नंबर, पता) न लिखें। आप जो लिखते या बोलते हैं, वह विश्लेषण के लिए एक AI सेवा (Google Gemini) को भेजा जाता है। AI न चले तो साधारण कीवर्ड नियम चलते हैं और उन पर साफ़ लिखा होता है “AI नहीं”। सभी डेमो प्रोफ़ाइल काल्पनिक हैं।",
 s1:"1. आपके बारे में",teach:"एक हुनर जो मैं सिखा सकता/सकती हूँ",area:"मेरा इलाका",free:"मेरा खाली समय",none:"कुछ खास नहीं",
 s2:"2. क्या टूटा है?",transcript:"समस्या लिखिए या बोलिए। जो हमने सुना वह यहाँ दिखेगा और आप उसे बदल सकते हैं:",
@@ -229,6 +233,7 @@ const $=id=>document.getElementById(id);
 const nameOf=p=>S.lang==="hi"?(p.name_hi||p.name):p.name;
 
 async function api(path,body){
+  if(STATIC)return staticApi(path,body);
   const r=await fetch(path,body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"http");return d}
 
@@ -258,7 +263,7 @@ function applyStatic(){
 function stale(){return S.analysis&&S.aLang!==S.lang}
 function badge(txt,cls){return el("span",{class:"badge "+(cls||"")},txt)}
 function srcBadge(src){return badge(src==="ai"?t("src_ai"):t("src_rules"),src==="ai"?"":"rules")}
-function noteText(n){return n==="no_key"?t("note_no_key"):t("note_fail")}
+function noteText(n){return n==="static"?t("note_static"):n==="no_key"?t("note_no_key"):t("note_fail")}
 
 function renderResult(){
   const box=$("result");box.replaceChildren();
@@ -343,7 +348,7 @@ async function runAnalysis(text,keep){
   const keepAnswer=keep?S.answer:"",keepSkill=keep?S.skillOverride:null;
   S.analysis=S.token=S.matches=S.plan=S.blocked=S.skillOverride=null;S.answer=keepAnswer;S.repairedDone=false;renderResult();renderHelpers();renderPlan();
   try{
-    const d=await api("/api/analyze",{text,lang:S.lang});
+    const d=await api("api/analyze",{text,lang:S.lang});
     if(d.blocked){S.blocked=d}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.text=text.slice(0,600).replace(/\s+/g," ");S.aLang=S.lang;}
   }catch(e){S.blocked=null;$("result").replaceChildren(el("section",{class:"card"},t("err_net")))}
   S.busy=false;$("analyze").disabled=false;
@@ -354,7 +359,7 @@ async function runAnalysis(text,keep){
 async function doMatch(){
   if(!S.analysis||!S.token)return;
   try{
-    const d=await api("/api/match",{analysis:S.analysis,token:S.token,text:S.text,lang:S.aLang,me:me(),skill:S.skillOverride});
+    const d=await api("api/match",{analysis:S.analysis,token:S.token,text:S.text,lang:S.aLang,me:me(),skill:S.skillOverride});
     if(d.blocked){S.blocked=d;S.matches=null}else{S.matches=d.matches;S.matchSkill=d.skill}
   }catch(e){S.matches=null}
   renderAll();
@@ -363,18 +368,21 @@ async function doPlan(id){
   if(S.busy)return;S.busy="plan";renderHelpers();
   const btns=document.querySelectorAll("#helpers .btn");btns.forEach(b=>{if(b.textContent===t("make_plan"))b.textContent=t("planning")});
   try{
-    const d=await api("/api/plan",{analysis:S.analysis,token:S.token,text:S.text,lang:S.aLang,me:me(),skill:S.skillOverride||S.matchSkill,helper_id:id,answer:S.answer.trim()});
+    const d=await api("api/plan",{analysis:S.analysis,token:S.token,text:S.text,lang:S.aLang,me:me(),skill:S.skillOverride||S.matchSkill,helper_id:id,answer:S.answer.trim()});
     if(d.blocked){S.blocked=d;S.plan=null}else{S.plan=d;S.planFor=id;S.planLang=S.lang;S.repairedDone=false}
   }catch(e){S.plan=null;$("plan").replaceChildren(el("section",{class:"card"},t("err_net")))}
   S.busy=false;renderAll();
   if(S.plan)$("plan").scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function doRepaired(){
-  try{const d=await api("/api/repaired",{});S.repaired=d.repaired;S.repairedDone=true}catch(e){}
+  try{const d=await api("api/repaired",{});S.repaired=d.repaired;S.repairedDone=true}catch(e){}
   renderAll();
 }
 async function loadProfiles(){
-  try{const d=await api("/api/profiles");S.profiles=d.profiles;S.stats=d.stats;S.repaired=d.repaired}catch(e){}
+  let d=null;
+  try{d=await api("api/profiles");if(!d||!Array.isArray(d.profiles))d=null}catch(e){d=null}
+  if(!d){try{await enableStatic();d=await api("api/profiles")}catch(e){d=null}}
+  if(d){S.profiles=d.profiles;S.stats=d.stats;S.repaired=d.repaired}
   renderAll();
 }
 async function setLang(l){
@@ -405,9 +413,123 @@ async function doJoin(ev){
   const vals=n=>[...document.querySelectorAll(`#join input[name=${n}]:checked`)].map(i=>i.value);
   const body={name:$("j-name").value,level:$("j-level").value,area:$("j-area").value,offers:vals("offers"),needs:vals("needs"),languages:vals("langs"),available:vals("slots")};
   const msg=$("join-msg");
-  try{const d=await api("/api/join",body);S.profiles=d.profiles;S.stats=d.stats;msg.textContent=t("j_ok");$("join").reset();await doMatch();}
+  try{const d=await api("api/join",body);S.profiles=d.profiles;S.stats=d.stats;msg.textContent=t("j_ok");$("join").reset();await doMatch();}
   catch(e){msg.textContent=t("j_err")}
   renderAll();
+}
+
+
+/*ENGINE-START*/
+/* Static demo engine: a port of the safety rules, matching and template plan in server.py.
+   All rule data comes from data/rules.json, the same file the Python server uses. No AI here. */
+function makeEngine(DATA){
+  const DEVA="\\u0900-\\u097F";
+  const norm=s=>(s||"").normalize("NFC").replace(/[​-‍﻿]/g,"").replace(/़/g,"").replace(/ँ/g,"ं").toLowerCase();
+  const esc=w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const hasDeva=t=>new RegExp("["+DEVA+"]").test(t);
+  function compile(terms){
+    return new RegExp(terms.map(t=>{t=norm(t);
+      if(hasDeva(t))return `(?<![${DEVA}])${t.split(/\s+/).map(esc).join("\\s+")}(?![${DEVA}])`;
+      return `(?<![a-z0-9])(?:${t})(?![a-z0-9])`}).join("|"));
+  }
+  const RULE_RE=Object.fromEntries(Object.entries(DATA.rules).map(([k,v])=>[k,compile(v)]));
+  const PLAN_RE=compile(DATA.plan_danger);
+  const KW_RE=Object.fromEntries(Object.entries(DATA.kw).map(([k,ws])=>[k,new RegExp(ws.map(w=>{w=norm(w);
+      return hasDeva(w)?`(?<![${DEVA}])${w}`:`(?<![a-z0-9])(?:${w})`}).join("|"),"g")]));
+  const SK=["tailoring","carpentry","cycle repair","phone basics","composting","gardening","plumbing","electrical"];
+  const AREAS=["a1","a2","a3","a4","a5"],SLOTS=["weekday_eve","weekend_morn","weekend_eve"],LEVELS=["beginner","intermediate","expert"],LG=["hi","en"];
+  const emergency=new Set(DATA.emergency);
+  const safetyCheck=text=>{const t=norm(text);return Object.keys(RULE_RE).filter(k=>RULE_RE[k].test(t)).sort()};
+  const planDanger=text=>PLAN_RE.test(norm(text));
+  const blockInfo=cats=>{cats=[...new Set(cats)].sort();return{blocked:true,categories:cats,emergency:cats.some(c=>emergency.has(c))}};
+  function cleanText(x,n){if(typeof x!=="string")throw new Error("text");x=x.replace(/[\x00-\x08\x0b-\x1f\x7f]/g," ").replace(/\s+/g," ").trim();if(!x)throw new Error("empty");return x.slice(0,n)}
+  function ruleAnalysis(text,lang){
+    const t=norm(text);let best="unknown",n=0;
+    for(const[s,rx]of Object.entries(KW_RE)){const c=(t.match(rx)||[]).length;if(c>n){best=s;n=c}}
+    const i=lang==="en"?0:1;
+    return{item:DATA.item[best][i],problem:text.trim().slice(0,220),skill_needed:best,
+      causes:DATA.causes[best][i].map(x=>({text:x,confidence:"low"})),follow_up:DATA.follow[lang],ai_risk:best!=="unknown"?"low":"none"};
+  }
+  function analysisBlock(a){
+    const c=new Set(safetyCheck(a.item+" . "+a.problem));
+    if(a.ai_risk==="serious")c.add("injury");
+    if(a.skill_needed==="electrical")c.add("electric");
+    if(a.causes.some(x=>planDanger(x.text))||planDanger(a.follow_up))c.add("ai_text");
+    return c;
+  }
+  function analyze(text,lang){
+    text=cleanText(text,600);
+    const cats=safetyCheck(text);if(cats.length)return blockInfo(cats);
+    const a=ruleAnalysis(text,lang);const c=analysisBlock(a);if(c.size)return blockInfo([...c]);
+    return{blocked:false,analysis:a,source:"rules",note:"static",token:"static"};
+  }
+  function score(p,skill,me){
+    if(!p.offers.includes(skill))return null;
+    let s=40;const reasons=["skill"];const two=me.teach!=="none"&&p.needs.includes(me.teach);
+    if(two){s+=25;reasons.push("needs_mine")}
+    if(p.area===me.area){s+=15;reasons.push("area")}
+    if(p.languages.includes(me.lang)){s+=10;reasons.push("language")}
+    if(p.available.includes(me.free)){s+=10;reasons.push("time")}
+    return{score:s,reasons,type:two?"two_way":"one_way"};
+  }
+  function topMatches(skill,me,profiles,n=3){
+    const rows=[];for(const p of profiles){const r=score(p,skill,me);if(r)rows.push({p,r,seq:p.seq||0})}
+    rows.sort((a,b)=>b.r.score-a.r.score||b.seq-a.seq);
+    return rows.slice(0,n).map(x=>({...x.r,profile:x.p}));
+  }
+  function validateMe(me){
+    if(!me||![...SK,"none"].includes(me.teach)||!AREAS.includes(me.area)||!SLOTS.includes(me.free)||!LG.includes(me.lang))throw new Error("me");
+    return me;
+  }
+  function validateJoin(d){
+    const name=cleanText(d.name,30);
+    if(name.length<2||/\d{5,}|@|https?:|www\./.test(name))throw new Error("name");
+    const pick=(key,allowed,min)=>{const v=d[key];if(!Array.isArray(v)||new Set(v).size<min||v.some(x=>!allowed.includes(x)))throw new Error(key);return allowed.filter(x=>v.includes(x))};
+    const offers=pick("offers",SK,1),needs=pick("needs",SK,0);
+    if(!LEVELS.includes(d.level)||!AREAS.includes(d.area))throw new Error("level/area");
+    return{name,name_hi:name,offers,needs,level:d.level,area:d.area,languages:pick("languages",LG,1),available:pick("available",SLOTS,1),joined:true};
+  }
+  function templatePlan(a,skill,two,teach,lang){
+    const i=lang==="en"?0:1,tpl=DATA.plan_tpl[lang];
+    const rep={"{item}":a.item,"{skill}":DATA.skill_name[skill][i],"{teach}":DATA.skill_name[teach]?DATA.skill_name[teach][i]:""};
+    const fill=s=>Object.entries(rep).reduce((x,[k,v])=>x.split(k).join(v),s);
+    const steps=tpl.steps.map(([w,t])=>({who:w,action:fill(t)}));
+    steps.push({who:"both",action:fill(two?tpl.swap:tpl.noswap)});
+    return{steps,gain_me:fill(tpl.gain_me),gain_helper:fill(two?tpl.gain_h_swap:tpl.gain_h)};
+  }
+  function stats(ps){const o={},n={};SK.forEach(s=>{o[s]=0;n[s]=0});ps.forEach(p=>{p.offers.forEach(s=>o[s]++);p.needs.forEach(s=>n[s]++)});return{offering:o,needing:n}}
+  return{norm,safetyCheck,planDanger,blockInfo,ruleAnalysis,analysisBlock,analyze,score,topMatches,validateMe,validateJoin,templatePlan,stats,cleanText,SK};
+}
+/*ENGINE-END*/
+
+/* ---------- static demo mode: the same API, answered in the browser ---------- */
+let STATIC=false,ENG=null,DEMO=[],JOINED=[],REPAIRED=0;
+function allProfiles(){return DEMO.concat(JOINED)}
+function staticApi(path,d){
+  const E=ENG;
+  const verified=()=>{
+    const cats=new Set(E.safetyCheck(d.text||""));E.analysisBlock(d.analysis).forEach(c=>cats.add(c));
+    return cats.size?E.blockInfo([...cats]):null};
+  if(path==="api/profiles"){const ps=allProfiles();return{profiles:ps,stats:E.stats(ps),repaired:REPAIRED,ai_configured:false}}
+  if(path==="api/analyze"){if(!LANGS.includes(d.lang))throw new Error("lang");return E.analyze(d.text,d.lang)}
+  if(path==="api/repaired"){REPAIRED++;return{repaired:REPAIRED}}
+  if(path==="api/join"){if(JOINED.length>=50)throw new Error("limit");const p=E.validateJoin(d);p.id="j"+String(JOINED.length+1).padStart(2,"0");p.seq=JOINED.length+1;JOINED.push(p);const ps=allProfiles();return{profile:p,profiles:ps,stats:E.stats(ps)}}
+  if(path==="api/match"||path==="api/plan"){
+    const b=verified();if(b)return b;
+    const me=E.validateMe(d.me);let skill=d.analysis.skill_needed;
+    if(skill==="unknown"){skill=d.skill;if(skill==="electrical")return E.blockInfo(["electric"]);if(!E.SK.includes(skill))throw new Error("skill")}
+    if(path==="api/match")return{blocked:false,skill,matches:E.topMatches(skill,me,allProfiles())};
+    let answer=d.answer||"";if(answer){answer=E.cleanText(answer,600);const c=E.safetyCheck(answer);if(c.length)return E.blockInfo(c)}
+    const h=allProfiles().find(p=>p.id===d.helper_id);if(!h)throw new Error("helper");
+    const r=E.score(h,skill,me);if(!r)throw new Error("helper_skill");
+    return{blocked:false,plan:E.templatePlan(d.analysis,skill,r.type==="two_way",me.teach,me.lang),source:"rules",note:"static",type:r.type};
+  }
+  throw new Error("not_found");
+}
+async function enableStatic(){
+  const [rules,prof]=await Promise.all([fetch("data/rules.json").then(r=>r.json()),fetch("data/profiles.json").then(r=>r.json())]);
+  ENG=makeEngine(rules);DEMO=prof.profiles;STATIC=true;
+  $("static-note").hidden=false;$("privacy").hidden=true;
 }
 
 /* ---------- wire up ---------- */

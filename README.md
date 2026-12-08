@@ -12,6 +12,15 @@ AI turns a broken item into a safe, two-person repair-and-learn plan, so less ge
 
 No key? The app still works with simple keyword rules and a template plan, clearly labelled **"not AI"**. The key stays on the server and is never sent to the browser. `.env` is in `.gitignore`.
 
+## Static demo mode (GitHub Pages)
+GitHub Pages serves files only, so there is no Python server there. When `index.html` cannot reach `api/profiles`, it switches itself to a **static demo mode** and answers everything inside the browser:
+- Same safety rules, matching, chart, join form and counter, and a visible banner saying so.
+- **No AI**: results come from keyword rules and the template plan, labelled "not AI". Nothing typed leaves the browser, and no API key is involved.
+- The rules and templates live once in `data/rules.json`, used by both `server.py` and the browser, and `test_app.py` checks (with Node, if installed) that the JavaScript gives the same safety answers as Python.
+- To publish: repo Settings → Pages → Deploy from a branch → choose the branch and `/ (root)` → Save. The site appears at `https://<user>.github.io/hunarsetu/`.
+- Joined profiles and the counter reset on page reload. Voice input still works in Chrome (it uses the browser's own speech service).
+For real AI answers, run the app locally with `run.bat` (or host `server.py` somewhere that can keep the key secret).
+
 ## Who does what
 | | Role |
 |---|---|
@@ -39,6 +48,7 @@ Only people who offer the needed skill are listed. Score: skill 40, they need wh
 - Keyword safety rules are deliberately broad and will sometimes block harmless items (e.g. "bulb", "wire", "plug"). A miss is still possible for unusual wording or spellings; this is not a certified safety system.
 - AI text is written in the language selected at analysis time; switching language re-runs the analysis (one more AI call).
 - Voice input needs Chrome with internet; it is not available everywhere.
+- The static demo has no AI at all, and the safety rules are the same keyword rules, so the limits above apply to it too.
 - Profiles, joined users and the repair counter live in memory and reset when the server restarts. Demo data only; no real people are matched or contacted.
 - `electrical` appears in the skill list and chart, but electrical repairs are always blocked.
 

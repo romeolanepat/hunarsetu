@@ -1,6 +1,9 @@
 """Tests for HunarSetu. Run:  python test_app.py   (no API key or internet needed)."""
 import json
 import os
+import re
+import shutil
+import subprocess
 import threading
 import unittest
 import urllib.request
@@ -299,6 +302,45 @@ class HTTP(unittest.TestCase):
         s, d = self.post("/api/repaired", {})
         self.assertGreaterEqual(d["repaired"], 1)
         server._joined.clear()
+
+
+CORPUS = BLOCKED + ALLOWED + [
+    "pankha band hai", "aag lag gayi", "आग लग गई", "बैटरी फूली हुई", "geyser not heating", "my phone is overheating",
+    "pressure cooker whistle broken", "smoke from the plug", "BATTERIES are leaking", "तार टूट गया", "लगातार", "आगे",
+    "cycle ki chain utar gayi", "tap is dripping", "plant leaves are yellow", "kitchen waste smells", "कुर्सी टूट गई",
+    "zip stuck on my kurta", "phone screen is slow", "कुछ टूट गया", "bulb fused", "wire sparking", "बिजली का स्विच खराब",
+]
+PLAN_CORPUS = ["Switch roles after the first step", "Iron the patch flat", "Plug it in and test", "Check the battery",
+               "Hold it over an open flame", "Stitch the seam by hand", "बिजली का तार जोड़िए", "सिलाई करें"]
+
+
+class StaticDemoParity(unittest.TestCase):
+    """The browser-only demo (GitHub Pages) must give the same answers as the Python rules."""
+
+    def test_rules_file_is_the_single_source(self):
+        html = open(os.path.join(os.path.dirname(__file__), "index.html"), encoding="utf-8").read()
+        self.assertIn('fetch("data/rules.json")', html)
+        self.assertEqual(server.RULES, server.DATA["rules"])
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed; parity test skipped")
+    def test_js_engine_matches_python(self):
+        base = os.path.dirname(os.path.abspath(__file__))
+        html = open(os.path.join(base, "index.html"), encoding="utf-8").read()
+        engine = re.search(r"/\*ENGINE-START\*/(.*?)/\*ENGINE-END\*/", html, re.S).group(1)
+        rules = json.load(open(os.path.join(base, "data", "rules.json"), encoding="utf-8"))
+        script = engine + (
+            "const E=makeEngine(%s);const out={safety:{},plan:{},skill:{}};" % json.dumps(rules) +
+            "for(const t of %s){out.safety[t]=E.safetyCheck(t);out.skill[t]=E.ruleAnalysis(t,'en').skill_needed}" % json.dumps(CORPUS) +
+            "for(const t of %s){out.plan[t]=E.planDanger(t)}" % json.dumps(PLAN_CORPUS) +
+            "console.log(JSON.stringify(out))")
+        res = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        out = json.loads(res.stdout)
+        for t in CORPUS:
+            self.assertEqual(out["safety"][t], server.safety_check(t), t)
+            self.assertEqual(out["skill"][t], server.rule_analysis(t, "en")["skill_needed"], t)
+        for t in PLAN_CORPUS:
+            self.assertEqual(out["plan"][t], server.plan_text_dangerous(t), t)
 
 
 if __name__ == "__main__":

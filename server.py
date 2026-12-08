@@ -29,12 +29,9 @@ AREAS = ["a1", "a2", "a3", "a4", "a5"]
 SLOTS = ["weekday_eve", "weekend_morn", "weekend_eve"]
 LEVELS = ["beginner", "intermediate", "expert"]
 LANGS = ["hi", "en"]
-SKILL_NAME = {
-    "tailoring": ("tailoring", "सिलाई"), "carpentry": ("carpentry", "बढ़ईगिरी"),
-    "cycle repair": ("cycle repair", "साइकिल मरम्मत"), "phone basics": ("phone basics", "फोन की बुनियादी बातें"),
-    "composting": ("composting", "खाद बनाना"), "gardening": ("gardening", "बागवानी"),
-    "plumbing": ("plumbing", "नलसाज़ी"), "electrical": ("electrical", "बिजली का काम"),
-}
+with open(BASE / "data" / "rules.json", encoding="utf-8") as _f:
+    DATA = json.load(_f)  # shared with the static demo in index.html
+SKILL_NAME = {k: tuple(v) for k, v in DATA["skill_name"].items()}
 
 # --------------------------------------------------------------------------- config
 
@@ -85,66 +82,12 @@ def compile_terms(terms):
     return re.compile("|".join(parts))
 
 
-RULES = {
-    "electric": [
-        # English
-        r"mains", r"electric\w*", r"electrocut\w*", r"voltage", r"wir(?:e|es|ing)", r"sockets?",
-        r"plugs?", r"switch(?:es|board|boards)?", r"fuses?", r"mcbs?", r"short\s*circuits?", r"shocks?",
-        r"fans?", r"ceiling\s*fans?", r"tube\s*lights?", r"tubelights?", r"bulbs?", r"led\s*lights?",
-        r"geysers?", r"heaters?", r"immersion\s*rods?", r"inverters?", r"chargers?", r"adapters?|adaptors?",
-        r"extension\s*(?:board|boards|cord|cords)", r"mixers?", r"grinders?", r"mixies|mixie",
-        r"fridges?", r"refrigerators?", r"washing\s*machines?", r"microwaves?", r"ovens?", r"toasters?",
-        r"electric\s*iron", r"steam\s*iron", r"iron\s*box", r"air\s*coolers?", r"coolers?",
-        r"air\s*conditioner|aircon|ac", r"tvs?", r"televisions?", r"motors?", r"water\s*pump",
-        r"transformers?", r"stabili[sz]ers?",
-        # Hinglish
-        r"bijli", r"bijlee", r"karant", r"taar", r"taaron", r"pankha", r"pankhe", r"pankhon",
-        # Hindi
-        "बिजली", "करंट", "तार", "तारें", "तारों", "वायरिंग", "पंखा", "पंखे", "पंखों", "ट्यूबलाइट", "ट्यूब लाइट",
-        "बल्ब", "स्विच", "स्विचबोर्ड", "सॉकेट", "प्लग", "फ्यूज", "इन्वर्टर", "चार्जर", "गीजर", "हीटर",
-        "मिक्सर", "मिक्सी", "ग्राइंडर", "फ्रिज", "कूलर", "टीवी", "इस्त्री", "वाशिंग मशीन", "माइक्रोवेव",
-        "शॉर्ट सर्किट", "एक्सटेंशन", "मोटर", "इलेक्ट्रिक", "मेन्स", "झटका",
-    ],
-    "gas": [
-        r"gas", r"cylinders?", r"lpg", r"cng", r"regulators?", r"pipeline\s*leak",
-        "गैस", "सिलेंडर", "सिलिंडर", "एलपीजी", "रेगुलेटर", "गैस चूल्हा",
-    ],
-    "battery": [
-        r"batter(?:y|ies)", r"li-?ion", r"lithium", r"power\s*banks?", r"swollen", r"swelling", r"bulg(?:e|es|ed|ing)",
-        r"batri", r"battri", r"sooj\w*",
-        "बैटरी", "बैटरियां", "बैटरियाँ", "पावर बैंक", "सूजी", "सूजा", "सूजन", "फूली हुई",
-    ],
-    "heat": [
-        r"over\s*heat\w*", r"heating\s*up", r"gett?ing\s*(?:very\s*)?hot", r"too\s*hot", r"red\s*hot", r"burning\s*hot",
-        r"garam\s*ho", r"bahut\s*garam", r"zyada\s*garam",
-        "ओवरहीट", "बहुत गर्म", "ज्यादा गर्म", "अधिक गर्म", "गर्म हो रहा", "गर्म हो रही", "गरम हो रहा", "गरम हो रही",
-    ],
-    "fire": [
-        r"fires?", r"flames?", r"burn(?:s|t|ed|ing)?", r"smok(?:e|ing|y)", r"sparks?|sparking|sparked",
-        r"ignit\w*", r"kerosene", r"petrol", r"matchsticks?", r"lighters?",
-        r"aag", r"jal\s*raha", r"jal\s*rahi", r"jal\s*gaya", r"jal\s*gayi", r"jalta", r"jalti", r"dhuan", r"dhuaan",
-        r"chingari",
-        "आग", "लपट", "लपटें", "जल रहा", "जल रही", "जल गया", "जल गई", "जल गयी", "जला", "जली", "जलने", "जलता", "जलती",
-        "धुआं", "चिंगारी", "मिट्टी का तेल", "पेट्रोल", "माचिस",
-    ],
-    "pressure": [
-        r"pressure\s*cookers?", r"cookers?", r"pressure\s*vessels?", r"cooker\s*whistle",
-        "प्रेशर कुकर", "कुकर",
-    ],
-}
+RULES = DATA["rules"]
 RULE_RE = {k: compile_terms(v) for k, v in RULES.items()}
-EMERGENCY = {"gas", "fire"}
+EMERGENCY = set(DATA["emergency"])
 
 # A narrower list for AI-written plan text, so "switch roles" or "iron the patch" pass.
-PLAN_DANGER = compile_terms([
-    r"mains", r"live\s*wires?", r"live\s*current", r"electric\s*shock", r"electrocut\w*", r"electric\s*current",
-    r"wiring", r"plug\s*(?:it\s*)?in(?:to)?", r"power\s*socket", r"gas\s*(?:leak|stove|cylinder|burner)",
-    r"cylinders?", r"lpg", r"open\s*flames?", r"naked\s*flames?", r"set\s*(?:it\s*)?on\s*fire", r"catch(?:es)?\s*fire",
-    r"burning\s*(?:it|the)", r"solder\w*", r"pressure\s*cookers?", r"lithium", r"batter(?:y|ies)", r"fuses?",
-    r"overheat\w*", r"blow\s*torch",
-    "बिजली का तार", "बिजली", "करंट", "खुली लौ", "आग लगा", "गैस रिसाव", "गैस सिलेंडर", "सिलेंडर", "कुकर",
-    "सोल्डर", "बैटरी", "वायरिंग", "फ्यूज", "लिथियम",
-])
+PLAN_DANGER = compile_terms(DATA["plan_danger"])
 
 
 def safety_check(text):
@@ -279,24 +222,7 @@ def validate_analysis(raw):
 
 
 # --- keyword fallback ("not AI")
-KW = {
-    "tailoring": ["bag", "zip", "stitch", "tear", "torn", "cloth", "shirt", "kurta", "pants?", "trouser", "button", "seam",
-                  "fabric", "blanket", "dress", "kapda", "kapde", "silai", "phat", "fata", "jhola", "bag",
-                  "फट", "कपड़", "बैग", "सिलाई", "कुर्ता", "पैंट", "जिप", "बटन", "झोला", "कमीज", "साड़ी", "चादर"],
-    "carpentry": ["chair", "table", "wood", "door", "drawer", "shelf", "cupboard", "bench", "stool", "hinge", "furniture",
-                  "almirah", "kursi", "mez", "lakdi", "darwaza", "दरवाज", "कुर्सी", "मेज", "लकड़", "अलमारी", "दराज",
-                  "बेंच", "स्टूल", "टेबल", "कब्ज", "खिड़की", "खटिया", "चारपाई"],
-    "cycle repair": ["cycle", "bicycle", "tyre", "tire", "puncture", "chain", "pedal", "brake", "wheel", "handle", "saddle",
-                     "pahiya", "पहिया", "साइकिल", "पंक्चर", "पंचर", "चेन", "पैडल", "ब्रेक", "टायर", "हैंडल", "सीट"],
-    "phone basics": ["phone", "mobile", "screen", "touch", "speaker", "earphone", "headphone", "app", "sim", "storage",
-                     "hang", "slow", "फोन", "मोबाइल", "स्क्रीन", "टच", "स्पीकर", "इयरफोन", "हैंग", "स्लो", "ऐप"],
-    "composting": ["compost", "kitchen\\s*waste", "peel", "organic", "waste", "manure", "bin", "vermi", "khad",
-                   "कम्पोस्ट", "कंपोस्ट", "खाद", "कचरा", "छिलक", "गीला कचरा", "केंचुआ"],
-    "gardening": ["plant", "garden", "soil", "leaf", "leaves", "seed", "pot", "flower", "tree", "yellow", "wilt",
-                  "paudha", "bagicha", "mitti", "gamla", "पौध", "बगीच", "मिट्टी", "पत्त", "बीज", "गमल", "फूल", "पेड़", "मुरझा"],
-    "plumbing": ["tap", "pipe", "leak", "drip", "flush", "drain", "sink", "washbasin", "tank", "faucet", "clog", "nal",
-                 "tapak", "naali", "नल", "पाइप", "टपक", "लीक", "रिस", "नाली", "सिंक", "टंकी", "फ्लश"],
-}
+KW = DATA["kw"]
 KW_RE = {}
 for _s, _ws in KW.items():
     _p = []
@@ -308,34 +234,9 @@ for _s, _ws in KW.items():
             _p.append(r"(?<![a-z0-9])(?:%s)" % _w)
     KW_RE[_s] = re.compile("|".join(_p))
 
-ITEM = {
-    "tailoring": ("cloth / bag item", "कपड़े या बैग की चीज़"), "carpentry": ("wooden item", "लकड़ी की चीज़"),
-    "cycle repair": ("bicycle part", "साइकिल का हिस्सा"), "phone basics": ("phone / app", "फोन या ऐप"),
-    "composting": ("kitchen-waste compost", "रसोई के कचरे की खाद"), "gardening": ("plant / garden", "पौधा या बगीचा"),
-    "plumbing": ("tap / pipe", "नल या पाइप"), "unknown": ("item (not identified)", "चीज़ (पहचानी नहीं गई)"),
-}
-CAUSES = {
-    "tailoring": (["Thread or seam has worn out", "Fabric is thin or torn near a stress point", "Zip or button has loosened"],
-                  ["धागा या सिलाई घिस गई है", "तनाव वाली जगह पर कपड़ा पतला या फटा है", "ज़िप या बटन ढीला हो गया है"]),
-    "carpentry": (["Joint or screw has loosened", "Wood has cracked or dried out", "A part has worn down"],
-                  ["जोड़ या पेंच ढीला हो गया है", "लकड़ी में दरार या सूखापन है", "कोई हिस्सा घिस गया है"]),
-    "cycle repair": (["Tyre or tube has a puncture", "Chain is dry, loose or slipped", "Brake or wheel part needs adjusting"],
-                     ["टायर या ट्यूब में पंक्चर है", "चेन सूखी, ढीली या उतरी हुई है", "ब्रेक या पहिये को कसने की ज़रूरत है"]),
-    "phone basics": (["Settings or storage issue", "An app is misbehaving", "Cable, port or case needs cleaning"],
-                     ["सेटिंग या स्टोरेज की दिक्कत", "कोई ऐप ठीक से नहीं चल रहा", "केबल, पोर्ट या कवर साफ़ करना है"]),
-    "composting": (["Too wet or too dry", "Not enough air in the pile", "Wrong mix of green and brown waste"],
-                   ["बहुत गीला या बहुत सूखा है", "ढेर में हवा कम है", "हरे और सूखे कचरे का मेल ठीक नहीं"]),
-    "gardening": (["Too much or too little water", "Poor soil or little sunlight", "Pests or a root problem"],
-                  ["पानी ज़्यादा या कम है", "मिट्टी कमज़ोर या धूप कम है", "कीड़े या जड़ की समस्या"]),
-    "plumbing": (["Washer or seal is worn", "Joint is loose", "Pipe or drain is partly blocked"],
-                 ["वॉशर या सील घिस गई है", "जोड़ ढीला है", "पाइप या नाली आंशिक रूप से बंद है"]),
-    "unknown": (["Not enough detail to guess", "Could be wear and tear", "A helper may need to see it"],
-                ["अनुमान के लिए जानकारी कम है", "घिसावट हो सकती है", "मददगार को देखना पड़ सकता है"]),
-}
-FOLLOW = {
-    "en": "Can you tell us where exactly it breaks or stops working, and since when?",
-    "hi": "क्या आप बता सकते हैं कि ठीक कहाँ टूटता या रुकता है, और कब से?",
-}
+ITEM = DATA["item"]
+CAUSES = DATA["causes"]
+FOLLOW = DATA["follow"]
 
 
 def rule_analysis(text, lang):
@@ -550,34 +451,16 @@ def validate_plan(raw):
 
 def template_plan(a, skill, helper, two_way, teach, lang):
     i = 0 if lang == "en" else 1
-    sk = SKILL_NAME[skill][i]
-    item = a["item"]
-    th = SKILL_NAME[teach][i] if teach in SKILL_NAME else ""
-    if lang == "en":
-        steps = [
-            ("both", "Meet in a public or familiar place and agree what you will fix, using only simple hand tools."),
-            ("helper", "Look at the %s and show, in simple words, how %s is used to repair it." % (item, sk)),
-            ("me", "Try each step yourself while the helper watches and corrects you."),
-            ("both", "Test the result together. If anything feels unsafe, stop and ask a qualified repairer."),
-            ("both", ("Swap: you teach %s for a few minutes, then both note what you learned." % th) if two_way
-             else "Both note what you learned so you can repeat it next time."),
-        ]
-        g_me = "You learn the basics of %s and keep your %s in use." % (sk, item)
-        g_h = ("They learn %s from you and help reduce waste nearby." % th) if two_way else \
-            "They share their skill, practise teaching and help reduce waste nearby."
-    else:
-        steps = [
-            ("both", "किसी सार्वजनिक या जानी-पहचानी जगह मिलिए और तय कीजिए कि क्या ठीक करना है, सिर्फ़ साधारण हाथ के औज़ारों से।"),
-            ("helper", "%s को देखकर आसान शब्दों में दिखाइए कि %s से इसे कैसे ठीक करते हैं।" % (item, sk)),
-            ("me", "मददगार के सामने हर कदम खुद करके देखिए; वे सुधारते रहेंगे।"),
-            ("both", "नतीजा साथ में जाँचिए। कुछ भी असुरक्षित लगे तो रुकिए और योग्य मिस्त्री से पूछिए।"),
-            ("both", ("अदला-बदली: आप कुछ मिनट %s सिखाइए, फिर दोनों लिख लीजिए कि क्या सीखा।" % th) if two_way
-             else "दोनों लिख लीजिए कि क्या सीखा, ताकि अगली बार दोहरा सकें।"),
-        ]
-        g_me = "आप %s की बुनियादी बातें सीखते हैं और आपकी %s फिर काम में आती है।" % (sk, item)
-        g_h = ("वे आपसे %s सीखते हैं और आसपास कचरा घटाने में मदद करते हैं।" % th) if two_way else \
-            "वे अपना हुनर बाँटते हैं, सिखाने का अभ्यास करते हैं और आसपास कचरा घटाने में मदद करते हैं।"
-    return {"steps": [{"who": w, "action": t} for w, t in steps], "gain_me": g_me, "gain_helper": g_h}
+    tpl = DATA["plan_tpl"][lang]
+    rep = {"{item}": a["item"], "{skill}": SKILL_NAME[skill][i], "{teach}": SKILL_NAME[teach][i] if teach in SKILL_NAME else ""}
+
+    def fill(s):
+        for k, v in rep.items():
+            s = s.replace(k, v)
+        return s
+    steps = [{"who": w, "action": fill(t)} for w, t in tpl["steps"]]
+    steps.append({"who": "both", "action": fill(tpl["swap"] if two_way else tpl["noswap"])})
+    return {"steps": steps, "gain_me": fill(tpl["gain_me"]), "gain_helper": fill(tpl["gain_h_swap"] if two_way else tpl["gain_h"])}
 
 
 def do_plan(d):
