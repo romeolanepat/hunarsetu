@@ -436,6 +436,7 @@ class Photo(unittest.TestCase):
 
 class ModelFallback(unittest.TestCase):
     def setUp(self):
+        server._cooldown.clear()
         self._post, self._sleep = server._post_gemini, server.time.sleep
         server.time.sleep = lambda s: None
         os.environ["GEMINI_API_KEY"] = "test-key"
@@ -481,6 +482,23 @@ class ModelFallback(unittest.TestCase):
             return self._ok()
         server._post_gemini = post
         self.assertEqual(server.call_gemini("s", "u")["_model"], "model-a")
+
+    def test_busy_model_is_tried_last_for_a_while(self):
+        calls = []
+
+        def post(model, key, body, timeout):
+            calls.append(model)
+            if model == "model-a":
+                raise self._err(503)
+            return self._ok()
+        server._post_gemini = post
+        server.call_gemini("s", "u")        # model-a fails twice, model-b answers
+        calls.clear()
+        out = server.call_gemini("s", "u")  # model-a is cooling down: model-b goes first and answers at once
+        self.assertEqual((calls, out["_model"]), (["model-b"], "model-b"))
+        self.assertEqual(server.ordered_models(), ["model-b", "model-a"])
+        server._cooldown.clear()
+        self.assertEqual(server.ordered_models(), ["model-a", "model-b"])
 
     def test_all_models_down_raises(self):
         def post(model, key, body, timeout):

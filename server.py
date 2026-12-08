@@ -141,6 +141,29 @@ class AIError(Exception):
     pass
 
 
+_cooldown = {}  # model -> time until which it is tried last (it was busy / failing)
+COOLDOWN_SECONDS = 60
+
+
+def ordered_models():
+    """Healthy models first; a model that just failed is tried last for a minute (so a busy model does not slow every request)."""
+    now = time.time()
+    chain = model_chain()
+    with _lock:
+        hot = [m for m in chain if _cooldown.get(m, 0) <= now]
+    return hot + [m for m in chain if m not in hot]
+
+
+def _mark_bad(model):
+    with _lock:
+        _cooldown[model] = time.time() + COOLDOWN_SECONDS
+
+
+def _mark_good(model):
+    with _lock:
+        _cooldown.pop(model, None)
+
+
 def _post_gemini(model, key, body, timeout):
     url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
@@ -167,25 +190,27 @@ def call_gemini(system, user, max_tokens=2048, image=None):
     deadline = time.time() + 75
     last = "unknown"
     data = used = None
-    for model in model_chain():
+    for model in ordered_models():
         for attempt in range(2):
             if time.time() > deadline:
                 break
             try:
                 data = _post_gemini(model, key, body, timeout)
                 used = model
+                _mark_good(model)
                 break
             except urllib.error.HTTPError as e:
                 last = "http_%d" % e.code
                 if e.code in (429, 500, 502, 503, 504):  # busy: retry, then next model
-                    time.sleep(1.2 * (attempt + 1))
+                    time.sleep(0.8 * (attempt + 1))
                     continue
                 break  # 400/401/403/404: retrying the same model cannot help; try the next
             except Exception as e:  # network, timeout, bad JSON
                 last = "net_" + type(e).__name__
-                time.sleep(1.2 * (attempt + 1))
+                time.sleep(0.8 * (attempt + 1))
         if data is not None:
             break
+        _mark_bad(model)
     if data is None:
         raise AIError(last)
     try:
