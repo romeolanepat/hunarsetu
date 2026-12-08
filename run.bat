@@ -2,8 +2,16 @@
 cd /d "%~dp0"
 if not exist .env (
   copy .env.example .env >nul
-  echo Created .env - open it and paste your GEMINI_API_KEY. Without a key the app uses keyword rules ^(not AI^).
+  echo Created .env - open it and paste your GEMINI_API_KEY. Without a key the app uses keyword rules, labelled not AI.
+)
+set "PY="
+where py >nul 2>nul && set "PY=py -3"
+if not defined PY where python >nul 2>nul && set "PY=python"
+if not defined PY (
+  echo Python 3 was not found. Install it from https://www.python.org/downloads/ and tick Add python.exe to PATH, then run this file again.
+  pause
+  exit /b 1
 )
 REM server.py opens the browser itself, only after it is listening.
-where py >nul 2>nul && (py -3 server.py --open) || (python server.py --open)
+%PY% server.py --open
 if errorlevel 1 pause
