@@ -650,5 +650,48 @@ class AiCache(unittest.TestCase):
         self.assertEqual((p2["source"], p2["cached"], p2["model"]), ("ai", True, "m9"))
 
 
+class ForeignScript(unittest.TestCase):
+    """AI text with letters from other scripts (seen once: a Japanese katakana inside a Hindi plan) is rejected, then retried once."""
+
+    def setUp(self):
+        server._ai_cache.clear()
+        self._orig = server.call_gemini
+
+    def tearDown(self):
+        server.call_gemini = self._orig
+        server._ai_cache.clear()
+
+    def test_clean_ai(self):
+        self.assertEqual(server.clean_ai("पैच लगाएं and patch it", 50), "पैच लगाएं and patch it")
+        for bad in ["पैッチ लगाएं", "patch 修理", "Привет", "مرحبا", "한국어"]:
+            with self.assertRaises(ValueError, msg=bad):
+                server.clean_ai(bad, 50)
+
+    def test_plan_retries_then_succeeds(self):
+        r = server.analyze("my chairs are broken", "en")  # rules (key absent)
+        me = {"teach": "gardening", "area": "a1", "free": "weekday_eve", "lang": "hi"}
+        d = {"analysis": r["analysis"], "token": r["token"], "text": "my chairs are broken", "lang": "en", "me": me}
+        d["helper_id"] = server.do_match(d)["matches"][0]["profile"]["id"]
+        answers = [{"steps": [{"who": "both", "action": "पैッチ लगाएं"}], "gain_me": "अ", "gain_helper": "ब"},
+                   {"steps": [{"who": "both", "action": "पैच लगाएं"}], "gain_me": "अ", "gain_helper": "ब"}]
+        server.call_gemini = lambda *a, **k: dict(answers.pop(0), _model="m")
+        p = server.do_plan(d)
+        self.assertEqual((p["source"], p["plan"]["steps"][0]["action"]), ("ai", "पैच लगाएं"))
+
+    def test_plan_falls_back_if_both_tries_bad(self):
+        r = server.analyze("my chairs are broken", "en")
+        me = {"teach": "none", "area": "a1", "free": "weekday_eve", "lang": "hi"}
+        d = {"analysis": r["analysis"], "token": r["token"], "text": "my chairs are broken", "lang": "en", "me": me}
+        d["helper_id"] = server.do_match(d)["matches"][0]["profile"]["id"]
+        server.call_gemini = lambda *a, **k: {"steps": [{"who": "both", "action": "修理 करें"}], "gain_me": "अ", "gain_helper": "ब", "_model": "m"}
+        self.assertEqual(server.do_plan(d)["source"], "rules")
+
+    def test_analysis_with_foreign_script_falls_back(self):
+        bad = {"item": "कुर्सी", "problem": "पैッチ", "skill_needed": "carpentry", "ai_risk": "none", "follow_up": "?", "causes": [],
+               "visible_in_photo": ""}
+        server.call_gemini = lambda *a, **k: dict(bad, _model="m")
+        self.assertEqual(server.analyze("मेरी कुर्सी टूटी है", "hi")["source"], "rules")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

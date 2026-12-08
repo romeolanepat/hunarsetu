@@ -240,6 +240,18 @@ def clean(s, n):
     return s[:n]
 
 
+# Scripts the AI must not mix into Hindi/English answers (an occasional glitch, e.g. a stray Japanese letter in Hindi text).
+_FOREIGN = re.compile("[\u0400-\u04ff\u0590-\u06ff\u0e00-\u0e7f\u3000-\u9fff\uac00-\ud7af\uf900-\ufaff\uff66-\uffef]")
+
+
+def clean_ai(s, n):
+    """clean() for AI-written text, plus: reject letters from scripts that are neither Latin nor Devanagari."""
+    s = clean(s, n)
+    if _FOREIGN.search(s):
+        raise ValueError("foreign_script")
+    return s
+
+
 def lang_name(lang):
     return "Hindi (Devanagari script)" if lang == "hi" else "English"
 
@@ -270,7 +282,7 @@ ANALYZE_SYSTEM = (
 def validate_analysis(raw):
     if not isinstance(raw, dict):
         raise ValueError("not an object")
-    skill = clean(raw.get("skill_needed"), 30).lower()
+    skill = clean_ai(raw.get("skill_needed"), 30).lower()
     if skill not in SKILLS and skill != "unknown":
         raise ValueError("bad skill")
     causes_raw = raw.get("causes")
@@ -280,18 +292,18 @@ def validate_analysis(raw):
     for c in causes_raw[:3]:
         if not isinstance(c, dict):
             raise ValueError("cause")
-        conf = clean(c.get("confidence"), 10).lower()
+        conf = clean_ai(c.get("confidence"), 10).lower()
         if conf not in ("low", "medium", "high"):
             raise ValueError("confidence")
-        causes.append({"text": clean(c.get("text"), 140), "confidence": conf})
-    risk = clean(raw.get("ai_risk"), 10).lower()
+        causes.append({"text": clean_ai(c.get("text"), 140), "confidence": conf})
+    risk = clean_ai(raw.get("ai_risk"), 10).lower()
     if risk not in ("none", "low", "serious"):
         raise ValueError("ai_risk")
     vis = raw.get("visible_in_photo", "")
-    vis = clean(vis, 160) if isinstance(vis, str) and vis.strip() else ""
+    vis = clean_ai(vis, 160) if isinstance(vis, str) and vis.strip() else ""
     return {
-        "item": clean(raw.get("item"), 60), "problem": clean(raw.get("problem"), 220),
-        "skill_needed": skill, "causes": causes, "follow_up": clean(raw.get("follow_up"), 180), "ai_risk": risk,
+        "item": clean_ai(raw.get("item"), 60), "problem": clean_ai(raw.get("problem"), 220),
+        "skill_needed": skill, "causes": causes, "follow_up": clean_ai(raw.get("follow_up"), 180), "ai_risk": risk,
         "visible_in_photo": vis,
     }
 
@@ -429,10 +441,16 @@ def analyze(text, lang, image=None):
     source, note, model, photo, cached = "ai", "", "", "none", False
     ckey = cache_key("analysis", text, lang, hashlib.sha256(image["data"].encode()).hexdigest() if image else "")
     try:
-        raw = call_gemini(ANALYZE_SYSTEM + "Write item, problem, causes[].text, follow_up and visible_in_photo in %s." % lang_name(lang),
-                          wrap_user(text), image=image)
-        model = raw.pop("_model", "") if isinstance(raw, dict) else ""
-        a = validate_analysis(raw)
+        for attempt in range(2):  # one more try if the AI answer is malformed (bad JSON shape, stray foreign letters)
+            try:
+                raw = call_gemini(ANALYZE_SYSTEM + "Write item, problem, causes[].text, follow_up and visible_in_photo in %s." % lang_name(lang),
+                                  wrap_user(text), image=image)
+                model = raw.pop("_model", "") if isinstance(raw, dict) else ""
+                a = validate_analysis(raw)
+                break
+            except ValueError:
+                if attempt == 1:
+                    raise
         photo = "used" if image else "none"
         cache_put(ckey, (a, model))
     except AIError as e:
@@ -603,8 +621,8 @@ def validate_plan(raw):
     for s in raw["steps"]:
         if not isinstance(s, dict) or s.get("who") not in ("me", "helper", "both"):
             raise ValueError("who")
-        steps.append({"who": s["who"], "action": clean(s.get("action"), 240)})
-    plan = {"steps": steps, "gain_me": clean(raw.get("gain_me"), 200), "gain_helper": clean(raw.get("gain_helper"), 200)}
+        steps.append({"who": s["who"], "action": clean_ai(s.get("action"), 240)})
+    plan = {"steps": steps, "gain_me": clean_ai(raw.get("gain_me"), 200), "gain_helper": clean_ai(raw.get("gain_helper"), 200)}
     blob = " ".join(s["action"] for s in steps) + " " + plan["gain_me"] + " " + plan["gain_helper"]
     if plan_text_dangerous(blob):
         raise ValueError("danger")
@@ -662,10 +680,16 @@ def do_plan(d):
     source, note, model, cached = "ai", "", "", False
     ckey = cache_key("plan", payload, lang)
     try:
-        raw = call_gemini(PLAN_SYSTEM + "Write all text in %s." % lang_name(lang),
-                          "<data>\n%s\n</data>" % json.dumps(payload, ensure_ascii=False).replace("</data>", ""), 2048)
-        model = raw.pop("_model", "") if isinstance(raw, dict) else ""
-        plan = validate_plan(raw)
+        for attempt in range(2):
+            try:
+                raw = call_gemini(PLAN_SYSTEM + "Write all text in %s." % lang_name(lang),
+                                  "<data>\n%s\n</data>" % json.dumps(payload, ensure_ascii=False).replace("</data>", ""), 2048)
+                model = raw.pop("_model", "") if isinstance(raw, dict) else ""
+                plan = validate_plan(raw)
+                break
+            except ValueError:
+                if attempt == 1:
+                    raise
         cache_put(ckey, (plan, model))
     except AIError as e:
         hit = cache_get(ckey)
