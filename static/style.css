@@ -1,0 +1,4 @@
+body { font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif; background: #f1f8f6; color: #12363a;
+       display: grid; place-items: center; min-height: 100vh; margin: 0; }
+main { text-align: center; }
+h1 { color: #0f766e; font-size: 2.5rem; margin-bottom: .25rem; }

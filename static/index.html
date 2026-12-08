@@ -4,17 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HunarSetu</title>
-  <style>
-    body { font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif; background: #f1f8f6; color: #12363a;
-           display: grid; place-items: center; min-height: 100vh; margin: 0; }
-    main { text-align: center; }
-    h1 { color: #0f766e; font-size: 2.5rem; margin-bottom: .25rem; }
-  </style>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <main>
-    <h1>HunarSetu · हुनरसेतु</h1>
-    <p>Stage 0: the app is running.</p>
-  </main>
+  <div id="root"></div>
+  <!-- React and htm are local files in static/vendor: no CDN, no Node, no build step -->
+  <script src="/static/vendor/react.js"></script>
+  <script src="/static/vendor/react-dom.js"></script>
+  <script src="/static/vendor/htm.js"></script>
+  <script src="/static/app.js"></script>
 </body>
 </html>
