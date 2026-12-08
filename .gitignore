@@ -155,3 +155,12 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# HunarSetu
+config.json
+*.db
+build/
+dist/
+*.spec
+.venv/
+__pycache__/
