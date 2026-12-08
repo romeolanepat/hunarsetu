@@ -12,6 +12,7 @@ import re
 import secrets
 import sys
 import threading
+import time
 import unicodedata
 import urllib.error
 import urllib.request
@@ -138,13 +139,22 @@ def call_gemini(system, user, max_tokens=1400):
     }
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
                                  headers={"Content-Type": "application/json", "x-goog-api-key": key})
-    try:
-        with urllib.request.urlopen(req, timeout=25) as r:
-            data = json.loads(r.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        raise AIError("http_%d" % e.code)
-    except Exception as e:  # network, timeout, bad JSON
-        raise AIError("net_" + type(e).__name__)
+    data = None
+    for attempt in range(3):  # Gemini sometimes answers 503 "high demand"; retry briefly
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise AIError("http_%d" % e.code)
+        except Exception as e:  # network, timeout, bad JSON
+            if attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise AIError("net_" + type(e).__name__)
     try:
         parts = data["candidates"][0]["content"]["parts"]
         txt = "".join(p.get("text", "") for p in parts if not p.get("thought"))
