@@ -786,16 +786,22 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     load_env()
-    port = int(os.environ.get("PORT", "8000"))
-    try:
-        srv = ThreadingHTTPServer((HOST, port), Handler)  # binds and listens here
-    except OSError as e:
-        print("Could not start on %s:%d (%s). Is it already running? Set PORT in .env to change." % (HOST, port, e))
+    explicit = os.environ.get("PORT", "").strip()
+    first = int(explicit) if explicit.isdigit() else 8000
+    srv = None
+    for port in ([first] if explicit else range(first, first + 11)):  # no PORT set: try 8000..8010
+        try:
+            srv = ThreadingHTTPServer((HOST, port), Handler)  # binds and listens here
+            break
+        except OSError as e:
+            err = e
+    if srv is None:
+        print("Could not start on %s (%s). Is it already running? Set PORT in .env to change." % (HOST, err))
         return 1
     url = "http://%s:%d/" % (HOST, port)
     key, model = cfg()
     print("HunarSetu is listening on %s" % url)
-    print("Gemini: %s" % ("key found, model %s" % model if key else "NO KEY - using the keyword fallback (not AI)"))
+    print("Gemini: %s" % ("key found, model chain %s" % ", ".join(model_chain()) if key else "NO KEY - using the keyword fallback (not AI)"))
     if "--open" in sys.argv:  # only now that the socket is listening
         import webbrowser
         webbrowser.open(url)
