@@ -1,0 +1,23 @@
+{
+  "status": "illustrative assumptions, not measured data",
+  "groups": {
+    "small_electronics": {"kg_per_swap": 0.3, "note": "One phone, charger or earphones kept out of the e-waste stream."},
+    "mains_appliance":   {"kg_per_swap": 2.0, "note": "One fan, mixer grinder, iron or similar appliance repaired instead of replaced."},
+    "gas_appliance":     {"kg_per_swap": 3.0, "note": "One gas stove or burner repaired instead of replaced."},
+    "furniture":         {"kg_per_swap": 5.0, "note": "One chair, table or cupboard kept in use."},
+    "plumbing":          {"kg_per_swap": 0.5, "note": "One tap or fitting repaired instead of replaced."},
+    "bicycle":           {"kg_per_swap": 10.0, "note": "One bicycle kept on the road."},
+    "footwear_bags":     {"kg_per_swap": 0.5, "note": "One pair of shoes or one bag repaired."},
+    "umbrella":          {"kg_per_swap": 0.4, "note": "One umbrella repaired."},
+    "books":             {"kg_per_swap": 0.3, "note": "One book or notebook rebound instead of discarded."},
+    "textiles":          {"kg_per_swap": 0.4, "note": "Clothes mended, reused or turned into bags."},
+    "craft_reuse":       {"kg_per_swap": 0.3, "note": "Jars, bottles or paper reused in a craft."},
+    "packaging":         {"kg_per_swap": 0.2, "note": "Boxes and containers reused."},
+    "ewaste":            {"kg_per_swap": 0.4, "note": "A household's e-waste sorted for proper recycling."},
+    "composting":        {"kg_per_swap": 3.0, "note": "Kitchen food waste diverted to compost."},
+    "food":              {"kg_per_swap": 0.5, "note": "Food saved from being thrown away."},
+    "gardening":         {"kg_per_swap": 0.5, "note": "Organic waste or pots and seeds reused."},
+    "water_energy":      {"kg_per_swap": 0.0, "note": "Water and energy savings are not measured in kg, so they add 0 kg here. The swap is still counted."},
+    "community":         {"kg_per_swap": 0.5, "note": "Cleaners, segregation and plastic-free habits that cut household waste."}
+  }
+}
