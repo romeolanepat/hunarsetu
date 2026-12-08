@@ -155,7 +155,7 @@ class Matching(unittest.TestCase):
 
     def test_demo_data(self):
         ps = server.load_demo()
-        self.assertEqual(len(ps), 30)
+        self.assertEqual(len(ps), 80)
         for p in ps:
             self.assertIn("(demo)", p["name"])
             self.assertIn("(डेमो)", p["name_hi"])
@@ -275,7 +275,7 @@ class HTTP(unittest.TestCase):
         self.assertNotIn("GEMINI", html)
         with urllib.request.urlopen("http://127.0.0.1:%d/api/profiles" % self.port) as r:
             d = json.loads(r.read())
-        self.assertEqual(len(d["profiles"]), 30)
+        self.assertEqual(len(d["profiles"]), len(server.load_demo()))
         self.assertFalse(d["ai_configured"])
 
     def test_bound_to_localhost(self):
@@ -298,7 +298,7 @@ class HTTP(unittest.TestCase):
         s, d = self.post("/api/join", {"name": "Neha Test", "offers": ["plumbing"], "needs": ["tailoring"], "level": "expert",
                                        "area": "a1", "languages": ["hi"], "available": ["weekday_eve"]})
         self.assertEqual(s, 200)
-        self.assertEqual(len(d["profiles"]), 31)
+        self.assertEqual(len(d["profiles"]), len(server.load_demo()) + 1)
         s, d = self.post("/api/repaired", {})
         self.assertGreaterEqual(d["repaired"], 1)
         server._joined.clear()
@@ -317,6 +317,35 @@ PLAN_CORPUS = ["Switch roles after the first step", "Iron the patch flat", "Plug
 class StaticDemoParity(unittest.TestCase):
     """The browser-only demo (GitHub Pages) must give the same answers as the Python rules."""
 
+    @unittest.skipUnless(shutil.which("node"), "node not installed; i18n test skipped")
+    def test_english_and_hindi_texts_have_the_same_keys(self):
+        base = os.path.dirname(os.path.abspath(__file__))
+        html = open(os.path.join(base, "index.html"), encoding="utf-8").read()
+        block = re.search(r"/\*I18N-START\*/(.*?)/\*I18N-END\*/", html, re.S).group(1)
+        script = block + ("const out={en:Object.keys(T.en).sort(),hi:Object.keys(T.hi).sort(),"
+                          "fn:Object.keys(T.en).filter(k=>typeof T.en[k]==='function'&&typeof T.hi[k]!=='function'),"
+                          "ex:EXAMPLES.filter(k=>!T.en[k]||!T.hi[k]),"
+                          "sk:Object.keys(LBL.skill.en).sort().join()===Object.keys(LBL.skill.hi).sort().join(),"
+                          "dyn:[...['electric','gas','battery','heat','fire','pressure','injury','ai_text'].map(c=>'c_'+c),"
+                          "...['low','medium','high'].map(c=>'conf_'+c),...['hi','en'].map(c=>'l_'+c),...['hi','en','hinglish'].map(c=>'lang_'+c),"
+                          "...['beginner','intermediate','expert'].map(c=>'lvl_'+c),...['skill','needs_mine','area','language','time'].map(c=>'r_'+c),"
+                          "...[1,2,3,4,5].map(c=>'p'+c)].filter(k=>!T.en[k]||!T.hi[k])};console.log(JSON.stringify(out))")
+        res = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        out = json.loads(res.stdout)
+        self.assertEqual(out["en"], out["hi"])
+        self.assertEqual((out["fn"], out["ex"], out["sk"], out["dyn"]), ([], [], True, []))
+
+    def test_every_data_i_and_t_key_used_in_page_exists(self):
+        base = os.path.dirname(os.path.abspath(__file__))
+        html = open(os.path.join(base, "index.html"), encoding="utf-8").read()
+        block = re.search(r"/\*I18N-START\*/(.*?)/\*I18N-END\*/", html, re.S).group(1)
+        keys = set(re.findall(r"^([a-z0-9_]+):", block, re.M)) | set(re.findall(r",([a-z0-9_]+):", block))
+        used = set(re.findall(r'data-(?:i|ph)="([a-z0-9_]+)"', html)) | set(re.findall(r'\bt\("([a-z0-9_]+)"', html))
+        dynamic = {"c_", "conf_", "l_", "lang_", "lvl_", "r_", "p"}  # built at runtime from a code
+        missing = sorted(k for k in used if k not in keys and k not in dynamic)
+        self.assertEqual(missing, [])
+
     def test_rules_file_is_the_single_source(self):
         html = open(os.path.join(os.path.dirname(__file__), "index.html"), encoding="utf-8").read()
         self.assertIn('fetch("data/rules.json")', html)
@@ -330,7 +359,7 @@ class StaticDemoParity(unittest.TestCase):
         rules = json.load(open(os.path.join(base, "data", "rules.json"), encoding="utf-8"))
         script = engine + (
             "const E=makeEngine(%s);const out={safety:{},plan:{},skill:{}};" % json.dumps(rules) +
-            "for(const t of %s){out.safety[t]=E.safetyCheck(t);out.skill[t]=E.ruleAnalysis(t,'en').skill_needed}" % json.dumps(CORPUS) +
+            "out.nlp={};for(const t of %s){out.safety[t]=E.safetyCheck(t);out.skill[t]=E.ruleAnalysis(t,'en').skill_needed;out.nlp[t]=E.nlp(t)}" % json.dumps(CORPUS) +
             "for(const t of %s){out.plan[t]=E.planDanger(t)}" % json.dumps(PLAN_CORPUS) +
             "console.log(JSON.stringify(out))")
         res = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
@@ -339,8 +368,218 @@ class StaticDemoParity(unittest.TestCase):
         for t in CORPUS:
             self.assertEqual(out["safety"][t], server.safety_check(t), t)
             self.assertEqual(out["skill"][t], server.rule_analysis(t, "en")["skill_needed"], t)
+            py = server.nlp_analyze(t)
+            self.assertEqual(out["nlp"][t]["language"], py["language"], t)
+            self.assertEqual(out["nlp"][t]["skill"], py["skill"], t)
+            self.assertEqual([k["word"] for k in out["nlp"][t]["keywords"]], [k["word"] for k in py["keywords"]], t)
         for t in PLAN_CORPUS:
             self.assertEqual(out["plan"][t], server.plan_text_dangerous(t), t)
+
+
+import base64  # noqa: E402
+
+PNG = base64.b64encode(b"\x89PNG\r\n\x1a\n" + b"0" * 64).decode()
+JPG = base64.b64encode(b"\xff\xd8\xff\xe0" + b"0" * 64).decode()
+
+
+class Photo(unittest.TestCase):
+    def setUp(self):
+        self._orig = server.call_gemini
+
+    def tearDown(self):
+        server.call_gemini = self._orig
+
+    def test_validate_image(self):
+        self.assertIsNone(server.validate_image(None))
+        self.assertEqual(server.validate_image({"mime": "image/png", "data": PNG})["mime"], "image/png")
+        for bad in [{"mime": "image/svg+xml", "data": PNG}, {"mime": "image/png", "data": "!!notbase64!!"},
+                    {"mime": "image/png", "data": JPG}, {"mime": "image/jpeg", "data": PNG}, "x", {"mime": "image/png"},
+                    {"mime": "image/png", "data": base64.b64encode(b"\x89PNG" + b"0" * 1_300_000).decode()}]:
+            with self.assertRaises(ValueError, msg=str(bad)[:40]):
+                server.validate_image(bad)
+
+    def test_photo_reaches_ai_and_is_reported(self):
+        seen = {}
+
+        def fake(system, user, *a, image=None, **k):
+            seen["image"] = image
+            seen["system"] = system
+            return {"item": "chair", "problem": "leg loose", "skill_needed": "carpentry", "ai_risk": "low", "follow_up": "Which leg?",
+                    "causes": [{"text": "screw loose", "confidence": "high"}], "visible_in_photo": "A wooden chair with one short leg.",
+                    "_model": "m1"}
+        server.call_gemini = fake
+        r = server.analyze("my chair leg is loose", "en", {"mime": "image/png", "data": PNG})
+        self.assertEqual(seen["image"]["mime"], "image/png")
+        self.assertEqual((r["photo"], r["source"], r["model"]), ("used", "ai", "m1"))
+        self.assertEqual(r["analysis"]["visible_in_photo"], "A wooden chair with one short leg.")
+        self.assertIn("untrusted DATA", seen["system"])
+
+    def test_photo_not_analysed_on_fallback(self):
+        server.call_gemini = lambda *a, **k: (_ for _ in ()).throw(server.AIError("http_503"))
+        r = server.analyze("my chair leg is loose", "en", {"mime": "image/png", "data": PNG})
+        self.assertEqual((r["source"], r["photo"]), ("rules", "not_analysed"))
+
+    def test_hazard_seen_only_in_photo_blocks(self):
+        raw = {"item": "board", "problem": "cracked", "skill_needed": "carpentry", "ai_risk": "none", "follow_up": "?",
+               "causes": [], "visible_in_photo": "A board next to a gas cylinder."}
+        server.call_gemini = lambda *a, **k: dict(raw)
+        r = server.analyze("my board is cracked", "en", {"mime": "image/png", "data": PNG})
+        self.assertTrue(r["blocked"])
+
+    def test_bad_image_rejected(self):
+        with self.assertRaises(ValueError):
+            server.analyze("my chair is broken", "en", {"mime": "image/png", "data": "zzz"})
+
+
+class ModelFallback(unittest.TestCase):
+    def setUp(self):
+        self._post, self._sleep = server._post_gemini, server.time.sleep
+        server.time.sleep = lambda s: None
+        os.environ["GEMINI_API_KEY"] = "test-key"
+        os.environ["GEMINI_MODEL"] = "model-a"
+        os.environ["GEMINI_FALLBACK_MODELS"] = "model-b"
+
+    def tearDown(self):
+        server._post_gemini, server.time.sleep = self._post, self._sleep
+        for k in ("GEMINI_API_KEY", "GEMINI_MODEL", "GEMINI_FALLBACK_MODELS"):
+            os.environ.pop(k, None)
+
+    @staticmethod
+    def _ok(text='{"ok": true}'):
+        return {"candidates": [{"content": {"parts": [{"text": text}]}}]}
+
+    def _err(self, code):
+        import urllib.error
+        return urllib.error.HTTPError("http://x", code, "err", {}, None)
+
+    def test_chain(self):
+        self.assertEqual(server.model_chain(), ["model-a", "model-b"])
+
+    def test_busy_primary_falls_over_to_second_model(self):
+        calls = []
+
+        def post(model, key, body, timeout):
+            calls.append(model)
+            if model == "model-a":
+                raise self._err(503)
+            return self._ok()
+        server._post_gemini = post
+        out = server.call_gemini("s", "u")
+        self.assertEqual((out["_model"], out["ok"]), ("model-b", True))
+        self.assertEqual(calls, ["model-a", "model-a", "model-b"])
+
+    def test_retry_then_success_on_same_model(self):
+        n = {"i": 0}
+
+        def post(model, key, body, timeout):
+            n["i"] += 1
+            if n["i"] == 1:
+                raise self._err(503)
+            return self._ok()
+        server._post_gemini = post
+        self.assertEqual(server.call_gemini("s", "u")["_model"], "model-a")
+
+    def test_all_models_down_raises(self):
+        def post(model, key, body, timeout):
+            raise self._err(503)
+        server._post_gemini = post
+        with self.assertRaises(server.AIError):
+            server.call_gemini("s", "u")
+
+    def test_bad_key_does_not_hang(self):
+        calls = []
+
+        def post(model, key, body, timeout):
+            calls.append(model)
+            raise self._err(400)
+        server._post_gemini = post
+        with self.assertRaises(server.AIError) as cm:
+            server.call_gemini("s", "u")
+        self.assertEqual(str(cm.exception), "http_400")
+        self.assertEqual(calls, ["model-a", "model-b"])
+
+    def test_image_is_sent_as_inline_data(self):
+        seen = {}
+
+        def post(model, key, body, timeout):
+            seen["parts"] = body["contents"][0]["parts"]
+            return self._ok()
+        server._post_gemini = post
+        server.call_gemini("s", "u", image={"mime": "image/png", "data": PNG})
+        self.assertEqual(seen["parts"][1]["inlineData"]["mimeType"], "image/png")
+
+
+class NLP(unittest.TestCase):
+    def test_language_detection(self):
+        self.assertEqual(server.nlp_analyze("मेरा बैग फट गया है")["language"], "hi")
+        self.assertEqual(server.nlp_analyze("my chair leg is loose")["language"], "en")
+        self.assertEqual(server.nlp_analyze("meri kursi ka pair dheela ho gaya hai")["language"], "hinglish")
+        self.assertEqual(server.nlp_analyze("मेरी chair टूट गई")["language"], "hinglish")
+
+    def test_keywords_and_skill(self):
+        n = server.nlp_analyze("the kitchen tap keeps dripping")
+        self.assertEqual(n["skill"], "plumbing")
+        self.assertTrue(any(k["word"].startswith("tap") for k in n["keywords"]))
+        self.assertEqual(server.nlp_analyze("meri kursi ka pair dheela ho gaya hai")["skill"], "carpentry")
+        self.assertEqual(server.nlp_analyze("मेरी साइकिल का टायर पंक्चर हो गया है")["skill"], "cycle repair")
+        self.assertEqual(server.nlp_analyze("xyzzy plugh")["skill"], "unknown")
+
+    def test_nlp_fills_gap_when_ai_unsure(self):
+        orig = server.call_gemini
+        server.call_gemini = lambda *a, **k: {"item": "thing", "problem": "broken", "skill_needed": "unknown", "ai_risk": "none",
+                                               "follow_up": "?", "causes": [], "visible_in_photo": ""}
+        try:
+            r = server.analyze("the kitchen tap keeps dripping", "en")
+        finally:
+            server.call_gemini = orig
+        self.assertEqual((r["analysis"]["skill_needed"], r["skill_by"]), ("plumbing", "nlp"))
+
+    def test_agreement_flag(self):
+        orig = server.call_gemini
+        server.call_gemini = lambda *a, **k: {"item": "tap", "problem": "drips", "skill_needed": "plumbing", "ai_risk": "none",
+                                               "follow_up": "?", "causes": [], "visible_in_photo": ""}
+        try:
+            r = server.analyze("the kitchen tap keeps dripping", "en")
+        finally:
+            server.call_gemini = orig
+        self.assertTrue(r["nlp_agrees"])
+
+    def test_example_sentences_not_blocked_and_recognised(self):
+        for t, skill in [("My bag zip is stuck", "tailoring"), ("My cycle tyre has a puncture", "cycle repair"),
+                         ("The kitchen tap keeps dripping", "plumbing"), ("My plant leaves are turning yellow", "gardening"),
+                         ("Phone screen is very slow", "phone basics"), ("meri kursi ka pair dheela ho gaya hai", "carpentry"),
+                         ("मेरे बैग की ज़िप अटक गई है", "tailoring"), ("रसोई का नल टपक रहा है", "plumbing"),
+                         ("मेरे पौधे की पत्तियाँ पीली पड़ रही हैं", "gardening"), ("मेरा फोन बहुत स्लो चल रहा है", "phone basics")]:
+            self.assertEqual(server.safety_check(t), [], t)
+            self.assertEqual(server.nlp_analyze(t)["skill"], skill, t)
+
+
+class DemoCoverage(unittest.TestCase):
+    """For the demo: every real skill must always give 3 matches, whatever the user picks."""
+
+    def test_every_skill_gets_three_matches_for_every_profile_choice(self):
+        ps = server.load_demo()
+        for skill in server.SKILLS[:-1]:
+            self.assertGreaterEqual(sum(skill in p["offers"] for p in ps), 10, skill)
+            for teach in server.SKILLS + ["none"]:
+                for area in server.AREAS:
+                    for free in server.SLOTS:
+                        for lang in server.LANGS:
+                            ms = server.top_matches(skill, {"teach": teach, "area": area, "free": free, "lang": lang}, ps)
+                            self.assertEqual(len(ms), 3, (skill, teach, area, free, lang))
+
+    def test_two_way_swap_exists_for_every_teachable_skill(self):
+        ps = server.load_demo()
+        for teach in server.SKILLS[:-1]:
+            self.assertGreaterEqual(sum(teach in p["needs"] for p in ps), 5, teach)
+
+    def test_profiles_are_unique_and_labelled(self):
+        ps = server.load_demo()
+        self.assertEqual(len({p["id"] for p in ps}), len(ps))
+        self.assertEqual(len({p["name"] for p in ps}), len(ps))
+        for p in ps:
+            self.assertTrue(p["name"].endswith("(demo)") and p["name_hi"].endswith("(डेमो)"))
+            self.assertEqual(set(p["offers"]) & set(p["needs"]), set())
 
 
 if __name__ == "__main__":

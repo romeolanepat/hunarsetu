@@ -1,5 +1,5 @@
 {
- "note": "All 30 profiles are made-up demo data. No real people, phone numbers or addresses.",
+ "note": "All 80 profiles are made-up demo data. No real people, phone numbers or addresses.",
  "profiles": [
   {
    "id": "d01",
@@ -604,6 +604,1038 @@
    "available": [
     "weekday_eve",
     "weekend_eve"
+   ]
+  },
+  {
+   "id": "d31",
+   "name": "Neelam Arora (demo)",
+   "name_hi": "नीलम अरोड़ा (डेमो)",
+   "offers": [
+    "tailoring",
+    "phone basics"
+   ],
+   "needs": [
+    "cycle repair",
+    "gardening"
+   ],
+   "level": "beginner",
+   "area": "a2",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "d32",
+   "name": "Gaurav Mishra (demo)",
+   "name_hi": "गौरव मिश्रा (डेमो)",
+   "offers": [
+    "carpentry"
+   ],
+   "needs": [
+    "gardening"
+   ],
+   "level": "beginner",
+   "area": "a4",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d33",
+   "name": "Fatima Siddiqui (demo)",
+   "name_hi": "फातिमा सिद्दीकी (डेमो)",
+   "offers": [
+    "cycle repair"
+   ],
+   "needs": [
+    "carpentry",
+    "tailoring"
+   ],
+   "level": "intermediate",
+   "area": "a1",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d34",
+   "name": "Harpreet Kaur (demo)",
+   "name_hi": "हरप्रीत कौर (डेमो)",
+   "offers": [
+    "phone basics",
+    "cycle repair"
+   ],
+   "needs": [
+    "composting"
+   ],
+   "level": "intermediate",
+   "area": "a3",
+   "languages": [
+    "en"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d35",
+   "name": "Sanjay Kulkarni (demo)",
+   "name_hi": "संजय कुलकर्णी (डेमो)",
+   "offers": [
+    "composting"
+   ],
+   "needs": [
+    "tailoring",
+    "cycle repair"
+   ],
+   "level": "expert",
+   "area": "a5",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d36",
+   "name": "Rina Banerjee (demo)",
+   "name_hi": "रीना बनर्जी (डेमो)",
+   "offers": [
+    "gardening"
+   ],
+   "needs": [
+    "phone basics"
+   ],
+   "level": "expert",
+   "area": "a2",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d37",
+   "name": "Amit Chauhan (demo)",
+   "name_hi": "अमित चौहान (डेमो)",
+   "offers": [
+    "plumbing",
+    "carpentry"
+   ],
+   "needs": [
+    "composting"
+   ],
+   "level": "beginner",
+   "area": "a4",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d38",
+   "name": "Prerna Jain (demo)",
+   "name_hi": "प्रेरणा जैन (डेमो)",
+   "offers": [
+    "tailoring"
+   ],
+   "needs": [
+    "cycle repair"
+   ],
+   "level": "beginner",
+   "area": "a1",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "d39",
+   "name": "Deepak Soni (demo)",
+   "name_hi": "दीपक सोनी (डेमो)",
+   "offers": [
+    "carpentry"
+   ],
+   "needs": [
+    "gardening",
+    "plumbing"
+   ],
+   "level": "intermediate",
+   "area": "a3",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d40",
+   "name": "Usha Nambiar (demo)",
+   "name_hi": "उषा नांबियार (डेमो)",
+   "offers": [
+    "cycle repair",
+    "tailoring"
+   ],
+   "needs": [
+    "carpentry"
+   ],
+   "level": "intermediate",
+   "area": "a5",
+   "languages": [
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d41",
+   "name": "Karan Malhotra (demo)",
+   "name_hi": "करण मल्होत्रा (डेमो)",
+   "offers": [
+    "phone basics"
+   ],
+   "needs": [
+    "composting",
+    "carpentry"
+   ],
+   "level": "expert",
+   "area": "a2",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d42",
+   "name": "Sarita Yadav (demo)",
+   "name_hi": "सरिता यादव (डेमो)",
+   "offers": [
+    "composting"
+   ],
+   "needs": [
+    "tailoring"
+   ],
+   "level": "expert",
+   "area": "a4",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d43",
+   "name": "Naveen Reddy (demo)",
+   "name_hi": "नवीन रेड्डी (डेमो)",
+   "offers": [
+    "electrical"
+   ],
+   "needs": [
+    "phone basics"
+   ],
+   "level": "beginner",
+   "area": "a1",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d44",
+   "name": "Pallavi Joshi (demo)",
+   "name_hi": "पल्लवी जोशी (डेमो)",
+   "offers": [
+    "plumbing"
+   ],
+   "needs": [],
+   "level": "beginner",
+   "area": "a3",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d45",
+   "name": "Ashok Bansal (demo)",
+   "name_hi": "अशोक बंसल (डेमो)",
+   "offers": [
+    "tailoring"
+   ],
+   "needs": [
+    "cycle repair",
+    "gardening"
+   ],
+   "level": "intermediate",
+   "area": "a5",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "d46",
+   "name": "Mehnaz Khan (demo)",
+   "name_hi": "मेहनाज खान (डेमो)",
+   "offers": [
+    "carpentry",
+    "gardening"
+   ],
+   "needs": [],
+   "level": "intermediate",
+   "area": "a2",
+   "languages": [
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d47",
+   "name": "Tejas Patel (demo)",
+   "name_hi": "तेजस पटेल (डेमो)",
+   "offers": [
+    "cycle repair"
+   ],
+   "needs": [
+    "carpentry",
+    "tailoring"
+   ],
+   "level": "expert",
+   "area": "a4",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d48",
+   "name": "Lakshmi Sundaram (demo)",
+   "name_hi": "लक्ष्मी सुंदरम (डेमो)",
+   "offers": [
+    "phone basics"
+   ],
+   "needs": [
+    "composting"
+   ],
+   "level": "expert",
+   "area": "a1",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d49",
+   "name": "Omkar Gaikwad (demo)",
+   "name_hi": "ओमकार गायकवाड (डेमो)",
+   "offers": [
+    "composting"
+   ],
+   "needs": [
+    "tailoring",
+    "cycle repair"
+   ],
+   "level": "beginner",
+   "area": "a3",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d50",
+   "name": "Shalini Dubey (demo)",
+   "name_hi": "शालिनी दुबे (डेमो)",
+   "offers": [
+    "gardening"
+   ],
+   "needs": [
+    "phone basics"
+   ],
+   "level": "beginner",
+   "area": "a5",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d51",
+   "name": "Rohit Saxena (demo)",
+   "name_hi": "रोहित सक्सेना (डेमो)",
+   "offers": [
+    "plumbing"
+   ],
+   "needs": [
+    "composting"
+   ],
+   "level": "intermediate",
+   "area": "a2",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d52",
+   "name": "Jyoti Mahajan (demo)",
+   "name_hi": "ज्योति महाजन (डेमो)",
+   "offers": [
+    "tailoring",
+    "phone basics"
+   ],
+   "needs": [
+    "cycle repair"
+   ],
+   "level": "intermediate",
+   "area": "a4",
+   "languages": [
+    "en"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "d53",
+   "name": "Waseem Ansari (demo)",
+   "name_hi": "वसीम अंसारी (डेमो)",
+   "offers": [
+    "carpentry"
+   ],
+   "needs": [
+    "gardening",
+    "plumbing"
+   ],
+   "level": "expert",
+   "area": "a1",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d54",
+   "name": "Bhavna Trivedi (demo)",
+   "name_hi": "भावना त्रिवेदी (डेमो)",
+   "offers": [
+    "cycle repair"
+   ],
+   "needs": [
+    "carpentry"
+   ],
+   "level": "expert",
+   "area": "a3",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d55",
+   "name": "Pritam Sen (demo)",
+   "name_hi": "प्रीतम सेन (डेमो)",
+   "offers": [
+    "phone basics",
+    "cycle repair"
+   ],
+   "needs": [
+    "composting",
+    "carpentry"
+   ],
+   "level": "beginner",
+   "area": "a5",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d56",
+   "name": "Komal Agarwal (demo)",
+   "name_hi": "कोमल अग्रवाल (डेमो)",
+   "offers": [
+    "composting"
+   ],
+   "needs": [
+    "tailoring"
+   ],
+   "level": "beginner",
+   "area": "a2",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d57",
+   "name": "Ramesh Naidu (demo)",
+   "name_hi": "रमेश नायडू (डेमो)",
+   "offers": [
+    "gardening"
+   ],
+   "needs": [
+    "phone basics"
+   ],
+   "level": "intermediate",
+   "area": "a4",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d58",
+   "name": "Swati Kamat (demo)",
+   "name_hi": "स्वाति कामत (डेमो)",
+   "offers": [
+    "plumbing",
+    "carpentry"
+   ],
+   "needs": [],
+   "level": "intermediate",
+   "area": "a1",
+   "languages": [
+    "en"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d59",
+   "name": "Aman Thakur (demo)",
+   "name_hi": "अमन ठाकुर (डेमो)",
+   "offers": [
+    "tailoring"
+   ],
+   "needs": [
+    "cycle repair",
+    "gardening"
+   ],
+   "level": "expert",
+   "area": "a3",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "d60",
+   "name": "Hema Krishnan (demo)",
+   "name_hi": "हेमा कृष्णन (डेमो)",
+   "offers": [
+    "carpentry"
+   ],
+   "needs": [
+    "gardening"
+   ],
+   "level": "expert",
+   "area": "a5",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d61",
+   "name": "Pankaj Shukla (demo)",
+   "name_hi": "पंकज शुक्ला (डेमो)",
+   "offers": [
+    "cycle repair",
+    "tailoring"
+   ],
+   "needs": [
+    "carpentry"
+   ],
+   "level": "beginner",
+   "area": "a2",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d62",
+   "name": "Rukhsar Shaikh (demo)",
+   "name_hi": "रुखसार शेख (डेमो)",
+   "offers": [
+    "phone basics"
+   ],
+   "needs": [
+    "composting"
+   ],
+   "level": "beginner",
+   "area": "a4",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d63",
+   "name": "Vivek Chandra (demo)",
+   "name_hi": "विवेक चंद्रा (डेमो)",
+   "offers": [
+    "composting"
+   ],
+   "needs": [
+    "tailoring",
+    "cycle repair"
+   ],
+   "level": "intermediate",
+   "area": "a1",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d64",
+   "name": "Madhuri Phadke (demo)",
+   "name_hi": "माधुरी फडके (डेमो)",
+   "offers": [
+    "gardening",
+    "plumbing"
+   ],
+   "needs": [
+    "phone basics"
+   ],
+   "level": "intermediate",
+   "area": "a3",
+   "languages": [
+    "en"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d65",
+   "name": "Sandeep Lal (demo)",
+   "name_hi": "संदीप लाल (डेमो)",
+   "offers": [
+    "plumbing"
+   ],
+   "needs": [
+    "composting"
+   ],
+   "level": "expert",
+   "area": "a5",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d66",
+   "name": "Anjali Bose (demo)",
+   "name_hi": "अंजलि बोस (डेमो)",
+   "offers": [
+    "tailoring"
+   ],
+   "needs": [
+    "cycle repair"
+   ],
+   "level": "expert",
+   "area": "a2",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "d67",
+   "name": "Ibrahim Qadri (demo)",
+   "name_hi": "इब्राहिम कादरी (डेमो)",
+   "offers": [
+    "carpentry",
+    "gardening"
+   ],
+   "needs": [
+    "plumbing"
+   ],
+   "level": "beginner",
+   "area": "a4",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d68",
+   "name": "Tanvi Gokhale (demo)",
+   "name_hi": "तन्वी गोखले (डेमो)",
+   "offers": [
+    "electrical"
+   ],
+   "needs": [
+    "carpentry"
+   ],
+   "level": "beginner",
+   "area": "a1",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d69",
+   "name": "Dhruv Sethi (demo)",
+   "name_hi": "ध्रुव सेठी (डेमो)",
+   "offers": [
+    "phone basics"
+   ],
+   "needs": [
+    "composting",
+    "carpentry"
+   ],
+   "level": "intermediate",
+   "area": "a3",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d70",
+   "name": "Parveen Akhtar (demo)",
+   "name_hi": "परवीन अख्तर (डेमो)",
+   "offers": [
+    "composting"
+   ],
+   "needs": [
+    "tailoring"
+   ],
+   "level": "intermediate",
+   "area": "a5",
+   "languages": [
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d71",
+   "name": "Kunal Bhatia (demo)",
+   "name_hi": "कुणाल भाटिया (डेमो)",
+   "offers": [
+    "gardening"
+   ],
+   "needs": [
+    "phone basics"
+   ],
+   "level": "expert",
+   "area": "a2",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d72",
+   "name": "Ritu Awasthi (demo)",
+   "name_hi": "ऋतु अवस्थी (डेमो)",
+   "offers": [
+    "plumbing"
+   ],
+   "needs": [],
+   "level": "expert",
+   "area": "a4",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d73",
+   "name": "Naresh Goyal (demo)",
+   "name_hi": "नरेश गोयल (डेमो)",
+   "offers": [
+    "tailoring",
+    "phone basics"
+   ],
+   "needs": [
+    "cycle repair",
+    "gardening"
+   ],
+   "level": "beginner",
+   "area": "a1",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "d74",
+   "name": "Sabina Fernandes (demo)",
+   "name_hi": "सबीना फर्नांडिस (डेमो)",
+   "offers": [
+    "carpentry"
+   ],
+   "needs": [
+    "gardening"
+   ],
+   "level": "beginner",
+   "area": "a3",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d75",
+   "name": "Girish Hegde (demo)",
+   "name_hi": "गिरीश हेगड़े (डेमो)",
+   "offers": [
+    "cycle repair"
+   ],
+   "needs": [
+    "carpentry",
+    "tailoring"
+   ],
+   "level": "intermediate",
+   "area": "a5",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d76",
+   "name": "Mamta Rawat (demo)",
+   "name_hi": "ममता रावत (डेमो)",
+   "offers": [
+    "phone basics",
+    "cycle repair"
+   ],
+   "needs": [
+    "composting"
+   ],
+   "level": "intermediate",
+   "area": "a2",
+   "languages": [
+    "en"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d77",
+   "name": "Yash Vardhan (demo)",
+   "name_hi": "यश वर्धन (डेमो)",
+   "offers": [
+    "composting"
+   ],
+   "needs": [
+    "tailoring",
+    "cycle repair"
+   ],
+   "level": "expert",
+   "area": "a4",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d78",
+   "name": "Nandini Rao (demo)",
+   "name_hi": "नंदिनी राव (डेमो)",
+   "offers": [
+    "gardening"
+   ],
+   "needs": [
+    "phone basics"
+   ],
+   "level": "expert",
+   "area": "a1",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "d79",
+   "name": "Tariq Hussain (demo)",
+   "name_hi": "तारिक हुसैन (डेमो)",
+   "offers": [
+    "plumbing",
+    "carpentry"
+   ],
+   "needs": [
+    "composting"
+   ],
+   "level": "beginner",
+   "area": "a3",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "d80",
+   "name": "Charu Bhardwaj (demo)",
+   "name_hi": "चारु भारद्वाज (डेमो)",
+   "offers": [
+    "tailoring"
+   ],
+   "needs": [
+    "cycle repair"
+   ],
+   "level": "beginner",
+   "area": "a5",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve"
    ]
   }
  ]
