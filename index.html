@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HunarSetu</title>
+<style>
+:root{--green:#1f4d3a;--green2:#2c6b50;--bg:#faf6ee;--card:#ffffff;--ink:#1d2b24;--muted:#5b675f;--gold:#f2a900;--gold-ink:#2b2100;--line:#e3dccb;--red:#b3261e;--redbg:#fdecea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI","Noto Sans Devanagari",Mangal,sans-serif}
+header{background:var(--green);color:#fff;padding:14px 16px}
+.wrap{max-width:980px;margin:0 auto;padding:0 12px}
+.hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:1.6rem}
+.tag{margin:2px 0 0;color:#ffe9b0}
+.langs button{background:transparent;color:#fff;border:1px solid #9bc4b0;padding:6px 14px;font-size:1rem;cursor:pointer}
+.langs button:first-child{border-radius:6px 0 0 6px}.langs button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.langs button[aria-pressed=true]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:700}
+.counter{background:#163a2b;border-radius:6px;padding:4px 10px;font-size:.9rem;display:inline-block;margin-top:8px}
+.notice{background:#fff3d1;border:1px solid #e9cf86;border-radius:8px;padding:10px 12px;margin:14px 0;font-size:.92rem}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+h2{margin:0 0 10px;font-size:1.2rem;color:var(--green)}
+h3{margin:12px 0 4px;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:3px}
+select,input[type=text],textarea{width:100%;font:inherit;padding:8px;border:1px solid #bdb59f;border-radius:6px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+button.btn{font:inherit;font-weight:700;background:var(--gold);color:var(--gold-ink);border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+button.btn.alt{background:#fff;border:2px solid var(--green);color:var(--green)}
+button.btn:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1a73e8;outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.muted{color:var(--muted);font-size:.9rem}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:700;background:#e8efe9;color:var(--green);border:1px solid #c9d9ce}
+.badge.rules{background:#fff3d1;color:#6b4e00;border-color:#e9cf86}
+.badge.gold{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.badge.high{background:#dff1e6}.badge.medium{background:#fff3d1;color:#6b4e00}.badge.low{background:#eee;color:#444}
+.block{background:var(--redbg);border:2px solid var(--red);border-radius:10px;padding:12px 14px;color:#5c130e}
+.block h2{color:var(--red);margin-bottom:6px}
+.ok{background:#e8f4ec;border:1px solid #bcd9c5;border-radius:8px;padding:8px 12px}
+.helper{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fffdf8}
+.helper.top{border-color:var(--gold);border-width:2px}
+.score{font-size:1.4rem;font-weight:800;color:var(--green)}
+ul{margin:4px 0;padding-left:20px}
+.step{display:flex;gap:10px;margin:8px 0;align-items:flex-start}
+.who{min-width:70px;text-align:center}
+.chart .r{margin:10px 0}.bar{height:14px;border-radius:3px;min-width:2px;display:inline-block;vertical-align:middle}
+.bar.o{background:var(--green2)}.bar.n{background:var(--gold)}
+.bl{display:flex;align-items:center;gap:6px;font-size:.85rem}
+.chk{display:flex;flex-wrap:wrap;gap:4px 14px}.chk label{font-weight:400;display:inline-flex;align-items:center;gap:5px;margin:0}
+.msg{margin-top:8px;font-weight:600}
+footer{padding:20px 12px;color:var(--muted);font-size:.85rem;text-align:center}
+@media(max-width:520px){h1{font-size:1.3rem}.step{flex-direction:column;gap:2px}.who{text-align:left}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="hrow">
+    <div><h1 data-i="title"></h1><p class="tag" data-i="tagline"></p></div>
+    <div class="langs" role="group" aria-label="Language / भाषा">
+      <button type="button" id="btn-en" aria-pressed="true">English</button><button type="button" id="btn-hi" aria-pressed="false">हिन्दी</button>
+    </div>
+  </div>
+  <span class="counter"><span data-i="counter"></span>: <b id="counter">0</b></span>
+</div></header>
+
+<main class="wrap">
+  <div class="notice" data-i="privacy"></div>
+
+  <section class="card" id="s1">
+    <h2 data-i="s1"></h2>
+    <div class="grid">
+      <div><label for="teach" data-i="teach"></label><select id="teach"></select></div>
+      <div><label for="area" data-i="area"></label><select id="area"></select></div>
+      <div><label for="free" data-i="free"></label><select id="free"></select></div>
+    </div>
+  </section>
+
+  <section class="card" id="s2">
+    <h2 data-i="s2"></h2>
+    <label for="problem" data-i="transcript"></label>
+    <textarea id="problem" maxlength="600" data-ph="placeholder"></textarea>
+    <div class="row">
+      <button type="button" class="btn alt" id="mic"></button>
+      <button type="button" class="btn" id="analyze"></button>
+      <span class="muted" id="voice-status" role="status"></span>
+    </div>
+    <p class="muted" data-i="hinglish"></p>
+  </section>
+
+  <div id="result" aria-live="polite"></div>
+  <div id="helpers"></div>
+  <div id="plan"></div>
+
+  <section class="card chart" id="chart-card">
+    <h2 data-i="chart_title"></h2>
+    <div class="row"><span class="badge" data-i="legend_off"></span><span class="badge gold" data-i="legend_need"></span></div>
+    <div id="chart"></div>
+    <p id="gap" style="font-weight:700"></p>
+  </section>
+
+  <section class="card" id="join-card">
+    <h2 data-i="join_title"></h2>
+    <p class="muted" data-i="join_note"></p>
+    <form id="join" autocomplete="off">
+      <div class="grid">
+        <div><label for="j-name" data-i="j_name"></label><input type="text" id="j-name" maxlength="30" required></div>
+        <div><label for="j-level" data-i="j_level"></label><select id="j-level"></select></div>
+        <div><label for="j-area" data-i="area"></label><select id="j-area"></select></div>
+      </div>
+      <h3 data-i="j_offers"></h3><div class="chk" id="j-offers"></div>
+      <h3 data-i="j_needs"></h3><div class="chk" id="j-needs"></div>
+      <h3 data-i="j_langs"></h3><div class="chk" id="j-langs"></div>
+      <h3 data-i="j_slots"></h3><div class="chk" id="j-slots"></div>
+      <div class="row"><button class="btn" type="submit" data-i="j_submit"></button></div>
+      <div class="msg" id="join-msg" role="status"></div>
+    </form>
+  </section>
+</main>
+<footer data-i="footer"></footer>
+
+<script>
+"use strict";
+const SKILLS=["tailoring","carpentry","cycle repair","phone basics","composting","gardening","plumbing","electrical"];
+const AREAS=["a1","a2","a3","a4","a5"], SLOTS=["weekday_eve","weekend_morn","weekend_eve"], LEVELS=["beginner","intermediate","expert"], LANGS=["hi","en"];
+
+const T={
+en:{
+title:"HunarSetu",tagline:"Before you throw it away, find the hands that can help you save it.",
+counter:"Repairs reported this session",
+privacy:"Please do not enter personal details (real names, phone numbers, addresses). The text you type or speak is sent to an AI service (Google Gemini) for analysis. If the AI is unavailable, simple keyword rules are used and clearly labelled “not AI”. All demo profiles are made up.",
+s1:"1. About you",teach:"A skill I can teach",area:"My area",free:"My free time",none:"Nothing in particular",
+s2:"2. What is broken?",transcript:"Type or speak the problem. What we heard appears here and you can edit it:",
+placeholder:"e.g. The zip of my bag is stuck / मेरा बैग फट गया है",hinglish:"You can write in Hindi, English or Hinglish (mixed).",
+mic:"🎤 Speak",mic_stop:"■ Stop",analyze:"Analyse the problem",analysing:"Analysing…",
+v_listening:"Listening… speak now.",v_na:"Voice input is not available in this browser. Please type the problem instead (Chrome works best).",v_err:"Voice did not work. You can type instead.",v_empty:"Please describe the problem first.",
+s3:"3. What we understood",item:"Item",problem:"Problem",skill:"Skill needed",causes:"Likely causes",followup:"A question that may help",answer:"Your answer (optional)",risk:"AI risk check",
+conf_low:"low confidence",conf_medium:"medium confidence",conf_high:"high confidence",
+risk_none:"No serious risk seen",risk_low:"Low risk (ordinary hand-tool repair)",
+src_ai:"Written by AI (Gemini)",src_rules:"Not AI: simple keyword rules",
+note_no_key:"No API key is set, so the AI was not used.",note_fail:"The AI call failed or gave an unusable answer, so keyword rules were used.",
+stale:"This text was written in the language you used earlier. Press “Analyse” again to get it in this language.",
+unknown_skill:"unknown",s4:"4. Safety check",safe:"Safety check passed: this looks like an ordinary hand-tool repair. Stop and ask a qualified repairer if anything feels unsafe.",
+blocked_title:"Not safe to repair yourself",blocked_advice:"Please contact a qualified repairer or technician. No helper matching and no plan are shown for this item.",
+emergency:"Fire or gas leak: move away from it and call 112 now.",
+c_electric:"Mains electricity (wiring, fans, lights, switches, chargers, appliances) can cause shock or fire.",
+c_gas:"Gas and cylinders can leak, explode or burn.",c_battery:"Damaged or swollen batteries can overheat and catch fire.",
+c_heat:"Overheating can lead to fire or burns.",c_fire:"Fire, smoke or burning is dangerous.",c_pressure:"Pressure cookers and pressure vessels can burst.",
+c_injury:"The AI flagged a risk of serious injury.",c_ai_text:"The analysis mentioned something unsafe (such as mains power, gas or batteries).",
+s5:"5. Top helpers",choose_skill:"We could not tell which skill is needed. Please choose one:",find:"Find helpers",
+no_match:"No one in the list offers this skill yet. Try joining below as a helper, or ask a local repairer.",
+score:"Score",of:"/ 100",two_way:"Two-way swap",one_way:"One-way help",why:"Why this match",
+r_skill:"Offers the skill you need",r_needs_mine:"Needs what you can teach",r_area:"Same area",r_language:"Shares your language",r_time:"Same free time",
+offers:"Offers",needs:"Needs",level:"Level",langs:"Languages",avail:"Available",
+make_plan:"Make a joint plan with this person",planning:"Writing the plan…",new_badge:"joined this session",
+s6:"6. Joint plan",who_me:"You",who_helper:"Helper",who_both:"Both",gain_me:"What you gain",gain_helper:"What your helper gains",
+repaired:"✔ We repaired it!",repaired_thanks:"Thank you! Counted.",plan_with:"Plan with",
+lvl_beginner:"Beginner",lvl_intermediate:"Intermediate",lvl_expert:"Experienced",
+l_hi:"Hindi",l_en:"English",
+chart_title:"Skill gap: offering vs needing",legend_off:"People offering",legend_need:"People needing",
+gap_none:"Right now, offers cover all needs in this list.",
+gap:(s,n,o)=>`Biggest gap: ${s}. ${n} ${n==1?"person needs":"people need"} it but only ${o} offer${o==1?"s":""} it.`,
+join_title:"Join as a helper (this session only)",join_note:"Adds a profile to this running session only. Use a first name or nickname; no phone numbers, addresses or other personal details.",
+j_name:"Name or nickname",j_level:"My level",j_offers:"Skills I offer (at least one)",j_needs:"Skills I need",j_langs:"Languages I speak",j_slots:"When I am free",
+j_submit:"Add my profile",j_ok:"Added! You now appear first among equal matches.",j_err:"Please check the form: a short name without numbers or contact details, and at least one skill, language and time.",
+footer:"HunarSetu is a demo. Always stop if a repair feels unsafe. SDG 12 (responsible consumption) · SDG 17 (partnerships).",
+demo:"(demo)",err_net:"Something went wrong talking to the local server. Please try again.",
+loading:"Working…"
+},
+hi:{
+title:"हुनरसेतु",tagline:"फेंकने से पहले, उन हाथों को ढूँढिए जो इसे बचाने में आपकी मदद कर सकें।",
+counter:"इस सत्र में दर्ज मरम्मतें",
+privacy:"कृपया निजी जानकारी (असली नाम, फोन नंबर, पता) न लिखें। आप जो लिखते या बोलते हैं, वह विश्लेषण के लिए एक AI सेवा (Google Gemini) को भेजा जाता है। AI न चले तो साधारण कीवर्ड नियम चलते हैं और उन पर साफ़ लिखा होता है “AI नहीं”। सभी डेमो प्रोफ़ाइल काल्पनिक हैं।",
+s1:"1. आपके बारे में",teach:"एक हुनर जो मैं सिखा सकता/सकती हूँ",area:"मेरा इलाका",free:"मेरा खाली समय",none:"कुछ खास नहीं",
+s2:"2. क्या टूटा है?",transcript:"समस्या लिखिए या बोलिए। जो हमने सुना वह यहाँ दिखेगा और आप उसे बदल सकते हैं:",
+placeholder:"जैसे: मेरा बैग फट गया है / my bag zip is stuck",hinglish:"आप हिंदी, अंग्रेज़ी या हिंग्लिश (मिली-जुली) में लिख सकते हैं।",
+mic:"🎤 बोलिए",mic_stop:"■ रोकिए",analyze:"समस्या समझिए",analysing:"समझ रहे हैं…",
+v_listening:"सुन रहे हैं… अब बोलिए।",v_na:"इस ब्राउज़र में आवाज़ से लिखना उपलब्ध नहीं है। कृपया समस्या टाइप कीजिए (Chrome सबसे अच्छा है)।",v_err:"आवाज़ काम नहीं की। आप टाइप कर सकते हैं।",v_empty:"पहले समस्या बताइए।",
+s3:"3. हमने क्या समझा",item:"चीज़",problem:"समस्या",skill:"ज़रूरी हुनर",causes:"संभावित कारण",followup:"एक सवाल जो मदद कर सकता है",answer:"आपका जवाब (वैकल्पिक)",risk:"AI जोखिम जाँच",
+conf_low:"कम भरोसा",conf_medium:"मध्यम भरोसा",conf_high:"ज़्यादा भरोसा",
+risk_none:"कोई गंभीर जोखिम नहीं दिखा",risk_low:"कम जोखिम (साधारण हाथ के औज़ारों की मरम्मत)",
+src_ai:"AI (Gemini) ने लिखा",src_rules:"AI नहीं: साधारण कीवर्ड नियम",
+note_no_key:"API कुंजी सेट नहीं है, इसलिए AI इस्तेमाल नहीं हुआ।",note_fail:"AI कॉल विफल रही या जवाब काम का नहीं था, इसलिए कीवर्ड नियम चले।",
+stale:"यह पाठ आपकी पिछली भाषा में लिखा गया था। इस भाषा में पाने के लिए फिर से “समझिए” दबाइए।",
+unknown_skill:"अज्ञात",s4:"4. सुरक्षा जाँच",safe:"सुरक्षा जाँच पास: यह साधारण हाथ के औज़ारों की मरम्मत लगती है। कुछ भी असुरक्षित लगे तो रुकिए और योग्य मिस्त्री से पूछिए।",
+blocked_title:"खुद ठीक करना सुरक्षित नहीं",blocked_advice:"कृपया किसी योग्य मिस्त्री या तकनीशियन से संपर्क कीजिए। इस चीज़ के लिए मददगार या योजना नहीं दिखाई जाएगी।",
+emergency:"आग या गैस रिसाव: वहाँ से दूर हटिए और अभी 112 पर कॉल कीजिए।",
+c_electric:"बिजली (तार, पंखे, लाइट, स्विच, चार्जर, उपकरण) से करंट या आग लग सकती है।",
+c_gas:"गैस और सिलेंडर से रिसाव, धमाका या आग हो सकती है।",c_battery:"खराब या फूली बैटरी गर्म होकर आग पकड़ सकती है।",
+c_heat:"ज़्यादा गर्म होने से आग या जलने का खतरा है।",c_fire:"आग, धुआँ या जलना खतरनाक है।",c_pressure:"प्रेशर कुकर और दबाव वाले बर्तन फट सकते हैं।",
+c_injury:"AI ने गंभीर चोट के खतरे का संकेत दिया।",c_ai_text:"विश्लेषण में कुछ असुरक्षित बात आई (जैसे बिजली, गैस या बैटरी)।",
+s5:"5. सबसे अच्छे मददगार",choose_skill:"हम समझ नहीं पाए कि कौन-सा हुनर चाहिए। कृपया एक चुनिए:",find:"मददगार ढूँढिए",
+no_match:"सूची में अभी कोई यह हुनर नहीं देता। नीचे मददगार के रूप में जुड़िए, या किसी स्थानीय मिस्त्री से पूछिए।",
+score:"अंक",of:"/ 100",two_way:"दोनों तरफ़ अदला-बदली",one_way:"एकतरफ़ा मदद",why:"यह मेल क्यों",
+r_skill:"आपका ज़रूरी हुनर देते हैं",r_needs_mine:"जो आप सिखा सकते हैं, वह चाहते हैं",r_area:"एक ही इलाका",r_language:"आपकी भाषा बोलते हैं",r_time:"खाली समय एक जैसा",
+offers:"देते हैं",needs:"चाहते हैं",level:"स्तर",langs:"भाषाएँ",avail:"उपलब्ध",
+make_plan:"इनके साथ मिलकर योजना बनाइए",planning:"योजना लिख रहे हैं…",new_badge:"इस सत्र में जुड़े",
+s6:"6. साझा योजना",who_me:"आप",who_helper:"मददगार",who_both:"दोनों",gain_me:"आपको क्या मिलेगा",gain_helper:"मददगार को क्या मिलेगा",
+repaired:"✔ हमने ठीक कर दिया!",repaired_thanks:"धन्यवाद! गिन लिया।",plan_with:"योजना:",
+lvl_beginner:"शुरुआती",lvl_intermediate:"मध्यम",lvl_expert:"अनुभवी",
+l_hi:"हिंदी",l_en:"अंग्रेज़ी",
+chart_title:"हुनर का अंतर: देने वाले बनाम चाहने वाले",legend_off:"देने वाले लोग",legend_need:"चाहने वाले लोग",
+gap_none:"अभी इस सूची में देने वाले सभी ज़रूरतों को पूरा करते हैं।",
+gap:(s,n,o)=>`सबसे बड़ा अंतर: ${s}। ${n} लोगों को इसकी ज़रूरत है, पर सिर्फ़ ${o} लोग इसे देते हैं।`,
+join_title:"मददगार के रूप में जुड़िए (सिर्फ़ इस सत्र के लिए)",join_note:"यह प्रोफ़ाइल सिर्फ़ इस चालू सत्र में जुड़ती है। पहला नाम या उपनाम लिखिए; फोन नंबर, पता या अन्य निजी जानकारी नहीं।",
+j_name:"नाम या उपनाम",j_level:"मेरा स्तर",j_offers:"मैं जो हुनर देता/देती हूँ (कम से कम एक)",j_needs:"मुझे जो हुनर चाहिए",j_langs:"मैं जो भाषाएँ बोलता/बोलती हूँ",j_slots:"मैं कब खाली हूँ",
+j_submit:"मेरी प्रोफ़ाइल जोड़िए",j_ok:"जुड़ गई! बराबर अंक होने पर अब आप सबसे पहले दिखेंगे।",j_err:"कृपया फ़ॉर्म जाँचिए: बिना अंक या संपर्क जानकारी वाला छोटा नाम, और कम से कम एक हुनर, भाषा और समय।",
+footer:"हुनरसेतु एक डेमो है। मरम्मत असुरक्षित लगे तो तुरंत रुकिए। SDG 12 (ज़िम्मेदार उपभोग) · SDG 17 (साझेदारी)।",
+demo:"(डेमो)",err_net:"लोकल सर्वर से बात करने में दिक्कत हुई। कृपया फिर कोशिश कीजिए।",
+loading:"काम चल रहा है…"
+}};
+const LBL={
+skill:{en:{"tailoring":"Tailoring","carpentry":"Carpentry","cycle repair":"Cycle repair","phone basics":"Phone basics","composting":"Composting","gardening":"Gardening","plumbing":"Plumbing","electrical":"Electrical"},
+       hi:{"tailoring":"सिलाई","carpentry":"बढ़ईगिरी","cycle repair":"साइकिल मरम्मत","phone basics":"फोन की बुनियादी बातें","composting":"खाद बनाना","gardening":"बागवानी","plumbing":"नलसाज़ी","electrical":"बिजली का काम"}},
+area:{en:{a1:"Riverside",a2:"Old Market",a3:"Green Park",a4:"Station Road",a5:"Hill View"},hi:{a1:"रिवरसाइड",a2:"पुराना बाज़ार",a3:"ग्रीन पार्क",a4:"स्टेशन रोड",a5:"हिल व्यू"}},
+slot:{en:{weekday_eve:"Weekday evenings",weekend_morn:"Weekend mornings",weekend_eve:"Weekend evenings"},hi:{weekday_eve:"सप्ताह के दिनों की शाम",weekend_morn:"सप्ताहांत की सुबह",weekend_eve:"सप्ताहांत की शाम"}}
+};
+
+const S={lang:"en",analysis:null,token:null,text:"",aLang:"en",source:"",note:"",blocked:null,skillOverride:null,matches:null,matchSkill:null,
+  plan:null,planFor:null,planLang:null,repairedDone:false,answer:"",profiles:[],stats:null,repaired:0,busy:false};
+
+const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==="function"?v(...a):(v===undefined?k:v)};
+const sk=s=>LBL.skill[S.lang][s]||s;
+function el(tag,props,...kids){const e=document.createElement(tag);
+  if(props)for(const[k,v]of Object.entries(props)){if(v==null||v===false)continue;
+    if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}
+  for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c instanceof Node?c:document.createTextNode(String(c)));}return e}
+const $=id=>document.getElementById(id);
+const nameOf=p=>S.lang==="hi"?(p.name_hi||p.name):p.name;
+
+async function api(path,body){
+  const r=await fetch(path,body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"http");return d}
+
+/* ---------- static text and selects ---------- */
+function fillSelect(sel,opts,keep){const cur=keep?sel.value:null;sel.replaceChildren(...opts.map(([v,l])=>el("option",{value:v},l)));if(cur&&opts.some(o=>o[0]===cur))sel.value=cur}
+function checks(id,items,labelFn,name){const box=$(id);const had=new Set([...box.querySelectorAll("input:checked")].map(i=>i.value));
+  box.replaceChildren(...items.map(v=>el("label",null,el("input",{type:"checkbox",value:v,name,checked:had.has(v)}),labelFn(v))))}
+function applyStatic(){
+  document.documentElement.lang=S.lang;document.title=t("title");
+  document.querySelectorAll("[data-i]").forEach(n=>n.textContent=t(n.dataset.i));
+  document.querySelectorAll("[data-ph]").forEach(n=>n.placeholder=t(n.dataset.ph));
+  $("btn-en").setAttribute("aria-pressed",S.lang==="en");$("btn-hi").setAttribute("aria-pressed",S.lang==="hi");
+  fillSelect($("teach"),[["none",t("none")],...SKILLS.map(s=>[s,sk(s)])],true);
+  fillSelect($("area"),AREAS.map(a=>[a,LBL.area[S.lang][a]]),true);
+  fillSelect($("free"),SLOTS.map(a=>[a,LBL.slot[S.lang][a]]),true);
+  fillSelect($("j-level"),LEVELS.map(a=>[a,t("lvl_"+a)]),true);
+  fillSelect($("j-area"),AREAS.map(a=>[a,LBL.area[S.lang][a]]),true);
+  checks("j-offers",SKILLS,sk,"offers");checks("j-needs",SKILLS,sk,"needs");
+  checks("j-langs",LANGS,l=>t("l_"+l),"langs");checks("j-slots",SLOTS,s=>LBL.slot[S.lang][s],"slots");
+  $("mic").textContent=recog&&listening?t("mic_stop"):t("mic");
+  $("analyze").textContent=S.busy==="analyze"?t("analysing"):t("analyze");
+  if(!SR)$("voice-status").textContent=t("v_na");
+  $("counter").textContent=S.repaired;
+}
+
+/* ---------- rendering ---------- */
+function stale(){return S.analysis&&S.aLang!==S.lang}
+function badge(txt,cls){return el("span",{class:"badge "+(cls||"")},txt)}
+function srcBadge(src){return badge(src==="ai"?t("src_ai"):t("src_rules"),src==="ai"?"":"rules")}
+function noteText(n){return n==="no_key"?t("note_no_key"):t("note_fail")}
+
+function renderResult(){
+  const box=$("result");box.replaceChildren();
+  if(S.blocked){box.append(blockCard(S.blocked));return}
+  const a=S.analysis;if(!a)return;
+  const c=el("section",{class:"card"},el("h2",null,t("s3")),
+    el("div",{class:"row"},srcBadge(S.source),S.source==="rules"?el("span",{class:"muted"},noteText(S.note)):null),
+    stale()?el("p",{class:"muted"},t("stale")):null,
+    el("p",null,el("b",null,t("item")+": "),a.item),
+    el("p",null,el("b",null,t("problem")+": "),a.problem),
+    el("p",null,el("b",null,t("skill")+": "),a.skill_needed==="unknown"?t("unknown_skill"):sk(a.skill_needed)),
+    el("h3",null,t("causes")),
+    el("ul",null,a.causes.map(x=>el("li",null,x.text," ",badge(t("conf_"+x.confidence),x.confidence)))),
+    el("p",null,el("b",null,t("risk")+": "),a.ai_risk==="none"?t("risk_none"):t("risk_low")),
+    el("h3",null,t("followup")),el("p",null,a.follow_up),
+    el("label",{for:"answer"},t("answer")),el("input",{type:"text",id:"answer",maxlength:"300",value:S.answer,oninput:e=>{S.answer=e.target.value}}),
+    el("h3",null,t("s4")),el("div",{class:"ok"},t("safe")));
+  box.append(c);
+}
+function blockCard(b){
+  const cats=b.categories;
+  return el("section",{class:"block",role:"alert"},el("h2",null,"⚠ "+t("blocked_title")),
+    el("ul",null,cats.map(x=>el("li",null,t("c_"+x)))),
+    el("p",null,el("b",null,t("blocked_advice"))),
+    b.emergency?el("p",null,el("b",null,"☎ "+t("emergency"))):null)}
+
+function reasonText(r){const pts={skill:40,needs_mine:25,area:15,language:10,time:10};return `${t("r_"+r)} (+${pts[r]})`}
+function renderHelpers(){
+  const box=$("helpers");box.replaceChildren();if(!S.analysis||S.blocked)return;
+  const card=el("section",{class:"card"},el("h2",null,t("s5")));box.append(card);
+  if(S.analysis.skill_needed==="unknown"){
+    const sel=el("select",{id:"skill-pick","aria-label":t("choose_skill")},SKILLS.filter(s=>s!=="electrical").map(s=>el("option",{value:s},sk(s))));
+    if(S.skillOverride)sel.value=S.skillOverride;
+    card.append(el("p",null,t("choose_skill")),sel,el("div",{class:"row"},el("button",{class:"btn",type:"button",onclick:()=>{S.skillOverride=sel.value;S.plan=null;doMatch()}},t("find"))));
+  }
+  if(!S.matches)return;
+  if(!S.matches.length){card.append(el("p",null,t("no_match")));return}
+  S.matches.forEach((m,i)=>{const p=m.profile;
+    card.append(el("div",{class:"helper"+(i===0?" top":"")},
+      el("div",{class:"row"},el("b",null,`${i+1}. ${nameOf(p)}`),p.joined?badge(t("new_badge"),"gold"):null,badge(m.type==="two_way"?"⇄ "+t("two_way"):"→ "+t("one_way"),m.type==="two_way"?"gold":"")),
+      el("div",null,el("span",{class:"muted"},t("score")+": "),el("span",{class:"score"},m.score)," ",el("span",{class:"muted"},t("of"))),
+      el("div",{class:"muted"},`${t("level")}: ${t("lvl_"+p.level)} · ${LBL.area[S.lang][p.area]} · ${t("langs")}: ${p.languages.map(l=>t("l_"+l)).join(", ")}`),
+      el("div",{class:"muted"},`${t("offers")}: ${p.offers.map(sk).join(", ")} · ${t("needs")}: ${p.needs.length?p.needs.map(sk).join(", "):"–"}`),
+      el("div",{class:"muted"},`${t("avail")}: ${p.available.map(s=>LBL.slot[S.lang][s]).join(", ")}`),
+      el("h3",null,t("why")),el("ul",null,m.reasons.map(r=>el("li",null,reasonText(r)))),
+      el("button",{class:"btn",type:"button",disabled:!!S.busy,onclick:()=>doPlan(p.id)},t("make_plan"))))});
+}
+function renderPlan(){
+  const box=$("plan");box.replaceChildren();if(!S.plan||S.blocked)return;
+  const who={me:t("who_me"),helper:t("who_helper"),both:t("who_both")};
+  const hp=S.matches&&S.matches.find(m=>m.profile.id===S.planFor);
+  const card=el("section",{class:"card"},el("h2",null,t("s6")+(hp?` · ${t("plan_with")} ${nameOf(hp.profile)}`:"")),
+    el("div",{class:"row"},srcBadge(S.plan.source),S.plan.source==="rules"?el("span",{class:"muted"},noteText(S.plan.note)):null),
+    S.planLang!==S.lang?el("p",{class:"muted"},t("stale")):null,
+    S.plan.plan.steps.map((s,i)=>el("div",{class:"step"},el("span",{class:"badge "+(s.who==="both"?"gold":"")+" who"},who[s.who]),el("span",null,`${i+1}. ${s.action}`))),
+    el("h3",null,t("gain_me")),el("p",null,S.plan.plan.gain_me),
+    el("h3",null,t("gain_helper")),el("p",null,S.plan.plan.gain_helper),
+    el("div",{class:"row"},el("button",{class:"btn",type:"button",disabled:S.repairedDone,onclick:doRepaired},S.repairedDone?t("repaired_thanks"):t("repaired"))));
+  box.append(card);
+}
+function renderChart(){
+  const st=S.stats;const box=$("chart");box.replaceChildren();if(!st)return;
+  const max=Math.max(1,...SKILLS.map(s=>Math.max(st.offering[s],st.needing[s])));
+  SKILLS.forEach(s=>{const o=st.offering[s],n=st.needing[s];
+    box.append(el("div",{class:"r",role:"img","aria-label":`${sk(s)}: ${t("legend_off")} ${o}, ${t("legend_need")} ${n}`},el("b",null,sk(s)),
+      el("div",{class:"bl"},el("span",{class:"bar o",style:`width:${Math.round(o/max*70)}%`}),el("span",null,o)),
+      el("div",{class:"bl"},el("span",{class:"bar n",style:`width:${Math.round(n/max*70)}%`}),el("span",null,n))))});
+  let best=null,gap=0;SKILLS.forEach(s=>{const g=st.needing[s]-st.offering[s];if(g>gap){gap=g;best=s}});
+  $("gap").textContent=best?t("gap",sk(best),st.needing[best],st.offering[best]):t("gap_none");
+}
+function renderAll(){applyStatic();renderResult();renderHelpers();renderPlan();renderChart()}
+
+/* ---------- actions ---------- */
+function me(){return{teach:$("teach").value,area:$("area").value,free:$("free").value,lang:S.lang}}
+async function doAnalyze(){
+  const text=$("problem").value.trim();
+  if(!text){$("voice-status").textContent=t("v_empty");return}
+  await runAnalysis(text,false);
+}
+async function runAnalysis(text,keep){
+  if(S.busy)return;S.busy="analyze";$("analyze").disabled=true;applyStatic();
+  const keepAnswer=keep?S.answer:"",keepSkill=keep?S.skillOverride:null;
+  S.analysis=S.token=S.matches=S.plan=S.blocked=S.skillOverride=null;S.answer=keepAnswer;S.repairedDone=false;renderResult();renderHelpers();renderPlan();
+  try{
+    const d=await api("/api/analyze",{text,lang:S.lang});
+    if(d.blocked){S.blocked=d}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.text=text.slice(0,600).replace(/\s+/g," ");S.aLang=S.lang;}
+  }catch(e){S.blocked=null;$("result").replaceChildren(el("section",{class:"card"},t("err_net")))}
+  S.busy=false;$("analyze").disabled=false;
+  if(S.analysis&&S.analysis.skill_needed==="unknown")S.skillOverride=keepSkill;
+  if(S.analysis&&(S.analysis.skill_needed!=="unknown"||S.skillOverride))await doMatch();
+  renderAll();
+}
+async function doMatch(){
+  if(!S.analysis||!S.token)return;
+  try{
+    const d=await api("/api/match",{analysis:S.analysis,token:S.token,text:S.text,lang:S.aLang,me:me(),skill:S.skillOverride});
+    if(d.blocked){S.blocked=d;S.matches=null}else{S.matches=d.matches;S.matchSkill=d.skill}
+  }catch(e){S.matches=null}
+  renderAll();
+}
+async function doPlan(id){
+  if(S.busy)return;S.busy="plan";renderHelpers();
+  const btns=document.querySelectorAll("#helpers .btn");btns.forEach(b=>{if(b.textContent===t("make_plan"))b.textContent=t("planning")});
+  try{
+    const d=await api("/api/plan",{analysis:S.analysis,token:S.token,text:S.text,lang:S.aLang,me:me(),skill:S.skillOverride||S.matchSkill,helper_id:id,answer:S.answer.trim()});
+    if(d.blocked){S.blocked=d;S.plan=null}else{S.plan=d;S.planFor=id;S.planLang=S.lang;S.repairedDone=false}
+  }catch(e){S.plan=null;$("plan").replaceChildren(el("section",{class:"card"},t("err_net")))}
+  S.busy=false;renderAll();
+  if(S.plan)$("plan").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function doRepaired(){
+  try{const d=await api("/api/repaired",{});S.repaired=d.repaired;S.repairedDone=true}catch(e){}
+  renderAll();
+}
+async function loadProfiles(){
+  try{const d=await api("/api/profiles");S.profiles=d.profiles;S.stats=d.stats;S.repaired=d.repaired}catch(e){}
+  renderAll();
+}
+async function setLang(l){
+  if(l===S.lang)return;S.lang=l;renderAll();
+  // re-run the analysis (and plan) so the AI / rule text also switches language
+  if(S.busy||!S.analysis||!S.text)return;
+  const planId=S.plan?S.planFor:null;
+  await runAnalysis(S.text,true);
+  if(planId&&S.matches&&S.matches.some(m=>m.profile.id===planId))await doPlan(planId);
+}
+
+/* ---------- voice (Web Speech API) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recog=null,listening=false;
+function toggleMic(){
+  if(!SR){$("voice-status").textContent=t("v_na");return}
+  if(listening){recog.stop();return}
+  recog=new SR();recog.lang=S.lang==="hi"?"hi-IN":"en-IN";recog.interimResults=true;recog.continuous=false;
+  const base=$("problem").value.trim();
+  recog.onresult=ev=>{let s="";for(const r of ev.results)s+=r[0].transcript;$("problem").value=(base?base+" ":"")+s};
+  recog.onerror=()=>{$("voice-status").textContent=t("v_err")};
+  recog.onend=()=>{listening=false;if($("voice-status").textContent===t("v_listening"))$("voice-status").textContent="";$("mic").textContent=t("mic")};
+  try{recog.start();listening=true;$("voice-status").textContent=t("v_listening");$("mic").textContent=t("mic_stop")}catch(e){$("voice-status").textContent=t("v_err")}
+}
+
+/* ---------- join form ---------- */
+async function doJoin(ev){
+  ev.preventDefault();
+  const vals=n=>[...document.querySelectorAll(`#join input[name=${n}]:checked`)].map(i=>i.value);
+  const body={name:$("j-name").value,level:$("j-level").value,area:$("j-area").value,offers:vals("offers"),needs:vals("needs"),languages:vals("langs"),available:vals("slots")};
+  const msg=$("join-msg");
+  try{const d=await api("/api/join",body);S.profiles=d.profiles;S.stats=d.stats;msg.textContent=t("j_ok");$("join").reset();await doMatch();}
+  catch(e){msg.textContent=t("j_err")}
+  renderAll();
+}
+
+/* ---------- wire up ---------- */
+$("btn-en").onclick=()=>setLang("en");$("btn-hi").onclick=()=>setLang("hi");
+$("analyze").onclick=doAnalyze;$("mic").onclick=toggleMic;$("join").addEventListener("submit",doJoin);
+["teach","area","free"].forEach(id=>$(id).addEventListener("change",()=>{S.plan=null;if(S.analysis)doMatch()}));
+if(!SR){$("mic").disabled=true}
+applyStatic();loadProfiles();
+</script>
+</body>
+</html>
