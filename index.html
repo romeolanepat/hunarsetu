@@ -210,7 +210,7 @@ footer{padding:26px 16px 40px;color:var(--muted);font-size:.85rem;text-align:cen
         <span><b data-i="photo_add"></b><span class="muted" data-i="photo_hint"></span></span>
         <input type="file" id="photo" accept="image/*">
       </label>
-      <div class="thumb" id="thumb" hidden><img id="thumb-img" alt=""><div><div class="status" id="thumb-info"></div><button type="button" class="btn alt small" id="photo-remove"></button></div></div>
+      <div class="thumb" id="thumb" hidden><img id="thumb-img" alt="" data-alt="photo_alt"><div><div class="status" id="thumb-info"></div><button type="button" class="btn alt small" id="photo-remove"></button></div></div>
       <label for="problem" data-i="transcript"></label>
       <textarea id="problem" maxlength="600" data-ph="placeholder"></textarea>
       <div class="muted" data-i="samples_label" style="margin-top:8px"></div>
@@ -272,7 +272,7 @@ static_note:"Static demo mode: no server was found, so everything runs inside yo
 p1:"Describe",p2:"AI analysis",p3:"Safety",p4:"Helpers",p5:"Plan",
 s1:"About you",s1_sub:"Used to find the best match for you.",teach:"A skill I can teach",area:"My area",free:"My free time",none:"Nothing in particular",
 s2:"What is broken?",s2_sub:"Describe it by typing or speaking (needed). Adding a photo is optional but helps the AI.",
-photo_add:"Add a photo (optional)",photo_hint:"Choose a picture of the broken item from your device.",photo_remove:"Remove photo",
+photo_add:"Add a photo (optional)",photo_hint:"Choose a picture of the broken item from your device.",photo_remove:"Remove photo",photo_alt:"Your selected photo",
 photo_ready:(kb)=>`Photo ready · ${kb} KB`,photo_bad:"This file is not a usable picture. Please choose a JPG, PNG or WEBP photo.",photo_big:"This photo is too large. Please choose a smaller one.",photo_static:"Photo added, but demo mode cannot analyse photos.",
 transcript:"Type or speak the problem. What we heard appears here and you can edit it:",
 placeholder:"e.g. The zip of my bag is stuck / मेरा बैग फट गया है",samples_label:"Try an example:",
@@ -284,7 +284,7 @@ s3:"What we understood",item:"Item",problem:"Problem",skill:"Skill needed",cause
 photo_seen:"Seen in your photo",
 risk_none:"No serious risk seen",risk_low:"Low risk (ordinary hand-tool repair)",
 conf_low:"low confidence",conf_medium:"medium confidence",conf_high:"high confidence",
-src_ai:"Written by AI",src_rules:"Not AI: keyword rules",
+src_ai:"Written by AI",src_ai_cached:"AI answer saved from earlier",src_rules:"Not AI: keyword rules",
 note_no_key:"No API key is set, so the AI was not used.",note_fail:"The AI did not answer in time or gave an unusable answer, so keyword rules were used.",note_static:"Demo mode: no AI is used here.",
 photo_not:"Your photo could not be analysed this time.",stale:"This text was written in the language you used earlier. Press “Analyse” again to get it in this language.",retry_ai:"↻ Try AI again",
 nlp_title:"Language and keyword check (runs on this computer, no AI)",nlp_lang:"Language noticed",nlp_words:"Key words noticed",nlp_none:"no known repair words",
@@ -326,7 +326,7 @@ static_note:"स्थिर डेमो मोड: कोई सर्वर �
 p1:"बताइए",p2:"AI विश्लेषण",p3:"सुरक्षा",p4:"मददगार",p5:"योजना",
 s1:"आपके बारे में",s1_sub:"आपके लिए सबसे अच्छा मेल ढूँढने में काम आता है।",teach:"एक हुनर जो मैं सिखा सकता/सकती हूँ",area:"मेरा इलाका",free:"मेरा खाली समय",none:"कुछ खास नहीं",
 s2:"क्या टूटा है?",s2_sub:"टाइप करके या बोलकर बताइए (ज़रूरी)। फोटो जोड़ना वैकल्पिक है, पर AI की मदद करता है।",
-photo_add:"फोटो जोड़िए (वैकल्पिक)",photo_hint:"अपने डिवाइस से टूटी चीज़ की तस्वीर चुनिए।",photo_remove:"फोटो हटाइए",
+photo_add:"फोटो जोड़िए (वैकल्पिक)",photo_hint:"अपने डिवाइस से टूटी चीज़ की तस्वीर चुनिए।",photo_remove:"फोटो हटाइए",photo_alt:"आपकी चुनी हुई फोटो",
 photo_ready:(kb)=>`फोटो तैयार · ${kb} KB`,photo_bad:"यह फ़ाइल काम की तस्वीर नहीं है। कृपया JPG, PNG या WEBP फोटो चुनिए।",photo_big:"यह फोटो बहुत बड़ी है। कृपया छोटी फोटो चुनिए।",photo_static:"फोटो जुड़ गई, पर डेमो मोड फोटो का विश्लेषण नहीं कर सकता।",
 transcript:"समस्या लिखिए या बोलिए। जो हमने सुना वह यहाँ दिखेगा और आप उसे बदल सकते हैं:",
 placeholder:"जैसे: मेरा बैग फट गया है / my bag zip is stuck",samples_label:"एक उदाहरण आज़माइए:",
@@ -338,7 +338,7 @@ s3:"हमने क्या समझा",item:"चीज़",problem:"सम�
 photo_seen:"आपकी फोटो में दिखा",
 risk_none:"कोई गंभीर जोखिम नहीं दिखा",risk_low:"कम जोखिम (साधारण हाथ के औज़ारों की मरम्मत)",
 conf_low:"कम भरोसा",conf_medium:"मध्यम भरोसा",conf_high:"ज़्यादा भरोसा",
-src_ai:"AI ने लिखा",src_rules:"AI नहीं: कीवर्ड नियम",
+src_ai:"AI ने लिखा",src_ai_cached:"पहले का सहेजा AI जवाब",src_rules:"AI नहीं: कीवर्ड नियम",
 note_no_key:"API कुंजी सेट नहीं है, इसलिए AI इस्तेमाल नहीं हुआ।",note_fail:"AI ने समय पर जवाब नहीं दिया या जवाब काम का नहीं था, इसलिए कीवर्ड नियम चले।",note_static:"डेमो मोड: यहाँ AI इस्तेमाल नहीं होता।",
 photo_not:"इस बार आपकी फोटो का विश्लेषण नहीं हो सका।",stale:"यह पाठ आपकी पिछली भाषा में लिखा गया था। इस भाषा में पाने के लिए फिर से “समझिए” दबाइए।",retry_ai:"↻ AI से फिर कोशिश कीजिए",
 nlp_title:"भाषा और कीवर्ड जाँच (इसी कंप्यूटर पर चलती है, AI नहीं)",nlp_lang:"पहचानी गई भाषा",nlp_words:"पहचाने गए मुख्य शब्द",nlp_none:"कोई जाना-पहचाना मरम्मत शब्द नहीं",
@@ -380,7 +380,7 @@ slot:{en:{weekday_eve:"Weekday evenings",weekend_morn:"Weekend mornings",weekend
 };
 /*I18N-END*/
 
-const S={lang:"en",photo:null,analysis:null,token:null,text:"",aLang:"en",source:"",note:"",model:"",photoUsed:"none",nlp:null,skillBy:"",agrees:false,
+const S={lang:"en",photo:null,analysis:null,token:null,text:"",aLang:"en",source:"",note:"",model:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
   blocked:null,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",statusKey:"",repairedDone:false,answer:"",
   profiles:[],stats:null,repaired:0,busy:false,aiOn:false,models:[],loading:""};
 
@@ -433,7 +433,7 @@ function applyStatic(){
 
 /* ---------- rendering ---------- */
 const stale=()=>S.analysis&&S.aLang!==S.lang;
-function srcBadge(src,model){return src==="ai"?chip("✦ "+t("src_ai")+(model?" · "+model:""),"gold"):chip(t("src_rules"),"soft")}
+function srcBadge(src,model,cached){return src==="ai"?chip("✦ "+t(cached?"src_ai_cached":"src_ai")+(model?" · "+model:""),"gold"):chip(t("src_rules"),"soft")}
 function noteText(n){return n==="static"?t("note_static"):n==="no_key"?t("note_no_key"):t("note_fail")}
 function retryBtn(fn){return !STATIC&&S.aiOn?el("button",{class:"btn alt small",type:"button",disabled:!!S.busy,onclick:fn},t("retry_ai")):null}
 
@@ -453,7 +453,7 @@ function renderResult(){
   const a=S.analysis;if(!a)return;
   const nlp=S.nlp;
   const c=el("section",{class:"panel"},
-    el("h2",null,el("span",{class:"num"},"✓"),t("s3"),srcBadge(S.source,S.model),S.source==="rules"?retryBtn(retryAnalysis):null),
+    el("h2",null,el("span",{class:"num"},"✓"),t("s3"),srcBadge(S.source,S.model,S.cached),S.source==="rules"?retryBtn(retryAnalysis):null),
     S.source==="rules"?el("p",{class:"sub"},noteText(S.note)):null,
     S.photoUsed==="not_analysed"?el("p",{class:"sub"},"📷 "+t("photo_not")):null,
     stale()?el("p",{class:"sub"},"⚠ "+t("stale")):null,
@@ -518,7 +518,7 @@ function renderPlan(){
   const who={me:t("who_me"),helper:t("who_helper"),both:t("who_both")},cls={me:"",helper:"gold",both:"soft"};
   const hp=S.matches&&S.matches.find(m=>m.profile.id===S.planFor);
   box.append(el("section",{class:"panel",id:"plan-card"},
-    el("h2",null,el("span",{class:"num"},"5"),t("s6")+(hp?` · ${t("plan_with")} ${nameOf(hp.profile)}`:""),srcBadge(S.plan.source,S.plan.model),S.plan.source==="rules"?retryBtn(()=>doPlan(S.planFor)):null),
+    el("h2",null,el("span",{class:"num"},"5"),t("s6")+(hp?` · ${t("plan_with")} ${nameOf(hp.profile)}`:""),srcBadge(S.plan.source,S.plan.model,S.plan.cached),S.plan.source==="rules"?retryBtn(()=>doPlan(S.planFor)):null),
     S.plan.source==="rules"?el("p",{class:"sub"},noteText(S.plan.note)):null,
     S.planLang!==S.lang?el("p",{class:"sub"},"⚠ "+t("stale")):null,
     el("ol",{class:"steps"},S.plan.plan.steps.map((s,i)=>el("li",null,el("div",{class:"n"},i+1),el("div",{class:"t"},chip(who[s.who],cls[s.who]),el("div",null,s.action))))),
@@ -544,7 +544,7 @@ function setStatus(key,err){S.statusKey=key||"";const e=$("voice-status");e.text
 /* ---------- photo ---------- */
 function setThumb(){
   $("thumb").hidden=!S.photo;if(!S.photo)return;
-  $("thumb-img").src=S.photo.dataUrl;
+  $("thumb-img").src=S.photo.dataUrl;$("thumb-img").alt=t("photo_alt");
   $("thumb-info").textContent=STATIC?t("photo_static"):t("photo_ready",S.photo.kb);
 }
 function loadImage(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error("img"));
@@ -586,7 +586,7 @@ async function runAnalysis(text,keep){
   try{
     const body={text,lang:S.lang};if(S.photo&&!STATIC)body.image={mime:S.photo.mime,data:S.photo.b64};
     const d=await api("api/analyze",body,110000);
-    if(d.blocked){S.blocked=d}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.model=d.model||"";S.photoUsed=d.photo||"none";S.nlp=d.nlp||null;S.skillBy=d.skill_by||"";S.agrees=!!d.nlp_agrees;
+    if(d.blocked){S.blocked=d}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.model=d.model||"";S.cached=!!d.cached;S.photoUsed=d.photo||"none";S.nlp=d.nlp||null;S.skillBy=d.skill_by||"";S.agrees=!!d.nlp_agrees;
       S.text=text.slice(0,600).replace(/\s+/g," ");S.aLang=S.lang}
   }catch(e){S.analysis=null;S.errMsg=e.name==="AbortError"?t("err_slow"):t("err_net")}
   S.loading="";S.busy=false;$("analyze").disabled=false;
@@ -654,6 +654,8 @@ async function doJoin(ev){
   const vals=n=>[...document.querySelectorAll(`#join input[name=${n}]:checked`)].map(i=>i.value);
   const body={name:$("j-name").value,level:$("j-level").value,area:$("j-area").value,offers:vals("offers"),needs:vals("needs"),languages:vals("langs"),available:vals("slots")};
   const msg=$("join-msg");
+  const nm=body.name.trim();
+  if(nm.length<2||/\d{5,}|@|https?:|www\./i.test(nm)||!body.offers.length||!body.languages.length||!body.available.length){msg.textContent=t("j_err");return}
   try{const d=await api("api/join",body);S.profiles=d.profiles;S.stats=d.stats;msg.textContent=t("j_ok");$("join").reset();await doMatch();}
   catch(e){msg.textContent=t("j_err")}
   renderAll();

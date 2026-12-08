@@ -53,6 +53,7 @@ class Safety(unittest.TestCase):
 
 class Analysis(unittest.TestCase):
     def setUp(self):
+        server._ai_cache.clear()
         self._orig = server.call_gemini
 
     def tearDown(self):
@@ -176,6 +177,7 @@ class Join(unittest.TestCase):
 
 class Plan(unittest.TestCase):
     def setUp(self):
+        server._ai_cache.clear()
         self._orig = server.call_gemini
         server.call_gemini = lambda *a, **k: (_ for _ in ()).throw(server.AIError("no_key"))
 
@@ -384,6 +386,7 @@ JPG = base64.b64encode(b"\xff\xd8\xff\xe0" + b"0" * 64).decode()
 
 class Photo(unittest.TestCase):
     def setUp(self):
+        server._ai_cache.clear()
         self._orig = server.call_gemini
 
     def tearDown(self):
@@ -580,6 +583,53 @@ class DemoCoverage(unittest.TestCase):
         for p in ps:
             self.assertTrue(p["name"].endswith("(demo)") and p["name_hi"].endswith("(डेमो)"))
             self.assertEqual(set(p["offers"]) & set(p["needs"]), set())
+
+
+class AiCache(unittest.TestCase):
+    """If Gemini goes down, an earlier validated AI answer to the same request is re-used and labelled; nothing else is invented."""
+
+    def setUp(self):
+        server._ai_cache.clear()
+        self._orig = server.call_gemini
+        server._ai_cache.clear()
+
+    def tearDown(self):
+        server.call_gemini = self._orig
+        server._ai_cache.clear()
+
+    def test_saved_answer_used_when_ai_down(self):
+        good = {"item": "chair", "problem": "leg loose", "skill_needed": "carpentry", "ai_risk": "low", "follow_up": "Which leg?",
+                "causes": [{"text": "screw loose", "confidence": "high"}], "visible_in_photo": "", "_model": "m1"}
+        server.call_gemini = lambda *a, **k: dict(good)
+        r1 = server.analyze("my chair leg is loose", "en")
+        self.assertEqual((r1["source"], r1["cached"]), ("ai", False))
+        server.call_gemini = lambda *a, **k: (_ for _ in ()).throw(server.AIError("http_503"))
+        r2 = server.analyze("my chair leg is loose", "en")
+        self.assertEqual((r2["source"], r2["cached"], r2["model"]), ("ai", True, "m1"))
+        self.assertEqual(r2["analysis"]["item"], "chair")
+        r3 = server.analyze("my chair is broken in a different way", "en")  # never answered before: honest fallback
+        self.assertEqual((r3["source"], r3["cached"]), ("rules", False))
+
+    def test_cache_is_per_language_and_bounded(self):
+        server.cache_put("a", 1)
+        self.assertEqual(server.cache_get("a"), 1)
+        for i in range(server._AI_CACHE_MAX + 20):
+            server.cache_put("k%d" % i, i)
+        self.assertLessEqual(len(server._ai_cache), server._AI_CACHE_MAX)
+        self.assertNotEqual(server.cache_key("analysis", "x", "en", ""), server.cache_key("analysis", "x", "hi", ""))
+
+    def test_plan_cache(self):
+        server.call_gemini = lambda *a, **k: (_ for _ in ()).throw(server.AIError("no_key"))
+        r = server.analyze("my chairs are broken", "en")
+        me = {"teach": "gardening", "area": "a1", "free": "weekday_eve", "lang": "en"}
+        d = {"analysis": r["analysis"], "token": r["token"], "text": "my chairs are broken", "lang": "en", "me": me}
+        d["helper_id"] = server.do_match(d)["matches"][0]["profile"]["id"]
+        plan = {"steps": [{"who": "both", "action": "Look at the joint together"}], "gain_me": "a skill", "gain_helper": "practice", "_model": "m9"}
+        server.call_gemini = lambda *a, **k: dict(plan)
+        self.assertEqual(server.do_plan(d)["cached"], False)
+        server.call_gemini = lambda *a, **k: (_ for _ in ()).throw(server.AIError("http_503"))
+        p2 = server.do_plan(d)
+        self.assertEqual((p2["source"], p2["cached"], p2["model"]), ("ai", True, "m9"))
 
 
 if __name__ == "__main__":

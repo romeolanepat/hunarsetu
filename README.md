@@ -31,6 +31,17 @@ GitHub Pages serves files only, so there is no Python server there. When `index.
 - Joined profiles and the counter reset on page reload. Voice input still works in Chrome (it uses the browser's own speech service).
 For real AI answers, run the app locally with `run.bat` (or host `server.py` somewhere that can keep the key secret).
 
+## Demo script (about 5 minutes)
+Before the demo: double-click `run.bat`, check the header chip says **"AI ready"**, and rehearse your demo inputs once (a repeated request can be answered from the saved AI answer if the internet drops, and is labelled as such).
+1. **Blocked first (safety):** type `my fans are not working` or say it in Hindi: `मेरा पंखा घूम नहीं रहा`. The red box appears, no helpers, no plan. Try `gas smell from cylinder` to show the 112 advice. Say: the fixed code rules decide this, the AI cannot override them.
+2. **Normal flow with a photo:** choose "A skill I can teach: Gardening", add a photo of a broken item (any chair, bag or cycle photo), type or speak `meri kursi ka pair dheela ho gaya hai` (Hinglish). Show: what the AI saw in the photo, the **language and keyword check** box (NLP, runs locally), the likely causes with confidence, and the safety-check pass.
+3. **Matching (code, not AI):** the top 3 of 80 profiles with scores and reasons, "two-way swap" vs "one-way help". Change area/free time and watch the ranking change.
+4. **Joint plan:** press "Make a joint plan", show who does what and what each person gains, then "We repaired it!" and the counter.
+5. **Hindi:** press हिन्दी: every label, dropdown, reason and the chart switches, and the AI text is rewritten in Hindi.
+6. **Data:** the skill-gap chart and the one-sentence "biggest gap"; add yourself with "Join as a helper" and show that you now appear first among equal matches.
+Good inputs that always find three helpers: `My bag zip is stuck`, `My cycle tyre has a puncture`, `The kitchen tap keeps dripping`, `My plant leaves are turning yellow`, `Phone screen is very slow`, `मेरे बैग की ज़िप अटक गई है`.
+**If the AI is slow or busy:** the server retries and switches to a backup model by itself. If it still fails, the page says so, uses clearly labelled keyword rules, and shows a **"Try AI again"** button; the demo can continue.
+
 ## Who does what
 | | Role |
 |---|---|

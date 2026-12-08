@@ -6,6 +6,7 @@ Roles: AI (Gemini) reads the problem and writes the plan text.
 """
 import base64
 import binascii
+import copy
 import hashlib
 import hmac
 import json
@@ -371,6 +372,28 @@ def analysis_block_categories(a):
     return cats
 
 
+_ai_cache = {}  # in memory only (never written to disk): a validated AI answer, re-used if Gemini is down for the same request
+_AI_CACHE_MAX = 300
+
+
+def cache_key(*parts):
+    return hashlib.sha256(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def cache_put(key, value):
+    with _lock:
+        _ai_cache.pop(key, None)
+        _ai_cache[key] = copy.deepcopy(value)
+        while len(_ai_cache) > _AI_CACHE_MAX:
+            _ai_cache.pop(next(iter(_ai_cache)))
+
+
+def cache_get(key):
+    with _lock:
+        v = _ai_cache.get(key)
+    return copy.deepcopy(v) if v is not None else None
+
+
 def analyze(text, lang, image=None):
     text = clean_input_text(text)
     image = validate_image(image)
@@ -378,16 +401,23 @@ def analyze(text, lang, image=None):
     if cats:  # fixed rules run first; the AI is never asked about a blocked item
         return block_info(cats)
     nlp = nlp_analyze(text)
-    source, note, model, photo = "ai", "", "", "none"
+    source, note, model, photo, cached = "ai", "", "", "none", False
+    ckey = cache_key("analysis", text, lang, hashlib.sha256(image["data"].encode()).hexdigest() if image else "")
     try:
         raw = call_gemini(ANALYZE_SYSTEM + "Write item, problem, causes[].text, follow_up and visible_in_photo in %s." % lang_name(lang),
                           wrap_user(text), image=image)
         model = raw.pop("_model", "") if isinstance(raw, dict) else ""
         a = validate_analysis(raw)
         photo = "used" if image else "none"
+        cache_put(ckey, (a, model))
     except AIError as e:
-        a, source, note = rule_analysis(text, lang), "rules", str(e)
-        photo = "not_analysed" if image else "none"
+        hit = cache_get(ckey)
+        if hit:  # Gemini is busy/down but answered this exact request earlier: re-use it, labelled as saved
+            (a, model), cached, note = hit, True, str(e)
+            photo = "used" if image else "none"
+        else:
+            a, source, note = rule_analysis(text, lang), "rules", str(e)
+            photo = "not_analysed" if image else "none"
     except ValueError:
         a, source, note = rule_analysis(text, lang), "rules", "invalid_ai_response"
         photo = "not_analysed" if image else "none"
@@ -399,7 +429,7 @@ def analyze(text, lang, image=None):
     cats = analysis_block_categories(a)
     if cats:
         return block_info(cats)
-    return {"blocked": False, "analysis": a, "source": source, "note": note, "model": model, "photo": photo,
+    return {"blocked": False, "analysis": a, "source": source, "note": note, "model": model, "photo": photo, "cached": cached,
             "nlp": nlp, "skill_by": skill_by, "nlp_agrees": agree,
             "token": sign({"a": a, "t": text, "l": lang})}
 
@@ -604,18 +634,25 @@ def do_plan(d):
         "helper_offers": helper["offers"], "helper_needs": helper["needs"], "helper_level": helper["level"],
         "two_way_swap": two_way,
     }
-    source, note = "ai", ""
+    source, note, model, cached = "ai", "", "", False
+    ckey = cache_key("plan", payload, lang)
     try:
         raw = call_gemini(PLAN_SYSTEM + "Write all text in %s." % lang_name(lang),
-                          "<data>\n%s\n</data>" % json.dumps(payload, ensure_ascii=False).replace("</data>", ""), 1600)
+                          "<data>\n%s\n</data>" % json.dumps(payload, ensure_ascii=False).replace("</data>", ""), 2048)
+        model = raw.pop("_model", "") if isinstance(raw, dict) else ""
         plan = validate_plan(raw)
+        cache_put(ckey, (plan, model))
     except AIError as e:
-        plan, source, note = None, "rules", str(e)
+        hit = cache_get(ckey)
+        if hit:
+            (plan, model), cached, note = hit, True, str(e)
+        else:
+            plan, source, note = None, "rules", str(e)
     except ValueError:
         plan, source, note = None, "rules", "invalid_ai_response"
     if plan is None:
         plan = template_plan(a, skill, helper, two_way, teach, lang)
-    return {"blocked": False, "plan": plan, "source": source, "note": note, "type": r["type"]}
+    return {"blocked": False, "plan": plan, "source": source, "note": note, "model": model, "cached": cached, "type": r["type"]}
 
 
 # --------------------------------------------------------------------------- HTTP
