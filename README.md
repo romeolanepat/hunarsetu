@@ -33,7 +33,7 @@ For real AI answers, run the app locally with `run.bat` (or host `server.py` som
 
 ## Demo script (about 5 minutes)
 Before the demo: double-click `run.bat`, check the header chip says **"AI ready"**, and rehearse your demo inputs once (a repeated request can be answered from the saved AI answer if the internet drops, and is labelled as such).
-1. **Blocked first (safety):** type `my fans are not working` or say it in Hindi: `मेरा पंखा घूम नहीं रहा`. The red box appears, no helpers, no plan. Try `gas smell from cylinder` to show the 112 advice. Say: the fixed code rules decide this, the AI cannot override them.
+1. **Blocked first (safety):** type `my fans are not working` or say it in Hindi: `मेरा पंखा घूम नहीं रहा`. The red box appears with no DIY plan and no peer helpers; instead the top 3 matching **electricians** are shown. Try `gas smell from cylinder` to show the 112 advice and gas technicians, and `phone battery is swollen` for electronics repairers. Say: the fixed code rules decide this, the AI cannot override them.
 2. **Normal flow with a photo:** choose "A skill I can teach: Gardening", add a photo of a broken item (any chair, bag or cycle photo), type or speak `meri kursi ka pair dheela ho gaya hai` (Hinglish). Show: what the AI saw in the photo, the **language and keyword check** box (NLP, runs locally), the likely causes with confidence, and the safety-check pass.
 3. **Matching (code, not AI):** the top 3 of 80 profiles with scores and reasons, "two-way swap" vs "one-way help". Change area/free time and watch the ranking change.
 4. **Joint plan:** press "Make a joint plan", show who does what and what each person gains, then "We repaired it!" and the counter.
@@ -51,7 +51,7 @@ Good inputs that always find three helpers: `My bag zip is stuck`, `My cycle tyr
 
 ## Safety design
 - DIY is blocked by code for mains electricity, gas, batteries, overheating, fire/burning and pressure cookers, in English (incl. plurals), Hindi and Hinglish. Hindi terms match **whole words only** (`तार` is not found in `लगातार`; `आग` is not found in `आगे`).
-- Blocked items get no matching and no plan, only advice to contact a qualified repairer (112 for fire or gas). The AI is not even called for them.
+- Blocked items get **no DIY plan and no peer helpers**. They get advice to contact a qualified professional (112 first for fire or gas) and a **list of the top 3 matching professionals** from 36 demo listings (electricians, gas technicians, appliance repairers, phone/electronics repairers, fire-safety inspectors, skilled handymen). The category of danger decides the trade (e.g. mains electricity -> electrician, gas -> gas technician, battery -> electronics repairer). Professionals are scored by code: right trade 40, same area 25, shared language 15, same free time 10, 10+ years of experience 10. The AI is not even called for blocked items.
 - The AI's own reply is re-checked (item, problem, causes) and a `serious` risk flag blocks too. Ordinary hand-tool repairs are not serious risks.
 - AI-written plans are checked against a narrower danger list (so "switch roles" or "iron the patch" pass); an unsafe or invalid plan is replaced by a template plan.
 - `/api/match` and `/api/plan` accept only the server-signed analysis (HMAC), and re-run safety themselves.
@@ -61,7 +61,7 @@ Good inputs that always find three helpers: `My bag zip is stuck`, `My cycle tyr
 Only people who offer the needed skill are listed. Score: skill 40, they need what I teach 25, same area 15, shared language 10, same free time 10. Shown with reasons and labelled two-way swap or one-way help. Ties go to the most recently joined profile.
 
 ## Data and ethics
-- 80 made-up profiles, each marked "(demo)", spread over 5 areas, 3 time slots and both languages; every real skill has at least 12 helpers, so any request gets three matches (checked by a test). No phone numbers or addresses. "Join" adds a profile only in server memory for the running session.
+- 36 made-up professional listings (each "(demo)", no contact details) plus 80 made-up peer profiles, each marked "(demo)", spread over 5 areas, 3 time slots and both languages; every real skill has at least 12 helpers, so any request gets three matches (checked by a test). No phone numbers or addresses. "Join" adds a profile only in server memory for the running session.
 - Users are told not to enter personal details and that their text and photo go to an AI service (Google Gemini). Photos are not stored by this app; they live only in the request. Advise people not to photograph faces or documents.
 - No CO2, weight or money figures are invented anywhere.
 

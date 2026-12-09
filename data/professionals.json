@@ -1,0 +1,559 @@
+{
+ "note": "All 36 professional listings are made-up demo data. No phone numbers, addresses or real licences. Always check real ID and licence and ask for a written quote.",
+ "professionals": [
+  {
+   "id": "p01",
+   "name": "Anil Kumar Singh (demo)",
+   "name_hi": "अनिल कुमार सिंह (डेमो)",
+   "trade": "electrician",
+   "years": 12,
+   "area": "a3",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p02",
+   "name": "Bharat Lal Gupta (demo)",
+   "name_hi": "भरत लाल गुप्ता (डेमो)",
+   "trade": "electrician",
+   "years": 6,
+   "area": "a1",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p03",
+   "name": "Chandan Mehra (demo)",
+   "name_hi": "चंदन मेहरा (डेमो)",
+   "trade": "electrician",
+   "years": 18,
+   "area": "a4",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "p04",
+   "name": "Dilip Varma (demo)",
+   "name_hi": "दिलीप वर्मा (डेमो)",
+   "trade": "electrician",
+   "years": 9,
+   "area": "a2",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "p05",
+   "name": "Eshwar Prasad (demo)",
+   "name_hi": "ईश्वर प्रसाद (डेमो)",
+   "trade": "electrician",
+   "years": 15,
+   "area": "a5",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p06",
+   "name": "Firoz Ahmed (demo)",
+   "name_hi": "फिरोज अहमद (डेमो)",
+   "trade": "electrician",
+   "years": 4,
+   "area": "a3",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p07",
+   "name": "Govind Rao (demo)",
+   "name_hi": "गोविंद राव (डेमो)",
+   "trade": "electrician",
+   "years": 21,
+   "area": "a1",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "p08",
+   "name": "Hari Om Sharma (demo)",
+   "name_hi": "हरि ओम शर्मा (डेमो)",
+   "trade": "electrician",
+   "years": 10,
+   "area": "a4",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p09",
+   "name": "Imtiyaz Sheikh (demo)",
+   "name_hi": "इम्तियाज शेख (डेमो)",
+   "trade": "electrician",
+   "years": 7,
+   "area": "a2",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p10",
+   "name": "Jagdish Patel (demo)",
+   "name_hi": "जगदीश पटेल (डेमो)",
+   "trade": "electrician",
+   "years": 14,
+   "area": "a5",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "p11",
+   "name": "Kailash Chauhan (demo)",
+   "name_hi": "कैलाश चौहान (डेमो)",
+   "trade": "gas_technician",
+   "years": 3,
+   "area": "a3",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "p12",
+   "name": "Laxman Gawde (demo)",
+   "name_hi": "लक्ष्मण गावडे (डेमो)",
+   "trade": "gas_technician",
+   "years": 11,
+   "area": "a1",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p13",
+   "name": "Mukesh Rathi (demo)",
+   "name_hi": "मुकेश राठी (डेमो)",
+   "trade": "gas_technician",
+   "years": 16,
+   "area": "a4",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p14",
+   "name": "Nasir Hussain (demo)",
+   "name_hi": "नासिर हुसैन (डेमो)",
+   "trade": "gas_technician",
+   "years": 8,
+   "area": "a2",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "p15",
+   "name": "Omprakash Yadav (demo)",
+   "name_hi": "ओमप्रकाश यादव (डेमो)",
+   "trade": "gas_technician",
+   "years": 19,
+   "area": "a5",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p16",
+   "name": "Pradeep Nair (demo)",
+   "name_hi": "प्रदीप नायर (डेमो)",
+   "trade": "gas_technician",
+   "years": 5,
+   "area": "a3",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p17",
+   "name": "Qasim Raza (demo)",
+   "name_hi": "कासिम रजा (डेमो)",
+   "trade": "appliance_repair",
+   "years": 13,
+   "area": "a1",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "p18",
+   "name": "Rajiv Menon (demo)",
+   "name_hi": "राजीव मेनन (डेमो)",
+   "trade": "appliance_repair",
+   "years": 22,
+   "area": "a4",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "p19",
+   "name": "Sudhir Kulkarni (demo)",
+   "name_hi": "सुधीर कुलकर्णी (डेमो)",
+   "trade": "appliance_repair",
+   "years": 12,
+   "area": "a2",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p20",
+   "name": "Tarun Bhatt (demo)",
+   "name_hi": "तरुण भट्ट (डेमो)",
+   "trade": "appliance_repair",
+   "years": 6,
+   "area": "a5",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p21",
+   "name": "Umesh Jadhav (demo)",
+   "name_hi": "उमेश जाधव (डेमो)",
+   "trade": "appliance_repair",
+   "years": 18,
+   "area": "a3",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "p22",
+   "name": "Vinod Saini (demo)",
+   "name_hi": "विनोद सैनी (डेमो)",
+   "trade": "appliance_repair",
+   "years": 9,
+   "area": "a1",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p23",
+   "name": "Wasim Qureshi (demo)",
+   "name_hi": "वसीम कुरैशी (डेमो)",
+   "trade": "electronics_repair",
+   "years": 15,
+   "area": "a4",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p24",
+   "name": "Xavier Dsouza (demo)",
+   "name_hi": "जेवियर डिसूजा (डेमो)",
+   "trade": "electronics_repair",
+   "years": 4,
+   "area": "a2",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "p25",
+   "name": "Yogesh Malhotra (demo)",
+   "name_hi": "योगेश मल्होत्रा (डेमो)",
+   "trade": "electronics_repair",
+   "years": 21,
+   "area": "a5",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "p26",
+   "name": "Zubair Ansari (demo)",
+   "name_hi": "जुबैर अंसारी (डेमो)",
+   "trade": "electronics_repair",
+   "years": 10,
+   "area": "a3",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p27",
+   "name": "Abhay Joshi (demo)",
+   "name_hi": "अभय जोशी (डेमो)",
+   "trade": "electronics_repair",
+   "years": 7,
+   "area": "a1",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p28",
+   "name": "Bilal Khan (demo)",
+   "name_hi": "बिलाल खान (डेमो)",
+   "trade": "electronics_repair",
+   "years": 14,
+   "area": "a4",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "p29",
+   "name": "Chetan Rawat (demo)",
+   "name_hi": "चेतन रावत (डेमो)",
+   "trade": "fire_safety",
+   "years": 3,
+   "area": "a2",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p30",
+   "name": "Deepa Nambiar (demo)",
+   "name_hi": "दीपा नांबियार (डेमो)",
+   "trade": "fire_safety",
+   "years": 11,
+   "area": "a5",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p31",
+   "name": "Farida Sayyed (demo)",
+   "name_hi": "फरीदा सैयद (डेमो)",
+   "trade": "fire_safety",
+   "years": 16,
+   "area": "a3",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "p32",
+   "name": "Gulshan Arora (demo)",
+   "name_hi": "गुलशन अरोड़ा (डेमो)",
+   "trade": "handyman",
+   "years": 8,
+   "area": "a1",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_morn"
+   ]
+  },
+  {
+   "id": "p33",
+   "name": "Himmat Singh (demo)",
+   "name_hi": "हिम्मत सिंह (डेमो)",
+   "trade": "handyman",
+   "years": 19,
+   "area": "a4",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekday_eve",
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p34",
+   "name": "Irfan Mulla (demo)",
+   "name_hi": "इरफान मुल्ला (डेमो)",
+   "trade": "handyman",
+   "years": 5,
+   "area": "a2",
+   "languages": [
+    "en",
+    "hi"
+   ],
+   "available": [
+    "weekend_eve"
+   ]
+  },
+  {
+   "id": "p35",
+   "name": "Jaya Prakash (demo)",
+   "name_hi": "जयप्रकाश (डेमो)",
+   "trade": "handyman",
+   "years": 13,
+   "area": "a5",
+   "languages": [
+    "hi"
+   ],
+   "available": [
+    "weekday_eve"
+   ]
+  },
+  {
+   "id": "p36",
+   "name": "Kamlesh Dubey (demo)",
+   "name_hi": "कमलेश दुबे (डेमो)",
+   "trade": "handyman",
+   "years": 22,
+   "area": "a3",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "available": [
+    "weekend_morn",
+    "weekend_eve"
+   ]
+  }
+ ]
+}

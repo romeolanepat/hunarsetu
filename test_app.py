@@ -331,12 +331,15 @@ class StaticDemoParity(unittest.TestCase):
                           "dyn:[...['electric','gas','battery','heat','fire','pressure','injury','ai_text'].map(c=>'c_'+c),"
                           "...['low','medium','high'].map(c=>'conf_'+c),...['hi','en'].map(c=>'l_'+c),...['hi','en','hinglish'].map(c=>'lang_'+c),"
                           "...['beginner','intermediate','expert'].map(c=>'lvl_'+c),...['skill','needs_mine','area','language','time'].map(c=>'r_'+c),"
-                          "...[1,2,3,4,5].map(c=>'p'+c)].filter(k=>!T.en[k]||!T.hi[k])};console.log(JSON.stringify(out))")
+                          "...[1,2,3,4,5].map(c=>'p'+c),...['trade','area','language','time','experience'].map(c=>'pr_'+c)].filter(k=>!T.en[k]||!T.hi[k]),"
+                          "trades:{en:Object.keys(LBL.trade.en).sort(),hi:Object.keys(LBL.trade.hi).sort()}};console.log(JSON.stringify(out))")
         res = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
         self.assertEqual(res.returncode, 0, res.stderr)
         out = json.loads(res.stdout)
         self.assertEqual(out["en"], out["hi"])
         self.assertEqual((out["fn"], out["ex"], out["sk"], out["dyn"]), ([], [], True, []))
+        self.assertEqual(out["trades"]["en"], sorted(server.DATA["trade_name"]))
+        self.assertEqual(out["trades"]["hi"], sorted(server.DATA["trade_name"]))
 
     def test_every_data_i_and_t_key_used_in_page_exists(self):
         base = os.path.dirname(os.path.abspath(__file__))
@@ -344,7 +347,7 @@ class StaticDemoParity(unittest.TestCase):
         block = re.search(r"/\*I18N-START\*/(.*?)/\*I18N-END\*/", html, re.S).group(1)
         keys = set(re.findall(r"^([a-z0-9_]+):", block, re.M)) | set(re.findall(r",([a-z0-9_]+):", block))
         used = set(re.findall(r'data-(?:i|ph)="([a-z0-9_]+)"', html)) | set(re.findall(r'\bt\("([a-z0-9_]+)"', html))
-        dynamic = {"c_", "conf_", "l_", "lang_", "lvl_", "r_", "p"}  # built at runtime from a code
+        dynamic = {"c_", "conf_", "l_", "lang_", "lvl_", "r_", "p", "pr_"}  # built at runtime from a code
         missing = sorted(k for k in used if k not in keys and k not in dynamic)
         self.assertEqual(missing, [])
 
@@ -691,6 +694,90 @@ class ForeignScript(unittest.TestCase):
                "visible_in_photo": ""}
         server.call_gemini = lambda *a, **k: dict(bad, _model="m")
         self.assertEqual(server.analyze("मेरी कुर्सी टूटी है", "hi")["source"], "rules")
+
+
+class Professionals(unittest.TestCase):
+    """Blocked items get qualified professionals (demo listings), never DIY steps or peer helpers."""
+
+    ME = {"teach": "none", "area": "a1", "free": "weekday_eve", "lang": "en"}
+
+    def test_data(self):
+        pros = server.load_pros()
+        self.assertEqual(len(pros), 36)
+        self.assertEqual(len({p["id"] for p in pros}), 36)
+        for p in pros:
+            self.assertTrue(p["name"].endswith("(demo)") and p["name_hi"].endswith("(डेमो)"), p["name"])
+            self.assertIn(p["trade"], server.DATA["trade_name"])
+            self.assertIn(p["area"], server.AREAS)
+            self.assertTrue(set(p["available"]) <= set(server.SLOTS) and set(p["languages"]) <= set(server.LANGS))
+            self.assertNotRegex(json.dumps(p, ensure_ascii=False), r"\d{6,}")
+            self.assertEqual(set(p), {"id", "name", "name_hi", "trade", "years", "area", "languages", "available"})
+
+    def test_every_blocked_category_gets_three_pros_for_every_choice(self):
+        pros = server.load_pros()
+        cats = list(server.BLOCK_CATEGORIES)
+        self.assertEqual(set(cats), set(server.RULES) | {"injury", "ai_text"})
+        for c in cats:
+            for area in server.AREAS:
+                for free in server.SLOTS:
+                    for lang in server.LANGS:
+                        ms = server.top_pros([c], {"teach": "none", "area": area, "free": free, "lang": lang}, pros)
+                        self.assertEqual(len(ms), 3, (c, area, free, lang))
+
+    def test_trade_mapping(self):
+        t = lambda cats: {m["profile"]["trade"] for m in server.top_pros(cats, self.ME)}  # noqa: E731
+        self.assertEqual(t(["electric"]), {"electrician"})
+        self.assertEqual(t(["gas"]), {"gas_technician"})
+        self.assertEqual(t(["battery"]), {"electronics_repair"})
+        self.assertEqual(t(["pressure"]), {"appliance_repair"})
+        self.assertIn("fire_safety", t(["gas", "fire"]))
+        self.assertIn("gas_technician", t(["gas", "fire"]))
+
+    def test_scoring(self):
+        p = {"trade": "electrician", "area": "a1", "languages": ["en"], "available": ["weekday_eve"], "years": 10}
+        self.assertEqual(server.score_pro(p, ["electrician"], self.ME)["score"], 100)
+        q = dict(p, area="a2", languages=["hi"], available=["weekend_morn"], years=9)
+        self.assertEqual(server.score_pro(q, ["electrician"], self.ME), {"score": 40, "reasons": ["trade"]})
+        self.assertIsNone(server.score_pro(p, ["gas_technician"], self.ME))
+
+    def test_best_of_each_trade_then_scores(self):
+        m = server.top_pros(["fire"], self.ME)
+        self.assertEqual({x["profile"]["trade"] for x in m} >= {"fire_safety", "electrician"}, True)
+        self.assertEqual([x["score"] for x in m], sorted((x["score"] for x in m), reverse=True))
+
+    def test_endpoint_and_validation(self):
+        r = server.do_pros({"categories": ["electric"], "me": self.ME})
+        self.assertEqual(len(r["pros"]), 3)
+        for bad in [{"categories": [], "me": self.ME}, {"categories": ["nope"], "me": self.ME}, {"categories": "electric", "me": self.ME},
+                    {"categories": ["electric"] * 13, "me": self.ME}, {"categories": ["electric"], "me": {"teach": "x"}}, {"me": self.ME}]:
+            with self.assertRaises(ValueError, msg=str(bad)[:50]):
+                server.do_pros(bad)
+
+    def test_blocked_item_still_has_no_diy_plan_or_peer_matching(self):
+        r = server.analyze("my fans are not working", "en")
+        self.assertTrue(r["blocked"])
+        self.assertNotIn("analysis", r)
+        self.assertNotIn("token", r)  # no token => /api/match and /api/plan cannot be called for it
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed; parity test skipped")
+    def test_js_engine_matches_python_for_professionals(self):
+        base = os.path.dirname(os.path.abspath(__file__))
+        html = open(os.path.join(base, "index.html"), encoding="utf-8").read()
+        engine = re.search(r"/\*ENGINE-START\*/(.*?)/\*ENGINE-END\*/", html, re.S).group(1)
+        rules = json.load(open(os.path.join(base, "data", "rules.json"), encoding="utf-8"))
+        pros = server.load_pros()
+        combos = [(c, a, f, l) for c in (["electric"], ["gas", "fire"], ["battery"], ["heat"], ["pressure"], ["injury"], ["ai_text"], ["fire"])
+                  for a in server.AREAS for f in server.SLOTS for l in server.LANGS]
+        script = engine + ("const E=makeEngine(%s);const P=%s;const out=[];for(const [c,a,f,l] of %s){"
+                           "out.push(E.topPros(c,{teach:'none',area:a,free:f,lang:l},P).map(x=>[x.profile.id,x.score,x.reasons.join('+')]))}"
+                           "console.log(JSON.stringify(out))") % (json.dumps(rules), json.dumps(pros), json.dumps(combos))
+        res = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=60)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        js = json.loads(res.stdout)
+        for (c, a, f, l), got in zip(combos, js):
+            me = {"teach": "none", "area": a, "free": f, "lang": l}
+            want = [[m["profile"]["id"], m["score"], "+".join(m["reasons"])] for m in server.top_pros(c, me, pros)]
+            self.assertEqual(got, want, (c, a, f, l))
 
 
 if __name__ == "__main__":

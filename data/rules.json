@@ -772,5 +772,60 @@
 "gyi",
 "wala",
 "wali"
+],
+"trade_map": {
+"electric": [
+"electrician"
+],
+"gas": [
+"gas_technician"
+],
+"battery": [
+"electronics_repair"
+],
+"heat": [
+"appliance_repair",
+"electrician"
+],
+"fire": [
+"fire_safety",
+"electrician"
+],
+"pressure": [
+"appliance_repair"
+],
+"injury": [
+"handyman"
+],
+"ai_text": [
+"handyman",
+"electrician"
 ]
+},
+"trade_name": {
+"electrician": [
+"Electrician",
+"इलेक्ट्रीशियन"
+],
+"gas_technician": [
+"Gas technician (LPG)",
+"गैस तकनीशियन (LPG)"
+],
+"appliance_repair": [
+"Appliance repairer",
+"उपकरण मिस्त्री"
+],
+"electronics_repair": [
+"Phone and electronics repairer",
+"फोन व इलेक्ट्रॉनिक्स मिस्त्री"
+],
+"fire_safety": [
+"Fire-safety inspector",
+"अग्नि-सुरक्षा निरीक्षक"
+],
+"handyman": [
+"Skilled handyman",
+"कुशल मिस्त्री"
+]
+}
 }

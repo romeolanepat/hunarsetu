@@ -602,6 +602,77 @@ def do_match(d):
     return {"blocked": False, "skill": skill, "matches": top_matches(skill, me)}
 
 
+# --------------------------------------------------------------------------- professionals (for blocked items)
+# A blocked item gets no DIY steps and no peer helpers. Instead we list qualified professionals (demo listings) by trade.
+BLOCK_CATEGORIES = set(DATA["trade_map"])
+
+
+def load_pros():
+    with open(BASE / "data" / "professionals.json", encoding="utf-8") as f:
+        return json.load(f)["professionals"]
+
+
+def trades_for(categories):
+    """Trades that can handle the blocked categories, in a stable order (first category first)."""
+    out = []
+    for c in sorted(categories):
+        for t in DATA["trade_map"].get(c, []):
+            if t not in out:
+                out.append(t)
+    return out
+
+
+def score_pro(p, trades, me):
+    """40 right trade + 25 same area + 15 shared language + 10 same free time + 10 ten or more years of experience."""
+    if p["trade"] not in trades:
+        return None
+    s, reasons = 40, ["trade"]
+    if p["area"] == me["area"]:
+        s += 25
+        reasons.append("area")
+    if me["lang"] in p["languages"]:
+        s += 15
+        reasons.append("language")
+    if me["free"] in p["available"]:
+        s += 10
+        reasons.append("time")
+    if p["years"] >= 10:
+        s += 10
+        reasons.append("experience")
+    return {"score": s, "reasons": reasons}
+
+
+def top_pros(categories, me, pros=None, n=3):
+    """Best professional of each relevant trade first (so a gas-and-fire item shows both kinds), then the highest scores."""
+    trades = trades_for(categories)
+    rows = []
+    for p in (pros if pros is not None else load_pros()):
+        r = score_pro(p, trades, me)
+        if r:
+            rows.append((r["score"], p["years"], p["id"], p, r))
+    rows.sort(key=lambda x: (-x[0], -x[1], x[2]))
+    picked = []
+    for t in trades[:n]:
+        first = next((x for x in rows if x[3]["trade"] == t and x not in picked), None)
+        if first:
+            picked.append(first)
+    for x in rows:
+        if len(picked) >= n:
+            break
+        if x not in picked:
+            picked.append(x)
+    picked.sort(key=lambda x: (-x[0], -x[1], x[2]))
+    return [dict(r, profile=p) for _, _, _, p, r in picked[:n]]
+
+
+def do_pros(d):
+    cats = d.get("categories")
+    if not isinstance(cats, list) or not cats or len(cats) > 12 or any(c not in BLOCK_CATEGORIES for c in cats):
+        raise ValueError("categories")
+    me = validate_me(d.get("me"))
+    return {"trades": trades_for(cats), "pros": top_pros(cats, me)}
+
+
 # --------------------------------------------------------------------------- plan
 PLAN_SYSTEM = (
     "You are the planning step of HunarSetu. Write a short joint repair-and-learn plan for two neighbours: 'me' (the person "
@@ -743,7 +814,7 @@ class Handler(BaseHTTPRequestHandler):
             ps = all_profiles()
             return self._send(200, {"profiles": ps, "stats": stats(ps), "repaired": _repaired,
                                     "ai_configured": bool(cfg()[0]),
-                                    "models": model_chain() if cfg()[0] else []})
+                                    "models": model_chain() if cfg()[0] else [], "pro_count": len(load_pros())})
         self._send(404, {"error": "not_found"})
 
     def do_POST(self):
@@ -770,6 +841,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, do_match(d))
             if path == "/api/plan":
                 return self._send(200, do_plan(d))
+            if path == "/api/pros":
+                return self._send(200, do_pros(d))
             if path == "/api/join":
                 p = add_profile(d)
                 ps = all_profiles()

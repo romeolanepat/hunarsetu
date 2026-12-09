@@ -225,6 +225,7 @@ footer{padding:26px 16px 40px;color:var(--muted);font-size:.85rem;text-align:cen
   </div>
 
   <div id="result" aria-live="polite"></div>
+  <div id="pros"></div>
   <div id="helpers"></div>
   <div id="plan"></div>
 
@@ -291,7 +292,8 @@ nlp_title:"Language and keyword check (runs on this computer, no AI)",nlp_lang:"
 lang_hi:"Hindi",lang_en:"English",lang_hinglish:"Hinglish",
 nlp_agree:"The AI and the keyword check agree on the skill.",nlp_filled:"The AI was unsure, so the keyword check chose the skill.",
 unknown_skill:"unknown",s4:"Safety check",safe:"Safety check passed: this looks like an ordinary hand-tool repair. Stop and ask a qualified repairer if anything feels unsafe.",
-blocked_title:"Not safe to repair yourself",blocked_advice:"Please contact a qualified repairer or technician. No helper matching and no plan are shown for this item.",
+blocked_title:"Not safe to repair yourself",blocked_advice:"Please do not try to repair this yourself. Contact a qualified professional (listed below). No DIY steps or peer helpers are shown for this item.",
+pros_title:"Qualified professionals who can help",pros_sub:(n)=>`Matched from ${n} professionals by trade, area, language and time.`,pros_note:"These are demo listings. In real life, check the person's ID and licence, ask for a written quote, and never share personal details here.",pros_loading:"Finding professionals…",pros_none:"No professional is listed for this yet. Please ask a licensed technician in your area.",pr_trade:"Right trade for this problem",pr_area:"Same area",pr_language:"Speaks your language",pr_time:"Free at your time",pr_experience:"10+ years of experience",yrs:(n)=>`${n} years of experience`,pro_badge:"professional",
 emergency:"Fire or gas leak: move away from it and call 112 now.",
 c_electric:"Mains electricity (wiring, fans, lights, switches, chargers, appliances) can cause shock or fire.",
 c_gas:"Gas and cylinders can leak, explode or burn.",c_battery:"Damaged or swollen batteries can overheat and catch fire.",
@@ -345,7 +347,8 @@ nlp_title:"भाषा और कीवर्ड जाँच (इसी कं
 lang_hi:"हिंदी",lang_en:"अंग्रेज़ी",lang_hinglish:"हिंग्लिश",
 nlp_agree:"हुनर के बारे में AI और कीवर्ड जाँच एकमत हैं।",nlp_filled:"AI को पक्का नहीं था, इसलिए कीवर्ड जाँच ने हुनर चुना।",
 unknown_skill:"अज्ञात",s4:"सुरक्षा जाँच",safe:"सुरक्षा जाँच पास: यह साधारण हाथ के औज़ारों की मरम्मत लगती है। कुछ भी असुरक्षित लगे तो रुकिए और योग्य मिस्त्री से पूछिए।",
-blocked_title:"खुद ठीक करना सुरक्षित नहीं",blocked_advice:"कृपया किसी योग्य मिस्त्री या तकनीशियन से संपर्क कीजिए। इस चीज़ के लिए मददगार या योजना नहीं दिखाई जाएगी।",
+blocked_title:"खुद ठीक करना सुरक्षित नहीं",blocked_advice:"कृपया इसे खुद ठीक करने की कोशिश न करें। नीचे दिए किसी योग्य पेशेवर से संपर्क कीजिए। इस चीज़ के लिए खुद करने के तरीके या साथी मददगार नहीं दिखाए जाएँगे।",
+pros_title:"योग्य पेशेवर जो मदद कर सकते हैं",pros_sub:(n)=>`${n} पेशेवरों में से काम, इलाके, भाषा और समय के आधार पर मिलान किया गया।`,pros_note:"ये डेमो सूची हैं। असल ज़िंदगी में उस व्यक्ति का पहचान-पत्र और लाइसेंस जाँचिए, लिखित अनुमान माँगिए, और यहाँ निजी जानकारी कभी न दीजिए।",pros_loading:"पेशेवर ढूँढ रहे हैं…",pros_none:"इसके लिए अभी कोई पेशेवर सूचीबद्ध नहीं है। कृपया अपने इलाके के लाइसेंसधारी तकनीशियन से पूछिए।",pr_trade:"इस समस्या के लिए सही काम",pr_area:"एक ही इलाका",pr_language:"आपकी भाषा बोलते हैं",pr_time:"आपके समय पर खाली",pr_experience:"10+ साल का अनुभव",yrs:(n)=>`${n} साल का अनुभव`,pro_badge:"पेशेवर",
 emergency:"आग या गैस रिसाव: वहाँ से दूर हटिए और अभी 112 पर कॉल कीजिए।",
 c_electric:"बिजली (तार, पंखे, लाइट, स्विच, चार्जर, उपकरण) से करंट या आग लग सकती है।",
 c_gas:"गैस और सिलेंडर से रिसाव, धमाका या आग हो सकती है।",c_battery:"खराब या फूली बैटरी गर्म होकर आग पकड़ सकती है।",
@@ -376,12 +379,14 @@ const LBL={
 skill:{en:{"tailoring":"Tailoring","carpentry":"Carpentry","cycle repair":"Cycle repair","phone basics":"Phone basics","composting":"Composting","gardening":"Gardening","plumbing":"Plumbing","electrical":"Electrical"},
        hi:{"tailoring":"सिलाई","carpentry":"बढ़ईगिरी","cycle repair":"साइकिल मरम्मत","phone basics":"फोन की बुनियादी बातें","composting":"खाद बनाना","gardening":"बागवानी","plumbing":"नलसाज़ी","electrical":"बिजली का काम"}},
 area:{en:{a1:"Riverside",a2:"Old Market",a3:"Green Park",a4:"Station Road",a5:"Hill View"},hi:{a1:"रिवरसाइड",a2:"पुराना बाज़ार",a3:"ग्रीन पार्क",a4:"स्टेशन रोड",a5:"हिल व्यू"}},
+trade:{en:{electrician:"Electrician",gas_technician:"Gas technician (LPG)",appliance_repair:"Appliance repairer",electronics_repair:"Phone and electronics repairer",fire_safety:"Fire-safety inspector",handyman:"Skilled handyman"},
+       hi:{electrician:"इलेक्ट्रीशियन",gas_technician:"गैस तकनीशियन (LPG)",appliance_repair:"उपकरण मिस्त्री",electronics_repair:"फोन व इलेक्ट्रॉनिक्स मिस्त्री",fire_safety:"अग्नि-सुरक्षा निरीक्षक",handyman:"कुशल मिस्त्री"}},
 slot:{en:{weekday_eve:"Weekday evenings",weekend_morn:"Weekend mornings",weekend_eve:"Weekend evenings"},hi:{weekday_eve:"सप्ताह के दिनों की शाम",weekend_morn:"सप्ताहांत की सुबह",weekend_eve:"सप्ताहांत की शाम"}}
 };
 /*I18N-END*/
 
 const S={lang:"en",photo:null,analysis:null,token:null,text:"",aLang:"en",source:"",note:"",model:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
-  blocked:null,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",statusKey:"",repairedDone:false,answer:"",
+  blocked:null,pros:null,prosLoading:false,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",statusKey:"",repairedDone:false,answer:"",
   profiles:[],stats:null,repaired:0,busy:false,aiOn:false,models:[],loading:""};
 
 const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==="function"?v(...a):(v===undefined?k:v)};
@@ -438,7 +443,7 @@ function noteText(n){return n==="static"?t("note_static"):n==="no_key"?t("note_n
 function retryBtn(fn){return !STATIC&&S.aiOn?el("button",{class:"btn alt small",type:"button",disabled:!!S.busy,onclick:fn},t("retry_ai")):null}
 
 function renderProgress(){
-  const an=!!S.analysis||!!S.blocked,safe=!!S.analysis&&!S.blocked,hl=!!(S.matches&&S.matches.length),pl=!!S.plan;
+  const an=!!S.analysis||!!S.blocked,safe=!!S.analysis&&!S.blocked,hl=!!(S.matches&&S.matches.length)||!!(S.pros&&S.pros.pros&&S.pros.pros.length),pl=!!S.plan;
   const st=[an,an,safe||!!S.blocked,hl,pl];const firstOpen=st.indexOf(false);
   $("prog").replaceChildren(...[1,2,3,4,5].map((n,i)=>{
     let cls=st[i]?"done":(i===firstOpen?"now":"");if(i===2&&S.blocked)cls="bad";
@@ -536,7 +541,36 @@ function renderChart(){
   let best=null,gap=0;SKILLS.forEach(s=>{const g=st.needing[s]-st.offering[s];if(g>gap){gap=g;best=s}});
   $("gap").textContent="📊 "+(best?t("gap",sk(best),st.needing[best],st.offering[best]):t("gap_none"));
 }
-function renderAll(){applyStatic();renderProgress();renderResult();renderHelpers();renderPlan();renderChart()}
+function renderPros(){
+  const box=$("pros");box.replaceChildren();if(!S.blocked)return;
+  const card=el("section",{class:"panel"},el("h2",null,el("span",{class:"num"},"🧰"),t("pros_title")));box.append(card);
+  if(S.prosLoading&&!S.pros){card.append(el("div",{class:"loading"},el("div",{class:"spin"}),el("b",null,t("pros_loading"))));return}
+  if(!S.pros||!S.pros.pros.length){card.append(el("p",null,t("pros_none")));return}
+  card.append(el("p",{class:"sub"},t("pros_sub",S.proTotal||36)));
+  const g=el("div",{class:"hgrid"});card.append(g);
+  S.pros.pros.forEach((m,i)=>{const p=m.profile;const nm=nameOf(p);
+    g.append(el("article",{class:"helper"+(i===0?" top":"")},
+      i===0?el("span",{class:"ribbon"},t("best")):null,
+      el("div",{class:"who-row"},el("div",{class:"av","aria-hidden":"true"},Array.from(nm)[0]||"?"),
+        el("div",null,el("h4",null,`${i+1}. ${nm}`),el("div",{class:"chips",style:"margin-top:3px"},chip("🔧 "+LBL.trade[S.lang][p.trade],"gold"),chip(t("yrs",p.years),"plain")))),
+      el("div",{class:"scorebar","aria-label":`${t("score")} ${m.score}/100`},el("span",{class:"n"},m.score),el("div",{class:"track"},el("i",{style:`width:${m.score}%`})),el("span",{class:"muted"},"/100")),
+      el("div",{class:"facts"},
+        el("div",null,el("b",null,"📍 "),LBL.area[S.lang][p.area]," · ",p.languages.map(l=>t("l_"+l)).join(", ")),
+        el("div",null,el("b",null,t("avail")+": "),p.available.map(s=>LBL.slot[S.lang][s]).join(", "))),
+      el("div",{class:"muted"},t("why")),
+      el("ul",{class:"reasons"},m.reasons.map(r=>el("li",null,chip(`+${({trade:40,area:25,language:15,time:10,experience:10})[r]} ${t("pr_"+r)}`,"soft")))))) });
+  card.append(el("p",{class:"muted",style:"margin:12px 0 0"},"ℹ️ "+t("pros_note")));
+}
+function renderAll(){applyStatic();renderProgress();renderResult();renderPros();renderHelpers();renderPlan();renderChart()}
+
+async function loadPros(){
+  if(!S.blocked){S.pros=null;return}
+  S.prosLoading=true;renderPros();
+  const mine=S.blocked;
+  try{const d=await api("api/pros",{categories:S.blocked.categories,me:me()});if(S.blocked===mine)S.pros=d}catch(e){if(S.blocked===mine)S.pros={pros:[],trades:[]}}
+  S.prosLoading=false;renderPros();renderProgress();
+}
+function setBlocked(b){S.blocked=b;S.pros=null;loadPros()}
 
 /* ---------- status line (stored as a key so it re-translates) ---------- */
 function setStatus(key,err){S.statusKey=key||"";const e=$("voice-status");e.textContent=key?t(key):"";e.classList.toggle("err",!!err)}
@@ -580,13 +614,13 @@ const retryAnalysis=()=>runAnalysis(S.text||$("problem").value.trim(),true);
 async function runAnalysis(text,keep){
   if(S.busy)return;S.busy="analyze";$("analyze").disabled=true;
   const keepAnswer=keep?S.answer:"",keepSkill=keep?S.skillOverride:null;
-  S.analysis=S.token=S.matches=S.plan=S.blocked=S.skillOverride=null;S.answer=keepAnswer;S.repairedDone=false;
+  S.analysis=S.token=S.matches=S.plan=S.blocked=S.pros=S.skillOverride=null;S.answer=keepAnswer;S.repairedDone=false;
   S.loading=S.photo&&!STATIC?t("load_an_photo"):t("load_an");renderAll();
   $("result").scrollIntoView({behavior:"smooth",block:"start"});
   try{
     const body={text,lang:S.lang};if(S.photo&&!STATIC)body.image={mime:S.photo.mime,data:S.photo.b64};
     const d=await api("api/analyze",body,110000);
-    if(d.blocked){S.blocked=d}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.model=d.model||"";S.cached=!!d.cached;S.photoUsed=d.photo||"none";S.nlp=d.nlp||null;S.skillBy=d.skill_by||"";S.agrees=!!d.nlp_agrees;
+    if(d.blocked){setBlocked(d)}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.model=d.model||"";S.cached=!!d.cached;S.photoUsed=d.photo||"none";S.nlp=d.nlp||null;S.skillBy=d.skill_by||"";S.agrees=!!d.nlp_agrees;
       S.text=text.slice(0,600).replace(/\s+/g," ");S.aLang=S.lang}
   }catch(e){S.analysis=null;S.errMsg=e.name==="AbortError"?t("err_slow"):t("err_net")}
   S.loading="";S.busy=false;$("analyze").disabled=false;
@@ -599,7 +633,7 @@ async function doMatch(){
   if(!S.analysis||!S.token)return;
   try{
     const d=await api("api/match",{analysis:S.analysis,token:S.token,text:S.text,lang:S.aLang,me:me(),skill:S.skillOverride});
-    if(d.blocked){S.blocked=d;S.matches=null}else{S.matches=d.matches;S.matchSkill=d.skill}
+    if(d.blocked){setBlocked(d);S.matches=null}else{S.matches=d.matches;S.matchSkill=d.skill}
   }catch(e){S.matches=null}
   renderAll();
 }
@@ -608,7 +642,7 @@ async function doPlan(id){
   $("plan").scrollIntoView({behavior:"smooth",block:"start"});
   try{
     const d=await api("api/plan",{analysis:S.analysis,token:S.token,text:S.text,lang:S.aLang,me:me(),skill:S.skillOverride||S.matchSkill,helper_id:id,answer:S.answer.trim()},110000);
-    if(d.blocked){S.blocked=d}else{S.plan=d;S.planLang=S.lang;S.repairedDone=false}
+    if(d.blocked){setBlocked(d)}else{S.plan=d;S.planLang=S.lang;S.repairedDone=false}
   }catch(e){S.planErr=e.name==="AbortError"?t("err_slow"):t("err_net")}
   S.planLoading=false;S.busy=false;renderAll();
   if(S.planErr)$("plan").replaceChildren(el("section",{class:"panel"},el("b",{style:"color:var(--red)"},S.planErr)));
@@ -622,11 +656,12 @@ async function loadProfiles(){
   let d=null;
   try{d=await api("api/profiles");if(!d||!Array.isArray(d.profiles))d=null}catch(e){d=null}
   if(!d){try{await enableStatic();d=await api("api/profiles")}catch(e){d=null}}
-  if(d){S.profiles=d.profiles;S.stats=d.stats;S.repaired=d.repaired;S.aiOn=!!d.ai_configured;S.models=d.models||[]}
+  if(d){S.profiles=d.profiles;S.stats=d.stats;S.repaired=d.repaired;S.aiOn=!!d.ai_configured;S.models=d.models||[];S.proTotal=d.pro_count||36}
   renderAll();
 }
 async function setLang(l){
   if(l===S.lang)return;S.lang=l;renderAll();
+  if(S.blocked){loadPros();return}
   // re-run the analysis (and plan) so the AI / rule text also switches language
   if(S.busy||!S.analysis||!S.text)return;
   const planId=S.plan?S.planFor:null;
@@ -750,22 +785,43 @@ function makeEngine(DATA){
     steps.push({who:"both",action:fill(two?tpl.swap:tpl.noswap)});
     return{steps,gain_me:fill(tpl.gain_me),gain_helper:fill(two?tpl.gain_h_swap:tpl.gain_h)};
   }
+  function tradesFor(cats){const out=[];[...cats].sort().forEach(c=>(DATA.trade_map[c]||[]).forEach(t=>{if(!out.includes(t))out.push(t)}));return out}
+  function scorePro(p,trades,me){
+    if(!trades.includes(p.trade))return null;
+    let s=40;const reasons=["trade"];
+    if(p.area===me.area){s+=25;reasons.push("area")}
+    if(p.languages.includes(me.lang)){s+=15;reasons.push("language")}
+    if(p.available.includes(me.free)){s+=10;reasons.push("time")}
+    if(p.years>=10){s+=10;reasons.push("experience")}
+    return{score:s,reasons};
+  }
+  function topPros(cats,me,pros,n=3){
+    const trades=tradesFor(cats),rows=[];
+    for(const p of pros){const r=scorePro(p,trades,me);if(r)rows.push({p,r})}
+    const cmp=(a,b)=>b.r.score-a.r.score||b.p.years-a.p.years||(a.p.id<b.p.id?-1:a.p.id>b.p.id?1:0);
+    rows.sort(cmp);const picked=[];
+    for(const t of trades.slice(0,n)){const f=rows.find(x=>x.p.trade===t&&!picked.includes(x));if(f)picked.push(f)}
+    for(const x of rows){if(picked.length>=n)break;if(!picked.includes(x))picked.push(x)}
+    picked.sort(cmp);return picked.slice(0,n).map(x=>({...x.r,profile:x.p}));
+  }
   function stats(ps){const o={},n={};SK.forEach(s=>{o[s]=0;n[s]=0});ps.forEach(p=>{p.offers.forEach(s=>o[s]++);p.needs.forEach(s=>n[s]++)});return{offering:o,needing:n}}
-  return{norm,safetyCheck,planDanger,blockInfo,ruleAnalysis,nlp,analysisBlock,analyze,score,topMatches,validateMe,validateJoin,templatePlan,stats,cleanText,SK};
+  return{norm,safetyCheck,planDanger,blockInfo,ruleAnalysis,nlp,analysisBlock,analyze,score,topMatches,validateMe,validateJoin,templatePlan,stats,cleanText,tradesFor,topPros,tradeCats:Object.keys(DATA.trade_map),SK};
 }
 /*ENGINE-END*/
 
 /* ---------- static demo mode: the same API, answered in the browser ---------- */
-let ENG=null,DEMO=[],JOINED=[],REPAIRED=0;
+let ENG=null,DEMO=[],PROS=[],JOINED=[],REPAIRED=0;
 function allProfiles(){return DEMO.concat(JOINED)}
 function staticApi(path,d){
   const E=ENG;
   const verified=()=>{
     const cats=new Set(E.safetyCheck(d.text||""));E.analysisBlock(d.analysis).forEach(c=>cats.add(c));
     return cats.size?E.blockInfo([...cats]):null};
-  if(path==="api/profiles"){const ps=allProfiles();return{profiles:ps,stats:E.stats(ps),repaired:REPAIRED,ai_configured:false,models:[]}}
+  if(path==="api/profiles"){const ps=allProfiles();return{profiles:ps,stats:E.stats(ps),repaired:REPAIRED,ai_configured:false,models:[],pro_count:PROS.length}}
   if(path==="api/analyze"){if(!LANGS.includes(d.lang))throw new Error("lang");return E.analyze(d.text,d.lang)}
   if(path==="api/repaired"){REPAIRED++;return{repaired:REPAIRED}}
+  if(path==="api/pros"){const c=d.categories;if(!Array.isArray(c)||!c.length||c.length>12||c.some(x=>!E.tradeCats.includes(x)))throw new Error("categories");
+    const me=E.validateMe(d.me);return{trades:E.tradesFor(c),pros:E.topPros(c,me,PROS)}}
   if(path==="api/join"){if(JOINED.length>=50)throw new Error("limit");const p=E.validateJoin(d);p.id="j"+String(JOINED.length+1).padStart(2,"0");p.seq=JOINED.length+1;JOINED.push(p);const ps=allProfiles();return{profile:p,profiles:ps,stats:E.stats(ps)}}
   if(path==="api/match"||path==="api/plan"){
     const b=verified();if(b)return b;
@@ -780,8 +836,8 @@ function staticApi(path,d){
   throw new Error("not_found");
 }
 async function enableStatic(){
-  const [rules,prof]=await Promise.all([fetch("data/rules.json").then(r=>r.json()),fetch("data/profiles.json").then(r=>r.json())]);
-  ENG=makeEngine(rules);DEMO=prof.profiles;STATIC=true;
+  const [rules,prof,pro]=await Promise.all([fetch("data/rules.json").then(r=>r.json()),fetch("data/profiles.json").then(r=>r.json()),fetch("data/professionals.json").then(r=>r.json())]);
+  ENG=makeEngine(rules);DEMO=prof.profiles;PROS=pro.professionals;STATIC=true;
   $("static-note").hidden=false;$("privacy").hidden=true;
 }
 
@@ -793,7 +849,7 @@ const drop=$("drop");
 ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
 ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
 drop.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)onPhoto(f)});
-["teach","area","free"].forEach(id=>$(id).addEventListener("change",()=>{S.plan=null;if(S.analysis)doMatch()}));
+["teach","area","free"].forEach(id=>$(id).addEventListener("change",()=>{S.plan=null;if(S.blocked)loadPros();else if(S.analysis)doMatch()}));
 if(!SR){$("mic").disabled=true;setStatus("v_na",true)}
 applyStatic();renderProgress();loadProfiles();
 </script>
