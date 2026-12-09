@@ -268,7 +268,7 @@ en:{
 title:"HunarSetu",subtitle:"Repair together · Learn together",tagline:"Before you throw it away, find the hands that can help you save it.",
 sdg12:"SDG 12 · Responsible consumption",sdg17:"SDG 17 · Partnerships",free_tag:"Free · Hindi & English",
 counter:"Repairs reported",ai_on:"AI ready",ai_off:"AI off: keyword mode",ai_static:"Demo mode: no AI",
-privacy:"Please do not enter personal details (real names, phone numbers, addresses). Your text and photo are sent to an AI service (Google Gemini) to be analysed. If the AI is unavailable, simple keyword rules are used and clearly labelled “not AI”. All demo profiles are made up.",
+privacy:"Please do not enter personal details (real names, phone numbers, addresses). Your text and photo are sent to an AI service (OpenRouter or Google Gemini, depending on how this app is set up) to be analysed. If the AI is unavailable, simple keyword rules are used and clearly labelled “not AI”. All demo profiles are made up.",
 static_note:"Static demo mode: no server was found, so everything runs inside your browser. No AI is used (answers come from keyword rules and a template plan, labelled “not AI”), photos are not analysed, and nothing you type is sent anywhere. Joined profiles and the counter reset when you reload.",
 p1:"Describe",p2:"AI analysis",p3:"Safety",p4:"Helpers",p5:"Plan",
 s1:"About you",s1_sub:"Used to find the best match for you.",teach:"A skill I can teach",area:"My area",free:"My free time",none:"Nothing in particular",
@@ -323,7 +323,7 @@ hi:{
 title:"हुनरसेतु",subtitle:"साथ मिलकर मरम्मत · साथ मिलकर सीखना",tagline:"फेंकने से पहले, उन हाथों को ढूँढिए जो इसे बचाने में आपकी मदद कर सकें।",
 sdg12:"SDG 12 · ज़िम्मेदार उपभोग",sdg17:"SDG 17 · साझेदारी",free_tag:"मुफ़्त · हिंदी और अंग्रेज़ी",
 counter:"दर्ज मरम्मतें",ai_on:"AI तैयार",ai_off:"AI बंद: कीवर्ड मोड",ai_static:"डेमो मोड: AI नहीं",
-privacy:"कृपया निजी जानकारी (असली नाम, फोन नंबर, पता) न लिखें। आपका लिखा या बोला हुआ और फोटो विश्लेषण के लिए एक AI सेवा (Google Gemini) को भेजे जाते हैं। AI न चले तो साधारण कीवर्ड नियम चलते हैं और उन पर साफ़ लिखा होता है “AI नहीं”। सभी डेमो प्रोफ़ाइल काल्पनिक हैं।",
+privacy:"कृपया निजी जानकारी (असली नाम, फोन नंबर, पता) न लिखें। आपका लिखा या बोला हुआ और फोटो विश्लेषण के लिए एक AI सेवा (OpenRouter या Google Gemini, ऐप की सेटिंग के अनुसार) को भेजे जाते हैं। AI न चले तो साधारण कीवर्ड नियम चलते हैं और उन पर साफ़ लिखा होता है “AI नहीं”। सभी डेमो प्रोफ़ाइल काल्पनिक हैं।",
 static_note:"स्थिर डेमो मोड: कोई सर्वर नहीं मिला, इसलिए सब कुछ आपके ब्राउज़र में चलता है। यहाँ AI इस्तेमाल नहीं होता (जवाब कीवर्ड नियमों और तैयार योजना से आते हैं, जिन पर “AI नहीं” लिखा है), फोटो का विश्लेषण नहीं होता और आप जो लिखते हैं वह कहीं नहीं भेजा जाता। पेज दोबारा खोलने पर जुड़ी प्रोफ़ाइलें और गिनती मिट जाती हैं।",
 p1:"बताइए",p2:"AI विश्लेषण",p3:"सुरक्षा",p4:"मददगार",p5:"योजना",
 s1:"आपके बारे में",s1_sub:"आपके लिए सबसे अच्छा मेल ढूँढने में काम आता है।",teach:"एक हुनर जो मैं सिखा सकता/सकती हूँ",area:"मेरा इलाका",free:"मेरा खाली समय",none:"कुछ खास नहीं",
@@ -385,7 +385,7 @@ slot:{en:{weekday_eve:"Weekday evenings",weekend_morn:"Weekend mornings",weekend
 };
 /*I18N-END*/
 
-const S={lang:"en",photo:null,analysis:null,token:null,text:"",aLang:"en",source:"",note:"",model:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
+const S={lang:"en",photo:null,analysis:null,token:null,text:"",aLang:"en",source:"",note:"",model:"",provider:"",aiProv:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
   blocked:null,pros:null,prosLoading:false,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",statusKey:"",repairedDone:false,answer:"",
   profiles:[],stats:null,repaired:0,busy:false,aiOn:false,models:[],loading:""};
 
@@ -432,13 +432,15 @@ function applyStatic(){
   $("counter").textContent=S.repaired;
   $("samples").replaceChildren(...EXAMPLES.map(k=>el("button",{type:"button",class:"chip btnlike",onclick:()=>{$("problem").value=t(k);$("problem").focus()}},t(k))));
   $("ai-dot").className="dot "+(STATIC?"":S.aiOn?"on":"off");
-  $("ai-text").textContent=STATIC?t("ai_static"):S.aiOn?`${t("ai_on")} · ${S.models[0]||"Gemini"}`:t("ai_off");
+  $("ai-text").textContent=STATIC?t("ai_static"):S.aiOn?`${t("ai_on")} · ${PROV[S.aiProv]||"AI"} · ${shortModel(S.models[0])}`:t("ai_off");
   if(S.photo)setThumb();
 }
 
 /* ---------- rendering ---------- */
 const stale=()=>S.analysis&&S.aLang!==S.lang;
-function srcBadge(src,model,cached){return src==="ai"?chip("✦ "+t(cached?"src_ai_cached":"src_ai")+(model?" · "+model:""),"gold"):chip(t("src_rules"),"soft")}
+const PROV={openrouter:"OpenRouter",gemini:"Gemini"};
+const shortModel=m=>(m||"").split("/").pop();
+function srcBadge(src,model,cached,prov){return src==="ai"?chip("✦ "+t(cached?"src_ai_cached":"src_ai")+(prov?" · "+(PROV[prov]||prov):"")+(model?" · "+shortModel(model):""),"gold"):chip(t("src_rules"),"soft")}
 function noteText(n){return n==="static"?t("note_static"):n==="no_key"?t("note_no_key"):t("note_fail")}
 function retryBtn(fn){return !STATIC&&S.aiOn?el("button",{class:"btn alt small",type:"button",disabled:!!S.busy,onclick:fn},t("retry_ai")):null}
 
@@ -458,7 +460,7 @@ function renderResult(){
   const a=S.analysis;if(!a)return;
   const nlp=S.nlp;
   const c=el("section",{class:"panel"},
-    el("h2",null,el("span",{class:"num"},"✓"),t("s3"),srcBadge(S.source,S.model,S.cached),S.source==="rules"?retryBtn(retryAnalysis):null),
+    el("h2",null,el("span",{class:"num"},"✓"),t("s3"),srcBadge(S.source,S.model,S.cached,S.provider),S.source==="rules"?retryBtn(retryAnalysis):null),
     S.source==="rules"?el("p",{class:"sub"},noteText(S.note)):null,
     S.photoUsed==="not_analysed"?el("p",{class:"sub"},"📷 "+t("photo_not")):null,
     stale()?el("p",{class:"sub"},"⚠ "+t("stale")):null,
@@ -523,7 +525,7 @@ function renderPlan(){
   const who={me:t("who_me"),helper:t("who_helper"),both:t("who_both")},cls={me:"",helper:"gold",both:"soft"};
   const hp=S.matches&&S.matches.find(m=>m.profile.id===S.planFor);
   box.append(el("section",{class:"panel",id:"plan-card"},
-    el("h2",null,el("span",{class:"num"},"5"),t("s6")+(hp?` · ${t("plan_with")} ${nameOf(hp.profile)}`:""),srcBadge(S.plan.source,S.plan.model,S.plan.cached),S.plan.source==="rules"?retryBtn(()=>doPlan(S.planFor)):null),
+    el("h2",null,el("span",{class:"num"},"5"),t("s6")+(hp?` · ${t("plan_with")} ${nameOf(hp.profile)}`:""),srcBadge(S.plan.source,S.plan.model,S.plan.cached,S.plan.provider),S.plan.source==="rules"?retryBtn(()=>doPlan(S.planFor)):null),
     S.plan.source==="rules"?el("p",{class:"sub"},noteText(S.plan.note)):null,
     S.planLang!==S.lang?el("p",{class:"sub"},"⚠ "+t("stale")):null,
     el("ol",{class:"steps"},S.plan.plan.steps.map((s,i)=>el("li",null,el("div",{class:"n"},i+1),el("div",{class:"t"},chip(who[s.who],cls[s.who]),el("div",null,s.action))))),
@@ -620,7 +622,7 @@ async function runAnalysis(text,keep){
   try{
     const body={text,lang:S.lang};if(S.photo&&!STATIC)body.image={mime:S.photo.mime,data:S.photo.b64};
     const d=await api("api/analyze",body,110000);
-    if(d.blocked){setBlocked(d)}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.model=d.model||"";S.cached=!!d.cached;S.photoUsed=d.photo||"none";S.nlp=d.nlp||null;S.skillBy=d.skill_by||"";S.agrees=!!d.nlp_agrees;
+    if(d.blocked){setBlocked(d)}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.model=d.model||"";S.provider=d.provider||"";S.cached=!!d.cached;S.photoUsed=d.photo||"none";S.nlp=d.nlp||null;S.skillBy=d.skill_by||"";S.agrees=!!d.nlp_agrees;
       S.text=text.slice(0,600).replace(/\s+/g," ");S.aLang=S.lang}
   }catch(e){S.analysis=null;S.errMsg=e.name==="AbortError"?t("err_slow"):t("err_net")}
   S.loading="";S.busy=false;$("analyze").disabled=false;
@@ -656,7 +658,7 @@ async function loadProfiles(){
   let d=null;
   try{d=await api("api/profiles");if(!d||!Array.isArray(d.profiles))d=null}catch(e){d=null}
   if(!d){try{await enableStatic();d=await api("api/profiles")}catch(e){d=null}}
-  if(d){S.profiles=d.profiles;S.stats=d.stats;S.repaired=d.repaired;S.aiOn=!!d.ai_configured;S.models=d.models||[];S.proTotal=d.pro_count||36}
+  if(d){S.profiles=d.profiles;S.stats=d.stats;S.repaired=d.repaired;S.aiOn=!!d.ai_configured;S.aiProv=d.provider||"";S.models=d.models||[];S.proTotal=d.pro_count||36}
   renderAll();
 }
 async function setLang(l){

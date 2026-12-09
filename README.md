@@ -6,21 +6,21 @@ AI turns a broken item into a safe, two-person repair-and-learn plan, so less ge
 
 ## How to run (Windows 11, Chrome)
 1. Install Python 3 (python.org). Nothing else to install: the server uses only the standard library.
-2. Copy `.env.example` to `.env` and paste your free Gemini key (https://aistudio.google.com/apikey). `GEMINI_MODEL` defaults to `gemini-3.8-flash`; change it if your account uses another model name.
+2. Copy `.env.example` to `.env` and paste **one** free AI key: either **OpenRouter** (https://openrouter.ai/keys, `OPENROUTER_API_KEY=`, uses free `:free` models, no card needed) or **Google Gemini** (https://aistudio.google.com/apikey, `GEMINI_API_KEY=`). If both are set, OpenRouter is tried first and Gemini is the backup. Free model names change; the defaults are in `.env.example`, and if a model is busy or gone the next one in `OPENROUTER_FALLBACK_MODELS` is used.
 3. Double-click `run.bat`. It starts the server on `127.0.0.1:8000` and opens Chrome once the server is listening.
 4. Tests (no key or internet needed): `python test_app.py`
 
 ## How the app works (user flow)
 1. Pick language (English / हिन्दी), the skill you can teach, your area and free time.
 2. Describe the problem by **typing or speaking** (Hindi, English or Hinglish; voice uses the browser's Web Speech API and the transcript stays editable). A **photo from your device is optional**; it is shrunk in the browser and sent with the text so the AI can look at the item. A typed or spoken description is always required.
-3. **Analysis:** Gemini reads text + photo and returns item, problem, skill (from a fixed list), up to 3 likely causes with confidence, a follow-up question and a risk flag. A local **NLP step** (language/script detection plus keyword extraction against a skill lexicon) runs on every request, is shown to the user, cross-checks the AI's skill and fills it in when the AI is unsure.
+3. **Analysis:** the AI (OpenRouter or Gemini) reads text + photo and returns item, problem, skill (from a fixed list), up to 3 likely causes with confidence, a follow-up question and a risk flag. A local **NLP step** (language/script detection plus keyword extraction against a skill lexicon) runs on every request, is shown to the user, cross-checks the AI's skill and fills it in when the AI is unsure.
 4. **Safety check** (fixed code rules, see below).
 5. **Top 3 helpers** from 80 demo profiles, scored by code, with reasons.
 6. **Joint plan** (max 5 steps: who does what, what each gains), then "We repaired it!" updates the session counter.
 
-**Keeping the AI on:** the server retries busy/overloaded replies (429/5xx), then falls over to the next model in `GEMINI_FALLBACK_MODELS`, within a ~75 s budget. If everything fails, the page says so, offers a **"Try AI again"** button and uses keyword rules labelled "not AI". The header chip shows whether a key is configured.
+**Keeping the AI on:** the server retries busy/overloaded/rate-limited replies (429/5xx), then falls over to the next model in the chain (`OPENROUTER_FALLBACK_MODELS` or `GEMINI_FALLBACK_MODELS`), then to the other provider if it also has a key, within a ~90 s budget. A model that just failed is tried last for a minute. If a photo cannot be read by a model, the AI is asked again with the text only. If everything fails, the page says so, offers a **"Try AI again"** button and uses keyword rules labelled "not AI". The header chip shows whether a key is configured.
 
-No key? The app still works with simple keyword rules and a template plan, clearly labelled **"not AI"**. The key stays on the server and is never sent to the browser. `.env` is in `.gitignore`.
+No key at all? The app still works with simple keyword rules and a template plan, clearly labelled **"not AI"**. The key stays on the server and is never sent to the browser. `.env` is in `.gitignore`.
 
 ## Static demo mode (GitHub Pages)
 GitHub Pages serves files only, so there is no Python server there. When `index.html` cannot reach `api/profiles`, it switches itself to a **static demo mode** and answers everything inside the browser:
@@ -45,7 +45,7 @@ Good inputs that always find three helpers: `My bag zip is stuck`, `My cycle tyr
 ## Who does what
 | | Role |
 |---|---|
-| **AI (Gemini)** | Reads the typed/spoken problem (Hindi, English, Hinglish) and returns item, problem, skill, up to 3 likely causes with confidence, one follow-up question and a risk flag. Later writes the joint plan (max 5 steps, who does what, what each gains). |
+| **AI (OpenRouter free models or Gemini)** | Reads the typed/spoken problem (Hindi, English, Hinglish) and returns item, problem, skill, up to 3 likely causes with confidence, one follow-up question and a risk flag. Later writes the joint plan (max 5 steps, who does what, what each gains). |
 | **Code** | Fixed safety rules the AI cannot override; helper matching and scoring; validation of every AI reply; signing the analysis so the plan step reuses exactly what the user saw; re-checking safety on the server; the skill-gap chart; the session counter. |
 | **Humans** | Decide whether to repair at all, do the repair with hand tools, stop if unsafe, call a qualified repairer or 112 when told to. |
 
@@ -62,7 +62,7 @@ Only people who offer the needed skill are listed. Score: skill 40, they need wh
 
 ## Data and ethics
 - 36 made-up professional listings (each "(demo)", no contact details) plus 80 made-up peer profiles, each marked "(demo)", spread over 5 areas, 3 time slots and both languages; every real skill has at least 12 helpers, so any request gets three matches (checked by a test). No phone numbers or addresses. "Join" adds a profile only in server memory for the running session.
-- Users are told not to enter personal details and that their text and photo go to an AI service (Google Gemini). Photos are not stored by this app; they live only in the request. Advise people not to photograph faces or documents.
+- Users are told not to enter personal details and that their text and photo go to an AI service (OpenRouter or Google Gemini, whichever you set up). Photos are not stored by this app; they live only in the request. Advise people not to photograph faces or documents.
 - No CO2, weight or money figures are invented anywhere.
 
 ## Limits

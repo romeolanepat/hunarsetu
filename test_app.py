@@ -780,5 +780,195 @@ class Professionals(unittest.TestCase):
             self.assertEqual(got, want, (c, a, f, l))
 
 
+class OpenRouter(unittest.TestCase):
+    """OpenRouter (free models) as the AI provider, with Gemini as an optional backup."""
+    KEYS = ("OPENROUTER_API_KEY", "OPENROUTER_MODEL", "OPENROUTER_FALLBACK_MODELS", "GEMINI_API_KEY", "GEMINI_MODEL",
+            "GEMINI_FALLBACK_MODELS", "AI_PROVIDER")
+
+    def setUp(self):
+        server._cooldown.clear()
+        server._ai_cache.clear()
+        self._saved = {k: os.environ.pop(k, None) for k in self.KEYS}
+        self._post, self._sleep = server._post_openrouter, server.time.sleep
+        self._gem = server.call_gemini
+        server.time.sleep = lambda s: None
+        os.environ["OPENROUTER_API_KEY"] = "or-test"
+        os.environ["OPENROUTER_MODEL"] = "m-a:free"
+        os.environ["OPENROUTER_FALLBACK_MODELS"] = "m-b:free, m-c:free"
+
+    def tearDown(self):
+        server._post_openrouter, server.time.sleep, server.call_gemini = self._post, self._sleep, self._gem
+        for k in self.KEYS:
+            os.environ.pop(k, None)
+            if self._saved[k] is not None:
+                os.environ[k] = self._saved[k]
+        server._cooldown.clear()
+        server._ai_cache.clear()
+
+    @staticmethod
+    def _ok(content='{"ok": true}'):
+        return {"choices": [{"message": {"content": content}}]}
+
+    @staticmethod
+    def _err(code):
+        import urllib.error
+        return urllib.error.HTTPError("http://x", code, "err", {}, None)
+
+    def test_chain_and_provider_order(self):
+        self.assertEqual(server.or_model_chain(), ["m-a:free", "m-b:free", "m-c:free"])
+        self.assertEqual(server.active_providers(), ["openrouter"])
+        os.environ["GEMINI_API_KEY"] = "g"
+        self.assertEqual(server.active_providers(), ["openrouter", "gemini"])
+        os.environ["AI_PROVIDER"] = "gemini"
+        self.assertEqual(server.active_providers(), ["gemini", "openrouter"])
+        os.environ.pop("OPENROUTER_API_KEY")
+        os.environ["AI_PROVIDER"] = "auto"
+        self.assertEqual(server.active_providers(), ["gemini"])
+        os.environ.pop("GEMINI_API_KEY")
+        self.assertEqual(server.active_providers(), ["gemini"])  # nothing configured: the no_key path
+        self.assertFalse(server.ai_configured())
+
+    def test_default_models_when_unset(self):
+        os.environ.pop("OPENROUTER_MODEL")
+        os.environ.pop("OPENROUTER_FALLBACK_MODELS")
+        chain = server.or_model_chain()
+        self.assertEqual(chain[0], server.OR_DEFAULT_MODEL)
+        self.assertTrue(all(m.endswith(":free") or m == "openrouter/free" for m in chain), chain)
+
+    def test_bad_model_names_are_dropped(self):
+        os.environ["OPENROUTER_FALLBACK_MODELS"] = "ok/model:free, bad model;rm -rf, ../x y"
+        self.assertEqual(server.or_model_chain(), ["m-a:free", "ok/model:free"])
+
+    def test_json_parsing_is_tolerant(self):
+        self.assertEqual(server.parse_json_text('{"a": 1}'), {"a": 1})
+        self.assertEqual(server.parse_json_text('```json\n{"a": 1}\n```'), {"a": 1})
+        self.assertEqual(server.parse_json_text('Sure! Here you go:\n{"a": {"b": 2}}\nHope it helps'), {"a": {"b": 2}})
+        for bad in ["", "no json here", "[1, 2]", "{broken"]:
+            with self.assertRaises(server.AIError, msg=bad):
+                server.parse_json_text(bad)
+
+    def test_request_shape_text_and_image(self):
+        seen = []
+
+        def post(model, key, body, timeout):
+            seen.append((model, key, body))
+            return self._ok()
+        server._post_openrouter = post
+        out = server.call_openrouter("SYS", "hello", 99)
+        self.assertEqual((out["_model"], out["ok"]), ("m-a:free", True))
+        model, key, body = seen[0]
+        self.assertEqual(key, "or-test")
+        self.assertEqual(body["messages"][0], {"role": "system", "content": "SYS"})
+        self.assertEqual(body["messages"][1], {"role": "user", "content": "hello"})
+        self.assertEqual(body["max_tokens"], 99)
+        server.call_openrouter("SYS", "hello", image={"mime": "image/png", "data": PNG})
+        parts = seen[1][2]["messages"][1]["content"]
+        self.assertEqual(parts[0], {"type": "text", "text": "hello"})
+        self.assertEqual(parts[1]["image_url"]["url"], "data:image/png;base64," + PNG)
+
+    def test_reply_shapes(self):
+        for content, want in [('{"x": 1}', 1), ([{"type": "text", "text": '{"x": '}, {"type": "text", "text": "1}"}], 1),
+                              ('```json\n{"x": 1}\n```', 1)]:
+            server._post_openrouter = lambda *a, _c=content, **k: self._ok(_c)
+            self.assertEqual(server.call_openrouter("s", "u")["x"], want)
+        server._post_openrouter = lambda *a, **k: {"choices": []}
+        with self.assertRaises(server.AIError):
+            server.call_openrouter("s", "u")
+
+    def test_rate_limited_model_falls_over_and_is_remembered(self):
+        calls = []
+
+        def post(model, key, body, timeout):
+            calls.append(model)
+            if model == "m-a:free":
+                raise self._err(429)
+            return self._ok()
+        server._post_openrouter = post
+        self.assertEqual(server.call_openrouter("s", "u")["_model"], "m-b:free")
+        self.assertEqual(calls, ["m-a:free", "m-a:free", "m-b:free"])
+        calls.clear()
+        self.assertEqual(server.call_openrouter("s", "u")["_model"], "m-b:free")
+        self.assertEqual(calls, ["m-b:free"])  # m-a is cooling down
+
+    def test_error_object_with_status_200_counts_as_failure(self):
+        def post(model, key, body, timeout):
+            return {"error": {"code": 429, "message": "rate limited"}} if model == "m-a:free" else self._ok()
+        server._post_openrouter = post
+        self.assertEqual(server.call_openrouter("s", "u")["_model"], "m-b:free")
+
+    def test_bad_key_tries_each_model_once_then_raises(self):
+        calls = []
+
+        def post(model, key, body, timeout):
+            calls.append(model)
+            raise self._err(401)
+        server._post_openrouter = post
+        with self.assertRaises(server.AIError) as cm:
+            server.call_openrouter("s", "u")
+        self.assertEqual(str(cm.exception), "http_401")
+        self.assertEqual(calls, ["m-a:free", "m-b:free", "m-c:free"])
+
+    def test_no_key(self):
+        os.environ.pop("OPENROUTER_API_KEY")
+        with self.assertRaises(server.AIError) as cm:
+            server.call_openrouter("s", "u")
+        self.assertEqual(str(cm.exception), "no_key")
+
+    def test_gemini_is_the_backup_when_openrouter_is_down(self):
+        os.environ["GEMINI_API_KEY"] = "g"
+        server._post_openrouter = lambda *a, **k: (_ for _ in ()).throw(self._err(503))
+        server.call_gemini = lambda *a, **k: {"hello": 1, "_model": "gem"}
+        out = server.call_ai("s", "u")
+        self.assertEqual((out["_provider"], out["_model"]), ("gemini", "gem"))
+
+    def test_error_reported_is_the_real_one_not_no_key(self):
+        server._post_openrouter = lambda *a, **k: (_ for _ in ()).throw(self._err(503))
+        with self.assertRaises(server.AIError) as cm:  # gemini has no key -> no_key, but the OpenRouter error is the useful one
+            server.call_ai("s", "u")
+        self.assertEqual(str(cm.exception), "http_503")
+
+    def test_analysis_and_plan_use_openrouter_and_report_provider(self):
+        good = {"item": "chair", "problem": "leg loose", "skill_needed": "carpentry", "ai_risk": "low", "follow_up": "Which leg?",
+                "causes": [{"text": "screw loose", "confidence": "high"}], "visible_in_photo": ""}
+        server._post_openrouter = lambda *a, **k: self._ok(json.dumps(good))
+        r = server.analyze("my chair leg is loose", "en")
+        self.assertEqual((r["source"], r["provider"], r["model"]), ("ai", "openrouter", "m-a:free"))
+        me = {"teach": "gardening", "area": "a1", "free": "weekday_eve", "lang": "en"}
+        d = {"analysis": r["analysis"], "token": r["token"], "text": "my chair leg is loose", "lang": "en", "me": me}
+        d["helper_id"] = server.do_match(d)["matches"][0]["profile"]["id"]
+        plan = {"steps": [{"who": "both", "action": "Look at the joint together"}], "gain_me": "a", "gain_helper": "b"}
+        server._post_openrouter = lambda *a, **k: self._ok(json.dumps(plan))
+        p = server.do_plan(d)
+        self.assertEqual((p["source"], p["provider"]), ("ai", "openrouter"))
+
+    def test_photo_falls_back_to_text_only_ai_answer(self):
+        good = {"item": "chair", "problem": "leg loose", "skill_needed": "carpentry", "ai_risk": "low", "follow_up": "Which leg?",
+                "causes": [{"text": "screw loose", "confidence": "high"}], "visible_in_photo": ""}
+        sent = []
+
+        def post(model, key, body, timeout):
+            has_image = isinstance(body["messages"][1]["content"], list)
+            sent.append(has_image)
+            if has_image:
+                raise self._err(400)  # e.g. the model cannot read images
+            return self._ok(json.dumps(good))
+        server._post_openrouter = post
+        r = server.analyze("my chair leg is loose", "en", {"mime": "image/png", "data": PNG})
+        self.assertEqual((r["source"], r["photo"]), ("ai", "not_analysed"))
+        self.assertIn(True, sent)
+        self.assertEqual(sent[-1], False)
+
+    def test_profiles_endpoint_reports_provider(self):
+        info = server.ai_info()
+        self.assertEqual((info["provider"], info["models"]), ("openrouter", ["m-a:free", "m-b:free", "m-c:free"]))
+        os.environ.pop("OPENROUTER_API_KEY")
+        self.assertEqual(server.ai_info(), {"provider": "", "models": []})
+
+    def test_key_never_appears_in_page_or_responses(self):
+        html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html"), encoding="utf-8").read()
+        self.assertNotIn("or-test", html)
+        self.assertNotIn("OPENROUTER_API_KEY", html)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

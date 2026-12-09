@@ -7,7 +7,7 @@
 
 ## AI tools used
 - Claude Code (Anthropic) — wrote the first version of the code, tests and documentation from our written brief. [CONFIRM / ADD VERSION]
-- Gemini API (Google, free tier) — runtime AI inside the app for problem analysis and plan writing. [CONFIRM MODEL ACTUALLY USED]
+- OpenRouter free models and/or Gemini API (Google, free tier) — runtime AI inside the app for problem analysis, photo reading and plan writing. [CONFIRM PROVIDER AND MODEL ACTUALLY USED]
 - [ANY OTHER TOOL, e.g. design, translation, search — or "none"]
 
 ## Human contributions

@@ -62,6 +62,50 @@ def cfg():
     return os.environ.get("GEMINI_API_KEY", "").strip(), os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
 
 
+OR_DEFAULT_MODEL = "google/gemma-4-31b-it:free"
+OR_DEFAULT_FALLBACKS = "google/gemma-4-26b-a4b-it:free,openrouter/free,nvidia/nemotron-3.5-super-vl:free"
+OR_URL = "https://openrouter.ai/api/v1/chat/completions"
+_OR_MODEL_RE = re.compile(r"[A-Za-z0-9._:/~-]+")
+
+
+def or_cfg():
+    return os.environ.get("OPENROUTER_API_KEY", "").strip(), os.environ.get("OPENROUTER_MODEL", "").strip() or OR_DEFAULT_MODEL
+
+
+def or_model_chain():
+    _, primary = or_cfg()
+    extra = os.environ.get("OPENROUTER_FALLBACK_MODELS", OR_DEFAULT_FALLBACKS)
+    out = []
+    for m in [primary] + [x.strip() for x in extra.split(",")]:
+        if m and _OR_MODEL_RE.fullmatch(m) and m not in out:
+            out.append(m)
+    return out
+
+
+def active_providers():
+    """Order in which AI providers are tried. OpenRouter first when its key is set; Gemini stays as a backup if it has a key too."""
+    pref = os.environ.get("AI_PROVIDER", "auto").strip().lower()
+    has_or, has_g = bool(or_cfg()[0]), bool(cfg()[0])
+    if pref == "gemini":
+        order = ["gemini"] + (["openrouter"] if has_or else [])
+    elif pref == "openrouter":
+        order = ["openrouter"] + (["gemini"] if has_g else [])
+    else:
+        order = (["openrouter"] if has_or else []) + (["gemini"] if has_g else [])
+    return order or ["gemini"]
+
+
+def ai_configured():
+    return bool(or_cfg()[0] or cfg()[0])
+
+
+def ai_info():
+    prov = active_providers()[0]
+    if not ai_configured():
+        return {"provider": "", "models": []}
+    return {"provider": prov, "models": or_model_chain() if prov == "openrouter" else model_chain()}
+
+
 def model_chain():
     """Primary model first, then fallbacks, so a busy model does not switch the AI off."""
     _, primary = cfg()
@@ -145,23 +189,42 @@ _cooldown = {}  # model -> time until which it is tried last (it was busy / fail
 COOLDOWN_SECONDS = 60
 
 
-def ordered_models():
+def ordered_models(chain=None, prefix=""):
     """Healthy models first; a model that just failed is tried last for a minute (so a busy model does not slow every request)."""
     now = time.time()
-    chain = model_chain()
+    chain = chain if chain is not None else model_chain()
     with _lock:
-        hot = [m for m in chain if _cooldown.get(m, 0) <= now]
+        hot = [m for m in chain if _cooldown.get(prefix + m, 0) <= now]
     return hot + [m for m in chain if m not in hot]
 
 
-def _mark_bad(model):
+def _mark_bad(model, prefix=""):
     with _lock:
-        _cooldown[model] = time.time() + COOLDOWN_SECONDS
+        _cooldown[prefix + model] = time.time() + COOLDOWN_SECONDS
 
 
-def _mark_good(model):
+def _mark_good(model, prefix=""):
     with _lock:
-        _cooldown.pop(model, None)
+        _cooldown.pop(prefix + model, None)
+
+
+def parse_json_text(txt):
+    """The model's reply as a dict. Tolerates ```json fences and chatter around the object."""
+    txt = (txt or "").strip()
+    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt)
+    try:
+        out = json.loads(txt)
+    except ValueError:
+        i, j = txt.find("{"), txt.rfind("}")
+        if i < 0 or j <= i:
+            raise AIError("not_json")
+        try:
+            out = json.loads(txt[i:j + 1])
+        except ValueError:
+            raise AIError("not_json")
+    if not isinstance(out, dict):
+        raise AIError("not_object")
+    return out
 
 
 def _post_gemini(model, key, body, timeout):
@@ -218,16 +281,89 @@ def call_gemini(system, user, max_tokens=2048, image=None):
         txt = "".join(p.get("text", "") for p in parts if not p.get("thought"))
     except (KeyError, IndexError, TypeError):
         raise AIError("empty_response")
-    txt = txt.strip()
-    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt)
-    try:
-        out = json.loads(txt)
-    except ValueError:
-        raise AIError("not_json")
-    if not isinstance(out, dict):
-        raise AIError("not_object")
+    out = parse_json_text(txt)
     out["_model"] = used
     return out
+
+
+def _post_openrouter(model, key, body, timeout):
+    body = dict(body, model=model)
+    req = urllib.request.Request(OR_URL, data=json.dumps(body).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + key,
+                                          "X-Title": "HunarSetu"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def call_openrouter(system, user, max_tokens=2048, image=None):
+    """OpenRouter (OpenAI-style chat API) call, JSON out. Free models are rate-limited and come and go, so each model in the
+    chain gets a short retry, and a busy one is tried last for a minute. The key stays on the server."""
+    key, _ = or_cfg()
+    if not key:
+        raise AIError("no_key")
+    content = [{"type": "text", "text": user}]
+    if image:
+        content.append({"type": "image_url", "image_url": {"url": "data:%s;base64,%s" % (image["mime"], image["data"])}})
+    body = {"messages": [{"role": "system", "content": system}, {"role": "user", "content": content if image else user}],
+            "max_tokens": max_tokens, "temperature": 0.3}
+    timeout = 60 if image else 40
+    deadline = time.time() + 90
+    last, data, used = "unknown", None, None
+    for model in ordered_models(or_model_chain(), "or:"):
+        for attempt in range(2):
+            if time.time() > deadline:
+                break
+            try:
+                data = _post_openrouter(model, key, body, timeout)
+                if isinstance(data, dict) and data.get("error"):  # OpenRouter can answer 200 with an error object
+                    code = data["error"].get("code") if isinstance(data["error"], dict) else None
+                    last = "http_%s" % (code if isinstance(code, int) else "err")
+                    data = None
+                    time.sleep(0.8 * (attempt + 1))
+                    continue
+                used = model
+                _mark_good(model, "or:")
+                break
+            except urllib.error.HTTPError as e:
+                last = "http_%d" % e.code
+                if e.code in (408, 429, 500, 502, 503, 504):
+                    time.sleep(0.8 * (attempt + 1))
+                    continue
+                break  # 400/401/402/403/404: another try of the same model cannot help
+            except Exception as e:  # network, timeout, bad JSON
+                last = "net_" + type(e).__name__
+                time.sleep(0.8 * (attempt + 1))
+        if data is not None:
+            break
+        _mark_bad(model, "or:")
+    if data is None:
+        raise AIError(last)
+    try:
+        msg = data["choices"][0]["message"]["content"]
+        if isinstance(msg, list):
+            msg = "".join(x.get("text", "") for x in msg if isinstance(x, dict))
+    except (KeyError, IndexError, TypeError):
+        raise AIError("empty_response")
+    out = parse_json_text(msg)
+    out["_model"] = used
+    return out
+
+
+def call_ai(system, user, max_tokens=2048, image=None):
+    """Try each configured provider in order (OpenRouter, then Gemini if it also has a key). The result carries _model and _provider."""
+    last = AIError("no_key")
+    for prov in active_providers():
+        fn = call_openrouter if prov == "openrouter" else call_gemini
+        try:
+            out = fn(system, user, max_tokens, image=image)
+        except AIError as e:
+            if str(e) != "no_key" or isinstance(last, AIError) and str(last) == "no_key":
+                last = e
+            continue
+        if isinstance(out, dict):
+            out["_provider"] = prov
+        return out
+    raise last
 
 
 def clean(s, n):
@@ -431,6 +567,20 @@ def cache_get(key):
     return copy.deepcopy(v) if v is not None else None
 
 
+def _ask_analysis(text, lang, image):
+    """One analysis from the AI (one extra try if the answer is malformed). Returns (analysis, model, provider)."""
+    for attempt in range(2):
+        try:
+            raw = call_ai(ANALYZE_SYSTEM + "Write item, problem, causes[].text, follow_up and visible_in_photo in %s." % lang_name(lang),
+                          wrap_user(text), 2048, image=image)
+            model = raw.pop("_model", "") if isinstance(raw, dict) else ""
+            provider = raw.pop("_provider", "") if isinstance(raw, dict) else ""
+            return validate_analysis(raw), model, provider
+        except ValueError:
+            if attempt == 1:
+                raise
+
+
 def analyze(text, lang, image=None):
     text = clean_input_text(text)
     image = validate_image(image)
@@ -438,29 +588,30 @@ def analyze(text, lang, image=None):
     if cats:  # fixed rules run first; the AI is never asked about a blocked item
         return block_info(cats)
     nlp = nlp_analyze(text)
-    source, note, model, photo, cached = "ai", "", "", "none", False
+    source, note, model, provider, photo, cached = "ai", "", "", "", "none", False
     ckey = cache_key("analysis", text, lang, hashlib.sha256(image["data"].encode()).hexdigest() if image else "")
+    a = None
     try:
-        for attempt in range(2):  # one more try if the AI answer is malformed (bad JSON shape, stray foreign letters)
-            try:
-                raw = call_gemini(ANALYZE_SYSTEM + "Write item, problem, causes[].text, follow_up and visible_in_photo in %s." % lang_name(lang),
-                                  wrap_user(text), image=image)
-                model = raw.pop("_model", "") if isinstance(raw, dict) else ""
-                a = validate_analysis(raw)
-                break
-            except ValueError:
-                if attempt == 1:
-                    raise
+        a, model, provider = _ask_analysis(text, lang, image)
         photo = "used" if image else "none"
-        cache_put(ckey, (a, model))
+        cache_put(ckey, (a, model, provider))
     except AIError as e:
-        hit = cache_get(ckey)
-        if hit:  # Gemini is busy/down but answered this exact request earlier: re-use it, labelled as saved
-            (a, model), cached, note = hit, True, str(e)
-            photo = "used" if image else "none"
-        else:
-            a, source, note = rule_analysis(text, lang), "rules", str(e)
-            photo = "not_analysed" if image else "none"
+        note = str(e)
+        if image:  # the photo may be what the provider cannot handle: still give a text-only AI answer
+            try:
+                a, model, provider = _ask_analysis(text, lang, None)
+                photo = "not_analysed"
+                cache_put(ckey, (a, model, provider))
+            except (AIError, ValueError):
+                a = None
+        if a is None:
+            hit = cache_get(ckey)
+            if hit:  # the AI is busy/down but answered this exact request earlier: re-use it, labelled as saved
+                (a, model, provider), cached = hit, True
+                photo = "used" if image else "none"
+            else:
+                a, source = rule_analysis(text, lang), "rules"
+                photo = "not_analysed" if image else "none"
     except ValueError:
         a, source, note = rule_analysis(text, lang), "rules", "invalid_ai_response"
         photo = "not_analysed" if image else "none"
@@ -472,8 +623,8 @@ def analyze(text, lang, image=None):
     cats = analysis_block_categories(a)
     if cats:
         return block_info(cats)
-    return {"blocked": False, "analysis": a, "source": source, "note": note, "model": model, "photo": photo, "cached": cached,
-            "nlp": nlp, "skill_by": skill_by, "nlp_agrees": agree,
+    return {"blocked": False, "analysis": a, "source": source, "note": note, "model": model, "provider": provider,
+            "photo": photo, "cached": cached, "nlp": nlp, "skill_by": skill_by, "nlp_agrees": agree,
             "token": sign({"a": a, "t": text, "l": lang})}
 
 
@@ -748,31 +899,32 @@ def do_plan(d):
         "helper_offers": helper["offers"], "helper_needs": helper["needs"], "helper_level": helper["level"],
         "two_way_swap": two_way,
     }
-    source, note, model, cached = "ai", "", "", False
+    source, note, model, provider, cached = "ai", "", "", "", False
     ckey = cache_key("plan", payload, lang)
     try:
         for attempt in range(2):
             try:
-                raw = call_gemini(PLAN_SYSTEM + "Write all text in %s." % lang_name(lang),
-                                  "<data>\n%s\n</data>" % json.dumps(payload, ensure_ascii=False).replace("</data>", ""), 2048)
+                raw = call_ai(PLAN_SYSTEM + "Write all text in %s." % lang_name(lang),
+                              "<data>\n%s\n</data>" % json.dumps(payload, ensure_ascii=False).replace("</data>", ""), 2048)
                 model = raw.pop("_model", "") if isinstance(raw, dict) else ""
+                provider = raw.pop("_provider", "") if isinstance(raw, dict) else ""
                 plan = validate_plan(raw)
                 break
             except ValueError:
                 if attempt == 1:
                     raise
-        cache_put(ckey, (plan, model))
+        cache_put(ckey, (plan, model, provider))
     except AIError as e:
         hit = cache_get(ckey)
         if hit:
-            (plan, model), cached, note = hit, True, str(e)
+            (plan, model, provider), cached, note = hit, True, str(e)
         else:
             plan, source, note = None, "rules", str(e)
     except ValueError:
         plan, source, note = None, "rules", "invalid_ai_response"
     if plan is None:
         plan = template_plan(a, skill, helper, two_way, teach, lang)
-    return {"blocked": False, "plan": plan, "source": source, "note": note, "model": model, "cached": cached, "type": r["type"]}
+    return {"blocked": False, "plan": plan, "source": source, "note": note, "model": model, "provider": provider, "cached": cached, "type": r["type"]}
 
 
 # --------------------------------------------------------------------------- HTTP
@@ -813,8 +965,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/profiles":
             ps = all_profiles()
             return self._send(200, {"profiles": ps, "stats": stats(ps), "repaired": _repaired,
-                                    "ai_configured": bool(cfg()[0]),
-                                    "models": model_chain() if cfg()[0] else [], "pro_count": len(load_pros())})
+                                    "ai_configured": ai_configured(), "provider": ai_info()["provider"],
+                                    "models": ai_info()["models"], "pro_count": len(load_pros())})
         self._send(404, {"error": "not_found"})
 
     def do_POST(self):
@@ -872,9 +1024,13 @@ def main():
         print("Could not start on %s (%s). Is it already running? Set PORT in .env to change." % (HOST, err))
         return 1
     url = "http://%s:%d/" % (HOST, port)
-    key, model = cfg()
     print("HunarSetu is listening on %s" % url)
-    print("Gemini: %s" % ("key found, model chain %s" % ", ".join(model_chain()) if key else "NO KEY - using the keyword fallback (not AI)"))
+    if ai_configured():
+        for prov in active_providers():
+            if (prov == "openrouter" and or_cfg()[0]) or (prov == "gemini" and cfg()[0]):
+                print("AI: %s key found, models %s" % (prov, ", ".join(or_model_chain() if prov == "openrouter" else model_chain())))
+    else:
+        print("AI: NO KEY - using the keyword fallback (not AI). Put OPENROUTER_API_KEY or GEMINI_API_KEY in .env")
     if "--open" in sys.argv:  # only now that the socket is listening
         import webbrowser
         webbrowser.open(url)
