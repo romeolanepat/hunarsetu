@@ -202,7 +202,8 @@ class Join(unittest.TestCase):
         p = server.validate_join(self.GOOD)
         self.assertEqual((p["offers"], p["available"], p["languages"], p["loc"]["city"]), (["plumbing"], ["weekend_eve"], ["en"], "Patna"))
         self.assertEqual((p["needs"], p["level"], p["joined"]), ([], "", True))
-        for bad in [dict(self.GOOD, name="call 9876543210"), dict(self.GOOD, offers=[]), dict(self.GOOD, offers=["magic"]),
+        self.assertEqual(server.validate_join(dict(self.GOOD, offers=[]))["offers"], [])  # the work is asked after joining, so it may be empty
+        for bad in [dict(self.GOOD, name="call 9876543210"), dict(self.GOOD, offers=["magic"]),
                     dict(self.GOOD, offers=["electrical"]), dict(self.GOOD, free=[]), dict(self.GOOD, free=["noon"]),
                     dict(self.GOOD, lang="fr"), dict(self.GOOD, name="a@b.com"), dict(self.GOOD, loc=None), dict(self.GOOD, loc={}),
                     dict(self.GOOD, loc=dict(PATNA, geo="x")), dict(self.GOOD, loc=dict(PATNA, geo=0)), dict(self.GOOD, loc=dict(PATNA, lat=999)),
@@ -231,7 +232,7 @@ class Join(unittest.TestCase):
             self.assertEqual(m["wants"], ["tailoring"])
         self.assertEqual([m["score"] for m in r["people"]], sorted((m["score"] for m in r["people"]), reverse=True))
         with self.assertRaises(ValueError):
-            server.do_needy({"offers": [], "free": ["weekday_eve"], "lang": "hi", "loc": PATNA})
+            server.do_needy({"offers": ["magic"], "free": ["weekday_eve"], "lang": "hi", "loc": PATNA})
 
 
 class Plan(unittest.TestCase):
@@ -1100,6 +1101,102 @@ class CityData(unittest.TestCase):
         self.assertIn("GeoNames", self.d["source"])
         html = open(os.path.join(base, "index.html"), encoding="utf-8").read()
         self.assertIn("geonames.org", html)
+
+
+class HelperJourney(unittest.TestCase):
+    """Someone who chooses "I want to help people" goes straight to name, free time and city; the work they offer is optional, later."""
+
+    def setUp(self):
+        server._joined.clear()
+
+    def tearDown(self):
+        server._joined.clear()
+
+    def join(self, offers=()):
+        return server.add_profile({"name": "Meera", "offers": list(offers), "free": ["weekday_eve"], "lang": "en", "loc": PATNA})
+
+    def test_join_without_naming_any_work(self):
+        p, key = self.join()
+        self.assertEqual((p["offers"], p["joined"]), ([], True))
+        self.assertEqual(len(key), 16)
+
+    def test_edit_key_is_never_listed(self):
+        p, key = self.join()
+        self.assertNotIn("_key", p)
+        for q in server.all_profiles():
+            self.assertFalse([k for k in q if k.startswith("_")])
+        self.assertNotIn(key, json.dumps(server.all_profiles()))
+
+    def test_add_work_later_with_the_key(self):
+        p, key = self.join()
+        q = server.set_offers({"id": p["id"], "key": key, "offers": ["plumbing", "gardening"]})
+        self.assertEqual(q["offers"], ["gardening", "plumbing"])
+        self.assertEqual([x for x in server.all_profiles() if x["id"] == p["id"]][0]["offers"], ["gardening", "plumbing"])
+        # and now this helper can be matched to someone who needs plumbing
+        ms = server.top_matches("plumbing", mk_me("en", "none", PATNA), server.all_profiles())
+        self.assertIn(p["id"], [m["profile"]["id"] for m in server.top_matches("plumbing", mk_me("en", "none", PATNA), server.all_profiles(), n=100)])
+        self.assertTrue(ms)
+
+    def test_wrong_or_missing_key_cannot_edit(self):
+        p, key = self.join()
+        for bad in [{"id": p["id"], "key": "x" * 16, "offers": ["plumbing"]}, {"id": p["id"], "offers": ["plumbing"]}, {"id": "d01", "key": key, "offers": ["plumbing"]},
+                    {"id": "j99", "key": key, "offers": ["plumbing"]}, {"id": p["id"], "key": key, "offers": ["electrical"]}, {"id": p["id"], "key": key, "offers": ["magic"]},
+                    {"id": p["id"], "key": 5, "offers": []}, "x"]:
+            with self.assertRaises(ValueError, msg=str(bad)[:60]):
+                server.set_offers(bad)
+        self.assertEqual(self.join()[0]["offers"], [])  # nothing changed
+
+    def test_needy_list_without_and_with_work(self):
+        base = {"free": ["weekday_eve"], "lang": "en", "loc": PATNA}
+        anyone = server.do_needy(dict(base, offers=[]))
+        self.assertEqual(len(anyone["people"]), 3)
+        self.assertGreater(anyone["total"], 60)
+        self.assertEqual(anyone["people"][0]["reasons"][0], "any")
+        self.assertEqual(anyone["people"][0]["profile"]["loc"]["city"], "Patna")  # the nearest, language- and time-compatible people first
+        for m in anyone["people"]:
+            self.assertEqual(m["wants"], m["profile"]["needs"])
+        exact = server.do_needy(dict(base, offers=["plumbing"]))
+        self.assertLess(exact["total"], anyone["total"])
+        for m in exact["people"]:
+            self.assertEqual((m["wants"], m["reasons"][0]), (["plumbing"], "skill"))
+
+    def test_typed_in_place_for_a_village_not_in_the_list(self):
+        village = {"city": "Chhoti Gaon", "country": "India", "state": "Bihar", "geo": 0, "custom": True}
+        loc = server.validate_loc(village)
+        self.assertEqual((loc["geo"], loc["custom"], loc["lat"], loc["lon"]), (0, True, 0.0, 0.0))
+        self.assertEqual(server.loc_match(loc, PATNA), "state")  # same state and country still counts
+        self.assertEqual(server.loc_match(loc, dict(loc)), "state")  # typed-in places have no id, so they can match on state but never as "the same city"
+        for bad in [dict(village, geo=5), dict(village, custom=False), dict(village, city=""), dict(village, country=""), dict(village, lat=500)]:
+            with self.assertRaises(ValueError, msg=str(bad)):
+                server.validate_loc(bad)
+        ms = server.top_matches("plumbing", dict(mk_me("en", "none"), loc=loc), server.load_demo())
+        self.assertEqual(len(ms), 3)
+        self.assertEqual(len(server.top_pros(["electric"], dict(mk_me("en", "none"), loc=loc), server.load_pros())), 3)
+
+    def test_http_join_returns_key_and_hides_it(self):
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            def post(path, body):
+                req = urllib.request.Request("http://127.0.0.1:%d%s" % (srv.server_address[1], path), json.dumps(body).encode(), method="POST",
+                                             headers={"Content-Type": "application/json"})
+                try:
+                    with urllib.request.urlopen(req) as r:
+                        return r.status, json.loads(r.read())
+                except urllib.error.HTTPError as e:
+                    return e.code, json.loads(e.read())
+            st, d = post("/api/join", {"name": "Meera", "offers": [], "free": ["weekend_eve"], "lang": "hi", "loc": PATNA})
+            self.assertEqual(st, 200)
+            self.assertEqual(len(d["key"]), 16)
+            self.assertNotIn("_key", json.dumps(d["profiles"]))
+            self.assertNotIn("_key", d["profile"])
+            st, d2 = post("/api/offers", {"id": d["profile"]["id"], "key": d["key"], "offers": ["tailoring"]})
+            self.assertEqual((st, d2["profile"]["offers"]), (200, ["tailoring"]))
+            self.assertEqual(post("/api/offers", {"id": d["profile"]["id"], "key": "nope", "offers": ["tailoring"]})[0], 400)
+            st, n = post("/api/needy", {"offers": [], "free": ["weekend_eve"], "lang": "hi", "loc": PATNA})
+            self.assertEqual((st, len(n["people"])), (200, 3))
+        finally:
+            srv.shutdown()
 
 
 if __name__ == "__main__":

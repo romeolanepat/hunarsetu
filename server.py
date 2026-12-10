@@ -643,9 +643,13 @@ def load_demo():
         return json.load(f)["profiles"]
 
 
+def public(p):
+    return {k: v for k, v in p.items() if not k.startswith("_")}
+
+
 def all_profiles():
     with _lock:
-        return load_demo() + list(_joined)
+        return load_demo() + [public(p) for p in _joined]
 
 
 def stats(profiles):
@@ -660,7 +664,8 @@ def stats(profiles):
 
 
 def validate_loc(loc):
-    """A place picked from the city list: {"city","city_hi","state","country","geo","lat","lon"}. Cities only, never a locality."""
+    """A place: either picked from the city list ({"city","city_hi","state","country","geo","lat","lon"}, geo > 0), or typed by the
+    person for a place that is not in the list ("custom": true, geo 0, no coordinates), so every city and village on Earth can be entered."""
     if not isinstance(loc, dict):
         raise ValueError("loc")
     out = {"city": clean(loc.get("city"), 80), "country": clean(loc.get("country"), 80)}
@@ -668,9 +673,12 @@ def validate_loc(loc):
         v = loc.get(k, "")
         out[k] = clean(v, 80) if isinstance(v, str) and v.strip() else ""
     geo = loc.get("geo")
-    if not isinstance(geo, int) or isinstance(geo, bool) or not (0 < geo < 100_000_000):
+    custom = loc.get("custom") is True
+    if not isinstance(geo, int) or isinstance(geo, bool) or not ((geo == 0) if custom else (0 < geo < 100_000_000)):
         raise ValueError("geo")
     out["geo"] = geo
+    if custom:
+        out["custom"] = True
     for k, lim in (("lat", 90), ("lon", 180)):
         v = loc.get(k, 0)
         if not isinstance(v, (int, float)) or isinstance(v, bool) or abs(v) > lim:
@@ -693,7 +701,7 @@ def validate_join(d):
     name = clean(d.get("name"), 30)
     if len(name) < 2 or re.search(r"\d{5,}|@|https?:|www\.", name):
         raise ValueError("name")
-    offers = _pick(d, "offers", [x for x in SKILLS if x != "electrical"], 1)  # nobody joins as a DIY electrician here
+    offers = _pick(d, "offers", [x for x in SKILLS if x != "electrical"], 0)  # optional: can be added later; nobody joins as a DIY electrician here
     lang = d.get("lang")
     if lang not in LANGS:
         raise ValueError("lang")
@@ -708,8 +716,22 @@ def add_profile(d):
             raise ValueError("limit")
         p["id"] = "j%02d" % (len(_joined) + 1)
         p["seq"] = len(_joined) + 1
+        p["_key"] = secrets.token_hex(8)  # lets the same browser update this profile later; never listed publicly
         _joined.append(p)
-    return p
+        return public(p), p["_key"]
+
+
+def set_offers(d):
+    """The new helper adds (or changes) the work they can help with. Needs the key returned by /api/join."""
+    if not isinstance(d, dict) or not isinstance(d.get("key"), str):
+        raise ValueError("key")
+    offers = _pick(d, "offers", [x for x in SKILLS if x != "electrical"], 0)
+    with _lock:
+        p = next((x for x in _joined if x["id"] == d.get("id")), None)
+        if not p or not hmac.compare_digest(p["_key"], d["key"]):
+            raise ValueError("key")
+        p["offers"] = offers
+    return public(p)
 
 
 def validate_me(me):
@@ -762,17 +784,23 @@ def top_matches(skill, me, profiles=None, n=3):
 
 
 def do_needy(d):
-    """For a new helper: nearby people whose needs match the work this helper offers (code, not AI)."""
+    """For a new helper: nearby people who need help (code, not AI). If the helper has named the work they offer, only people who
+    need that work are listed and it counts for 40; otherwise anyone who needs a hand is listed, ranked by place, language and time."""
     if not isinstance(d, dict):
         raise ValueError("body")
-    mine = _pick(d, "offers", [x for x in SKILLS if x != "electrical"], 1)
+    mine = _pick(d, "offers", [x for x in SKILLS if x != "electrical"], 0)
     me = validate_me({"offers": mine, "free": d.get("free"), "lang": d.get("lang"), "loc": d.get("loc")})
     rows = []
     for p in all_profiles():
-        want = [o for o in mine if o in p["needs"]]
+        if mine:
+            want = [o for o in mine if o in p["needs"]]
+            base, first = 40, "skill"
+        else:
+            want = list(p["needs"])
+            base, first = 30, "any"
         if not want:
             continue
-        s, reasons = 40, ["skill"]
+        s, reasons = base, [first]
         where = loc_match(me["loc"], p["loc"])
         if where:
             s += 15 if where == "city" else 8
@@ -1068,7 +1096,11 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/needy":
                 return self._send(200, do_needy(d))
             if path == "/api/join":
-                p = add_profile(d)
+                p, key = add_profile(d)
+                ps = all_profiles()
+                return self._send(200, {"profile": p, "key": key, "profiles": ps, "stats": stats(ps)})
+            if path == "/api/offers":
+                p = set_offers(d)
                 ps = all_profiles()
                 return self._send(200, {"profile": p, "profiles": ps, "stats": stats(ps)})
             if path == "/api/repaired":

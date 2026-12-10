@@ -286,6 +286,8 @@ c_electric:"Mains electricity (wiring, fans, lights, switches, chargers, applian
 c_gas:"Gas and cylinders can leak, explode or burn.",c_battery:"Damaged or swollen batteries can overheat and catch fire.",
 c_heat:"Overheating can lead to fire or burns.",c_fire:"Fire, smoke or burning is dangerous.",c_pressure:"Pressure cookers and pressure vessels can burst.",
 c_injury:"The AI flagged a risk of serious injury.",c_ai_text:"The analysis mentioned something unsafe (such as mains power, gas or batteries).",
+city_custom:(q)=>`➕ My place is not listed: add “${q}”`,custom_title:"Add your place",custom_hint:"Choose the country of this place so we can match people nearby.",custom_country:"Country",custom_state:"State or region (optional)",custom_add:"Use this place",custom_need:"Please choose a country.",
+rn_any:"Needs a helping hand",done_offers_q:"Want more exact matches? (optional)",done_offers_sub:"Tell us what work you can help with, and we will show only the people who need exactly that.",done_offers_btn:"Update my matches",done_offers_ok:"Updated!",needy_sub_any:(n)=>`${n} people in the demo list could use a helping hand. Here are the best matches for you.`,
 pros_title:"Qualified professionals who can help",pros_sub:(n)=>`Matched from ${n} professionals by trade, city, language and time.`,pros_note:"These are demo listings. In real life, check the person's ID and licence, ask for a written quote, and never share personal details here.",pros_loading:"Finding professionals…",pros_none:"No professional is listed for this yet. Please ask a licensed technician in your area.",
 pr_trade:"Right trade for this problem",pr_city:"Same city",pr_state:"Same state",pr_language:"Speaks your language",pr_time:"Free at your time",pr_experience:"10+ years of experience",yrs:(n)=>`${n} years of experience`,
 s5:"Your top 3 helpers",helpers_sub:(n,k,s)=>`Matched from ${n} profiles. ${k} of them offer ${s}.`,choose_skill:"We could not tell which skill is needed. Please choose one:",find:"Find helpers",
@@ -346,6 +348,8 @@ c_electric:"बिजली (तार, पंखे, लाइट, स्वि
 c_gas:"गैस और सिलेंडर से रिसाव, धमाका या आग हो सकती है।",c_battery:"खराब या फूली बैटरी गर्म होकर आग पकड़ सकती है।",
 c_heat:"ज़्यादा गर्म होने से आग या जलने का खतरा है।",c_fire:"आग, धुआँ या जलना खतरनाक है।",c_pressure:"प्रेशर कुकर और दबाव वाले बर्तन फट सकते हैं।",
 c_injury:"AI ने गंभीर चोट के खतरे का संकेत दिया।",c_ai_text:"विश्लेषण में कुछ असुरक्षित बात आई (जैसे बिजली, गैस या बैटरी)।",
+city_custom:(q)=>`➕ मेरी जगह सूची में नहीं है: “${q}” जोड़िए`,custom_title:"अपनी जगह जोड़िए",custom_hint:"इस जगह का देश चुनिए ताकि हम पास के लोगों से मिलान कर सकें।",custom_country:"देश",custom_state:"राज्य या क्षेत्र (वैकल्पिक)",custom_add:"यही जगह इस्तेमाल कीजिए",custom_need:"कृपया एक देश चुनिए।",
+rn_any:"मदद चाहते हैं",done_offers_q:"और सटीक मेल चाहिए? (वैकल्पिक)",done_offers_sub:"बताइए कि आप किस काम में मदद कर सकते हैं, तो हम सिर्फ़ वही लोग दिखाएँगे जिन्हें ठीक वही चाहिए।",done_offers_btn:"मेरे मेल अपडेट कीजिए",done_offers_ok:"अपडेट हो गया!",needy_sub_any:(n)=>`डेमो सूची में ${n} लोगों को मदद की ज़रूरत है। आपके लिए सबसे अच्छे मेल ये हैं।`,
 pros_title:"योग्य पेशेवर जो मदद कर सकते हैं",pros_sub:(n)=>`${n} पेशेवरों में से काम, शहर, भाषा और समय के आधार पर मिलान किया गया।`,pros_note:"ये डेमो सूची हैं। असल ज़िंदगी में उस व्यक्ति का पहचान-पत्र और लाइसेंस जाँचिए, लिखित अनुमान माँगिए, और यहाँ निजी जानकारी कभी न दीजिए।",pros_loading:"पेशेवर ढूँढ रहे हैं…",pros_none:"इसके लिए अभी कोई पेशेवर सूचीबद्ध नहीं है। कृपया अपने इलाके के लाइसेंसधारी तकनीशियन से पूछिए।",
 pr_trade:"इस समस्या के लिए सही काम",pr_city:"एक ही शहर",pr_state:"एक ही राज्य",pr_language:"आपकी भाषा बोलते हैं",pr_time:"आपके समय पर खाली",pr_experience:"10+ साल का अनुभव",yrs:(n)=>`${n} साल का अनुभव`,
 s5:"आपके 3 सबसे अच्छे मददगार",helpers_sub:(n,k,s)=>`${n} प्रोफ़ाइलों में से मिलान किया गया। इनमें से ${k} लोग ${s} देते हैं।`,choose_skill:"हम समझ नहीं पाए कि कौन-सा हुनर चाहिए। कृपया एक चुनिए:",find:"मददगार ढूँढिए",
@@ -381,7 +385,7 @@ const S={lang:"en",role:"",offers:[],name:"",free:[],loc:null,photo:null,text:""
   aText:"",analysis:null,token:null,aLang:"en",source:"",note:"",model:"",provider:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
   blocked:null,pros:null,prosLoading:false,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",
   repairedDone:false,answer:"",profiles:[],stats:null,repaired:0,busy:false,loading:"",errMsg:"",
-  aiOn:false,aiProv:"",models:[],proTotal:36,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null};
+  aiOn:false,aiProv:"",models:[],proTotal:36,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
 
 const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==="function"?v(...a):(v===undefined?k:v)};
 const sk=s=>LBL.skill[S.lang][s]||s;
@@ -399,7 +403,7 @@ const place=(kind,name)=>S.lang==="hi"&&name&&HI_PLACE[kind][name]||name;
 function stateCountry(state,country){return [place("state",state),place("country",country)].filter(Boolean).join(", ")}
 function locText(loc){return [cityName(loc),stateCountry(loc.state,loc.country)].filter(Boolean).join(", ")}
 function km(a,b){if(!a||!b||(!a.lat&&!a.lon)||(!b.lat&&!b.lon))return null;const R=6371,d=Math.PI/180,x=(b.lon-a.lon)*d*Math.cos((a.lat+b.lat)/2*d),y=(b.lat-a.lat)*d;return Math.round(Math.sqrt(x*x+y*y)*R)}
-function distText(loc){if(!S.loc)return"";if(loc.geo===S.loc.geo)return t("same_city_txt");const d=km(S.loc,loc);return d==null?"":t("km",d)}
+function distText(loc){if(!S.loc)return"";if(S.loc.geo&&loc.geo===S.loc.geo)return t("same_city_txt");const d=km(S.loc,loc);return d==null?"":t("km",d)}
 
 let STATIC=false;
 async function api(path,body,timeoutMs){
@@ -412,7 +416,7 @@ async function api(path,body,timeoutMs){
 }
 
 /* ================= wizard ================= */
-const stepsFor=role=>role==="seek"?["role","offers","name","free","city","photo","say","review"]:role==="offer"?["role","offers","name","free","city","review"]:["role"];
+const stepsFor=role=>role==="seek"?["role","offers","name","free","city","photo","say","review"]:role==="offer"?["role","name","free","city","review"]:["role"];
 const curStep=()=>stepsFor(S.role)[S.step];
 const validName=n=>{n=(n||"").trim();return n.length>=2&&n.length<=30&&!/\d{5,}|@|https?:|www\./i.test(n)};
 
@@ -434,7 +438,7 @@ function stepContent(id){
   if(id==="role"){
     return [h("q_role","role_sub"),el("div",{class:"choices",role:"group","aria-labelledby":"step-title"},
       choice("🤝",t("role_seek"),t("role_seek_sub"),S.role==="seek",()=>{S.role="seek";S.stepErr="";go(1)}),
-      choice("🌱",t("role_offer"),t("role_offer_sub"),S.role==="offer",()=>{S.role="offer";S.stepErr="";go(1)}))];
+      choice("🌱",t("role_offer"),t("role_offer_sub"),S.role==="offer",()=>{S.role="offer";S.offers=[];S.stepErr="";go(1)}))];
   }
   if(id==="offers"){
     const seek=S.role==="seek";
@@ -481,7 +485,7 @@ function stepMsg(id){
 function renderStep(anim=true){
   const steps=stepsFor(S.role),id=steps[S.step],n=steps.length;
   const body=$("step");body.style.animation=anim?"":"none";body.replaceChildren(...stepContent(id).flat(Infinity).filter(Boolean));
-  $("step-label").textContent=S.role?t("step_of",S.step+1,n):t("step_of",1,"6–8");
+  $("step-label").textContent=S.role?t("step_of",S.step+1,n):t("step_of",1,"5–8");
   const pct=S.role?Math.round(S.step/(n-1)*100):0;$("bar-fill").style.width=Math.max(6,pct)+"%";$("progress").setAttribute("aria-valuenow",pct);
   refreshNav();
   if(anim){const f=body.querySelector("input[type=text]");if(f&&(id==="name"||id==="city"))setTimeout(()=>f.focus(),60)}
@@ -536,14 +540,29 @@ function cityBox(){
   const list=el("ul",{class:"listbox",id:"city-list",role:"listbox",hidden:true});
   const picked=el("div",null),err=el("div",{class:"err",id:"step-err",role:"alert"},S.stepErr);
   let opts=[],active=-1,timer=null;
-  const showPicked=()=>{picked.replaceChildren(S.loc?el("div",{class:"picked"},"📍 "+locText(S.loc)," ✓"):null)};
+  const showPicked=()=>{picked.replaceChildren(...(S.loc?[el("div",{class:"picked"},"📍 "+locText(S.loc)," ✓")]:[]))};
   const close=()=>{list.hidden=true;input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");active=-1};
-  const choose=o=>{S.loc={city:o.city,city_hi:o.city_hi,state:o.state,country:o.country,geo:o.geo,lat:o.lat,lon:o.lon};input.value=locText(S.loc);close();S.stepErr="";err.textContent="";showPicked();refreshNav()};
+  const custom=el("div",null);
+  const choose=o=>{
+    if(o.custom){openCustom(o.query);return}
+    custom.replaceChildren();S.loc={city:o.city,city_hi:o.city_hi,state:o.state,country:o.country,geo:o.geo,lat:o.lat,lon:o.lon};input.value=locText(S.loc);close();S.stepErr="";err.textContent="";showPicked();refreshNav()};
+  const openCustom=async q=>{
+    close();let countries=[];try{const d=await loadCities();countries=d.c.map(c=>c[1]).sort((a,b)=>a.localeCompare(b))}catch(e){}
+    const sel=el("select",{id:"custom-country","aria-label":t("custom_country")},[el("option",{value:""},"—"),...countries.map(c=>el("option",{value:c},place("country",c)))]);
+    const st=el("input",{type:"text",id:"custom-state",maxlength:"60",placeholder:t("custom_state"),"aria-label":t("custom_state"),style:"font-size:1rem;margin-top:8px"});
+    const msg=el("div",{class:"err",role:"alert"});
+    custom.replaceChildren(el("div",{class:"box"},el("b",null,t("custom_title")+": "+q),el("p",{class:"muted",style:"margin:4px 0 8px"},t("custom_hint")),
+      el("label",{class:"lbl",for:"custom-country"},t("custom_country")),sel,st,msg,
+      el("div",{class:"row"},el("button",{type:"button",class:"btn small",onclick:()=>{
+        if(!sel.value){msg.textContent=t("custom_need");return}
+        S.loc={city:q,city_hi:"",state:st.value.trim(),country:sel.value,geo:0,lat:0,lon:0,custom:true};input.value=locText(S.loc);custom.replaceChildren();S.stepErr="";err.textContent="";showPicked();refreshNav()}},t("custom_add")))));
+    setTimeout(()=>sel.focus(),30);
+  };
   const paint=()=>{
     list.replaceChildren();
-    if(!opts.length){list.append(el("li",{class:"empty",role:"option","aria-disabled":"true"},t("city_none")))}
+    if(!opts.some(o=>!o.custom)){list.append(el("li",{class:"empty",role:"option","aria-disabled":"true"},t("city_none")))}
     opts.forEach((o,i)=>list.append(el("li",{id:"city-opt-"+i,role:"option","aria-selected":String(i===active),onmousedown:e=>{e.preventDefault();choose(o)}},
-      el("span",{class:"pin","aria-hidden":"true"},"📍"),el("span",null,el("b",null,S.lang==="hi"&&o.city_hi?o.city_hi:o.city),el("br"),el("span",null,stateCountry(o.state,o.country))))));
+      o.custom?el("span",null,el("b",null,t("city_custom",o.query))):[el("span",{class:"pin","aria-hidden":"true"},"📍"),el("span",null,el("b",null,S.lang==="hi"&&o.city_hi?o.city_hi:o.city),el("br"),el("span",null,stateCountry(o.state,o.country)))])));
     list.hidden=false;input.setAttribute("aria-expanded","true");
     if(active>=0)input.setAttribute("aria-activedescendant","city-opt-"+active);
   };
@@ -552,9 +571,9 @@ function cityBox(){
     if(q.length<1){close();return}
     try{await loadCities()}catch(e){list.replaceChildren(el("li",{class:"empty"},t("city_fail")));list.hidden=false;return}
     if(input.value.trim()!==q)return;
-    opts=searchCities(q);active=opts.length?0:-1;paint();
+    opts=searchCities(q);opts.push({custom:true,query:q});active=opts.length>1?0:-1;paint();
   };
-  input.addEventListener("input",()=>{S.loc=null;showPicked();refreshNav();clearTimeout(timer);timer=setTimeout(run,90)});
+  input.addEventListener("input",()=>{S.loc=null;custom.replaceChildren();showPicked();refreshNav();clearTimeout(timer);timer=setTimeout(run,90)});
   input.addEventListener("focus",()=>{loadCities().catch(()=>{});if(input.value.trim()&&!S.loc)run()});
   input.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==input)close()},150));
   input.addEventListener("keydown",e=>{
@@ -564,7 +583,7 @@ function cityBox(){
     else if(e.key==="Enter"){e.preventDefault();if(!list.hidden&&active>=0&&opts[active])choose(opts[active]);else next()}
     else if(e.key==="Escape"){close()}
   });
-  wrap.append(el("label",{class:"lbl",for:"in-city"},t("rv_city")),el("div",{class:"combo"},input,list),picked,err,el("p",{class:"hint",style:"margin-top:10px"},t("city_attr")));
+  wrap.append(el("label",{class:"lbl",for:"in-city"},t("rv_city")),el("div",{class:"combo"},input,list),picked,custom,err,el("p",{class:"hint",style:"margin-top:10px"},t("city_attr")));
   showPicked();return wrap;
 }
 
@@ -650,9 +669,9 @@ function toggleMic(){
 function reviewBox(){
   const row=(label,val,stepId)=>el("div",null,el("dt",null,label),el("dd",null,val),el("button",{type:"button",class:"linkbtn",onclick:()=>jump(stepId)},t("rv_edit")));
   const rows=[row(t("rv_name"),S.name.trim()||"–","name"),row(t("rv_city"),S.loc?locText(S.loc):"–","city"),
-    row(t("rv_free"),S.free.map(s=>t("free_"+s)).join(", ")||"–","free"),
-    row(t("rv_offers"),S.offers.length?S.offers.map(sk).join(", "):t("rv_none"),"offers")];
+    row(t("rv_free"),S.free.map(s=>t("free_"+s)).join(", ")||"–","free")];
   if(S.role==="seek"){
+    rows.push(row(t("rv_offers"),S.offers.length?S.offers.map(sk).join(", "):t("rv_none"),"offers"));
     // the picture if one was uploaded, otherwise the words they spoke or typed
     const help=S.photo?el("img",{src:S.photo.dataUrl,alt:t("photo_alt")}):el("div",null,S.text.trim()||"–");
     rows.push(el("div",null,el("dt",null,t("rv_problem")),el("dd",null,help),el("button",{type:"button",class:"linkbtn",onclick:()=>jump(S.photo?"photo":"say")},t("rv_edit"))));
@@ -672,7 +691,7 @@ function editDetails(){S.step=Math.max(0,stepsFor(S.role).length-1);showMode("wi
 function resetAll(){
   if(listening&&recog)try{recog.stop()}catch(e){}
   Object.assign(S,{role:"",offers:[],name:"",free:[],loc:null,photo:null,text:"",step:0,aText:"",analysis:null,token:null,matches:null,plan:null,blocked:null,pros:null,
-    skillOverride:null,answer:"",repairedDone:false,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,busy:false,loading:"",planLoading:false,errMsg:""});
+    skillOverride:null,answer:"",repairedDone:false,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false,busy:false,loading:"",planLoading:false,errMsg:""});
   showMode("wizard");renderAll();window.scrollTo({top:0,behavior:"smooth"});
 }
 async function runAnalysis(text,keep){
@@ -726,12 +745,20 @@ function setBlocked(b){S.blocked=b;S.pros=null;loadPros()}
 async function startJoin(){
   if(S.busy)return;S.busy="join";$("btn-next").disabled=true;
   try{
-    const d=await api("api/join",{name:S.name.trim(),offers:S.offers,free:S.free,lang:S.lang,loc:S.loc});
-    S.profiles=d.profiles;S.stats=d.stats;
-    const n=await api("api/needy",{offers:S.offers,free:S.free,lang:S.lang,loc:S.loc});S.needy=n;S.done=d.profile;
+    const d=await api("api/join",{name:S.name.trim(),offers:[],free:S.free,lang:S.lang,loc:S.loc});
+    S.profiles=d.profiles;S.stats=d.stats;S.joinKey=d.key;S.doneOk=false;
+    const n=await api("api/needy",{offers:[],free:S.free,lang:S.lang,loc:S.loc});S.needy=n;S.done=d.profile;
     showMode("done");window.scrollTo({top:0,behavior:"smooth"});
   }catch(e){S.stepErr=t("join_err");const er=$("step-err");if(er)er.textContent=S.stepErr}
   S.busy=false;$("btn-next").disabled=false;renderAll();
+}
+async function updateOffers(){
+  try{
+    const d=await api("api/offers",{id:S.done.id,key:S.joinKey,offers:S.offers});
+    S.profiles=d.profiles;S.stats=d.stats;S.done=d.profile;
+    S.needy=await api("api/needy",{offers:S.offers,free:S.free,lang:S.lang,loc:S.loc});S.doneOk=true;
+  }catch(e){S.doneOk=false}
+  renderAll();
 }
 async function loadProfiles(){
   let d=null;
@@ -800,8 +827,8 @@ function blockCard(b){
     b.emergency?el("div",{class:"em"},"☎ "+t("emergency")):null)}
 function personCard(m,i,kind){
   const p=m.profile,nm=nameOf(p),isPro=kind==="pro",dist=distText(p.loc);
-  const pts=isPro?{trade:40,city:25,state:12,language:15,time:10,experience:10}:{skill:40,needs_mine:25,city:15,state:8,language:10,time:10};
-  const label=r=>isPro?t("pr_"+r):(kind==="needy"&&r==="skill"?t("rn_skill"):t("r_"+r));
+  const pts=isPro?{trade:40,city:25,state:12,language:15,time:10,experience:10}:{skill:40,any:30,needs_mine:25,city:15,state:8,language:10,time:10};
+  const label=r=>isPro?t("pr_"+r):(kind==="needy"&&r==="skill"?t("rn_skill"):kind==="needy"&&r==="any"?t("rn_any"):t("r_"+r));
   return el("article",{class:"helper"+(i===0&&kind!=="needy"?" top":"")},
     i===0&&kind!=="needy"?el("span",{class:"ribbon"},t("best")):null,
     el("div",{class:"who-row"},el("div",{class:"av","aria-hidden":"true"},Array.from(nm)[0]||"?"),
@@ -862,9 +889,12 @@ function renderDone(){
   const nd=S.needy||{people:[],total:0};
   box.append(el("section",{class:"card",style:"max-width:1000px"},
     el("div",{class:"done-hero"},el("div",{class:"big","aria-hidden":"true"},"🎉"),el("h2",{style:"margin:6px 0;color:var(--g8)"},t("done_title",S.name.trim())),el("p",{class:"muted"},t("done_sub")),
-      el("div",{class:"chips",style:"justify-content:center"},chip("📍 "+locText(S.loc),"plain"),chip("🛠 "+S.offers.map(sk).join(", "),"gold"),chip("🕒 "+S.free.map(s=>t("free_"+s)).join(", "),"plain"))),
+      el("div",{class:"chips",style:"justify-content:center"},chip("📍 "+locText(S.loc),"plain"),S.offers.length?chip("🛠 "+S.offers.map(sk).join(", "),"gold"):null,chip("🕒 "+S.free.map(s=>t("free_"+s)).join(", "),"plain"))),
+    el("div",{class:"box",style:"margin-top:14px"},el("b",null,t("done_offers_q")),el("p",{class:"muted",style:"margin:4px 0 8px"},t("done_offers_sub")),
+      el("div",{class:"chipgrid"},OFFER_SKILLS.map(s=>el("button",{type:"button",class:"tag","aria-pressed":String(S.offers.includes(s)),onclick:e=>{toggle(S.offers,s);S.doneOk=false;e.currentTarget.setAttribute("aria-pressed",String(S.offers.includes(s)))}},SKILL_ICON[s]+" "+sk(s)))),
+      el("div",{class:"row"},el("button",{type:"button",class:"btn small",onclick:updateOffers},t("done_offers_btn")),S.doneOk?el("span",{class:"status",role:"status"},"✓ "+t("done_offers_ok")):null)),
     el("h3",{style:"font-size:1.15rem"},t("needy_title")),
-    nd.people.length?[el("p",{class:"sub2"},t("needy_sub",nd.total)),el("div",{class:"hgrid"},nd.people.map((m,i)=>personCard(m,i,"needy")))]:el("p",null,t("needy_none")),
+    nd.people.length?[el("p",{class:"sub2"},t(S.offers.length?"needy_sub":"needy_sub_any",nd.total)),el("div",{class:"hgrid"},nd.people.map((m,i)=>personCard(m,i,"needy")))]:el("p",null,t("needy_none")),
     el("div",{class:"row",style:"margin-top:18px"},el("button",{class:"btn",type:"button",onclick:resetAll},t("new_search")))));
 }
 function renderChart(){
@@ -965,9 +995,10 @@ function makeEngine(DATA){
     if(!l||typeof l!=="object")throw new Error("loc");
     const city=cleanText(l.city,80),country=cleanText(l.country,80);
     const opt=v=>typeof v==="string"&&v.trim()?cleanText(v,80):"";
-    if(!Number.isInteger(l.geo)||l.geo<=0||l.geo>=1e8)throw new Error("geo");
+    const custom=l.custom===true;
+    if(!Number.isInteger(l.geo)||(custom?l.geo!==0:(l.geo<=0||l.geo>=1e8)))throw new Error("geo");
     const num=(v,lim)=>{v=v===undefined?0:v;if(typeof v!=="number"||Math.abs(v)>lim)throw new Error("coord");return Math.round(v*100)/100};
-    return{city,country,city_hi:opt(l.city_hi),state:opt(l.state),geo:l.geo,lat:num(l.lat,90),lon:num(l.lon,180)};
+    const out={city,country,city_hi:opt(l.city_hi),state:opt(l.state),geo:l.geo,lat:num(l.lat,90),lon:num(l.lon,180)};if(custom)out.custom=true;return out;
   }
   const pickList=(d,key,allowed,min)=>{const v=d[key];if(!Array.isArray(v)||v.some(x=>!allowed.includes(x))||new Set(v).size<min)throw new Error(key);return allowed.filter(x=>v.includes(x))};
   function validateMe(me){
@@ -978,14 +1009,14 @@ function makeEngine(DATA){
     const name=cleanText(d.name,30);
     if(name.length<2||/\d{5,}|@|https?:|www\./i.test(name))throw new Error("name");
     if(!LG.includes(d.lang))throw new Error("lang");
-    return{name,name_hi:name,offers:pickList(d,"offers",SK.filter(s=>s!=="electrical"),1),needs:[],level:"",languages:[d.lang],available:pickList(d,"free",SLOTS,1),loc:validateLoc(d.loc),joined:true};
+    return{name,name_hi:name,offers:pickList(d,"offers",SK.filter(s=>s!=="electrical"),0),needs:[],level:"",languages:[d.lang],available:pickList(d,"free",SLOTS,1),loc:validateLoc(d.loc),joined:true};
   }
   function needy(d,profiles){
-    const mine=pickList(d,"offers",SK.filter(s=>s!=="electrical"),1);
+    const mine=pickList(d,"offers",SK.filter(s=>s!=="electrical"),0);
     const me=validateMe({offers:mine,free:d.free,lang:d.lang,loc:d.loc});const rows=[];
     for(const p of profiles){
-      const want=mine.filter(o=>p.needs.includes(o));if(!want.length)continue;
-      let s=40;const reasons=["skill"];const w=locMatch(me.loc,p.loc);if(w){s+=w==="city"?15:8;reasons.push(w)}
+      const want=mine.length?mine.filter(o=>p.needs.includes(o)):p.needs.slice();if(!want.length)continue;
+      let s=mine.length?40:30;const reasons=[mine.length?"skill":"any"];const w=locMatch(me.loc,p.loc);if(w){s+=w==="city"?15:8;reasons.push(w)}
       if(p.languages.includes(me.lang)){s+=10;reasons.push("language")}
       if(me.free.some(f=>p.available.includes(f))){s+=10;reasons.push("time")}
       rows.push({s,seq:p.seq||0,id:p.id,p,r:{score:s,reasons,wants:want}});
@@ -1038,7 +1069,8 @@ function staticApi(path,d){
   if(path==="api/repaired"){REPAIRED++;return{repaired:REPAIRED}}
   if(path==="api/pros"){const c=d.categories;if(!Array.isArray(c)||!c.length||c.length>12||c.some(x=>!E.tradeCats.includes(x)))throw new Error("categories");
     const me=E.validateMe(d.me);return{trades:E.tradesFor(c),pros:E.topPros(c,me,PROS)}}
-  if(path==="api/join"){if(JOINED.length>=50)throw new Error("limit");const p=E.validateJoin(d);p.id="j"+String(JOINED.length+1).padStart(2,"0");p.seq=JOINED.length+1;JOINED.push(p);const ps=allProfiles();return{profile:p,profiles:ps,stats:E.stats(ps)}}
+  if(path==="api/join"){if(JOINED.length>=50)throw new Error("limit");const p=E.validateJoin(d);p.id="j"+String(JOINED.length+1).padStart(2,"0");p.seq=JOINED.length+1;p._key=Math.random().toString(36).slice(2);JOINED.push(p);const ps=allProfiles();return{profile:p,key:p._key,profiles:ps,stats:E.stats(ps)}}
+  if(path==="api/offers"){const p=JOINED.find(x=>x.id===d.id);if(!p||p._key!==d.key)throw new Error("key");p.offers=E.validateJoin({name:"xx",offers:d.offers,free:["weekday_eve"],lang:"en",loc:{city:"x",country:"x",geo:0,custom:true}}).offers;const ps=allProfiles();return{profile:p,profiles:ps,stats:E.stats(ps)}}
   if(path==="api/needy")return E.needy(d,allProfiles());
   if(path==="api/match"||path==="api/plan"){
     const b=verified();if(b)return b;
