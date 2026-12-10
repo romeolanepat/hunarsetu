@@ -897,6 +897,48 @@ class OpenRouter(unittest.TestCase):
         import urllib.error
         return urllib.error.HTTPError("http://x", code, "err", {}, None)
 
+    def test_default_model_is_the_free_variant(self):
+        """The paid slug and the free slug differ only by ":free"; the project runs on free models."""
+        self.assertTrue(server.OR_DEFAULT_MODEL.endswith(":free"), server.OR_DEFAULT_MODEL)
+        self.assertEqual(server.OR_DEFAULT_MODEL, "nvidia/nemotron-3.5-lightning:free")
+        for m in server.OR_DEFAULT_FALLBACKS.split(","):
+            self.assertTrue(m.strip().endswith(":free") or m.strip() == "openrouter/free", m)
+
+    def test_a_photo_skips_text_only_models(self):
+        os.environ["OPENROUTER_MODEL"] = "nvidia/nemotron-3.5-lightning:free"
+        os.environ["OPENROUTER_FALLBACK_MODELS"] = "sees-a:free, sees-b:free"
+        self.assertEqual(server.or_model_chain(), ["nvidia/nemotron-3.5-lightning:free", "sees-a:free", "sees-b:free"])
+        self.assertEqual(server.or_model_chain(image=True), ["sees-a:free", "sees-b:free"])
+        tried = []
+
+        def fake(model, key, body, timeout):
+            tried.append(model)
+            return self._ok()
+
+        server._post_openrouter = fake
+        server.call_openrouter("sys", "user", image={"mime": "image/jpeg", "data": "AAAA"})
+        self.assertEqual(tried, ["sees-a:free"])  # the text-only model was never asked to look at the photo
+
+    def test_text_request_still_uses_the_text_only_model_first(self):
+        os.environ["OPENROUTER_MODEL"] = "nvidia/nemotron-3.5-lightning:free"
+        os.environ["OPENROUTER_FALLBACK_MODELS"] = "sees-a:free"
+        tried = []
+
+        def fake(model, key, body, timeout):
+            tried.append(model)
+            return self._ok()
+
+        server._post_openrouter = fake
+        server.call_openrouter("sys", "user")
+        self.assertEqual(tried, ["nvidia/nemotron-3.5-lightning:free"])
+
+    def test_photo_keeps_the_chain_when_every_model_is_text_only(self):
+        """Never end up with an empty chain: fall back to trying them, and the text-only retry handles it."""
+        os.environ["OPENROUTER_MODEL"] = "nvidia/nemotron-3.5-lightning:free"
+        os.environ["OPENROUTER_FALLBACK_MODELS"] = "nvidia/nemotron-3.5-lightning"
+        self.assertEqual(server.or_model_chain(image=True),
+                         ["nvidia/nemotron-3.5-lightning:free", "nvidia/nemotron-3.5-lightning"])
+
     def test_chain_and_provider_order(self):
         self.assertEqual(server.or_model_chain(), ["m-a:free", "m-b:free", "m-c:free"])
         self.assertEqual(server.active_providers(), ["openrouter"])
