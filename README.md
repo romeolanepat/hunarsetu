@@ -1,5 +1,7 @@
 # HunarSetu (हुनरसेतु)
 
+> **Continuing this project in a new chat?** Read [`HUNARSETU_CONTEXT.md`](HUNARSETU_CONTEXT.md) first: it holds the full history, decisions, architecture, test status, open items and the owner's requirements.
+
 *"Before you throw it away, find the hands that can help you save it."*
 
 AI turns a broken item into a safe, two-person repair-and-learn plan, so less gets thrown away (SDG 12) through local partnerships (SDG 17).
