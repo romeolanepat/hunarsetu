@@ -18,7 +18,7 @@ Read this first when starting a new chat. It records what the project is, what t
 - **Two ways it runs:**
   1. **Local, with AI:** `run.bat` -> `server.py` -> browser at `http://127.0.0.1:8000` (or next free port). Needs a free AI key in `.env` (OpenRouter and/or Gemini).
   2. **Static demo (no AI), GitHub Pages:** `index.html` detects there is no server and answers everything in the browser with keyword rules + template plan, labelled "not AI". Live at https://romeolanepat.github.io/hunarsetu/ (Pages source = branch `claude/clever-clarke-62n6cp`, folder `/`). **A Pages site can never have AI** (the key would be public); the owner asked once for "the original one with AI enabled": the answer is run locally, or host `server.py` elsewhere (not done).
-- **State of git:** PR #2 (`claude/clever-clarke-62n6cp` -> `main`) was **merged into `main` on 2026-12-10** (merge commit, history kept), so `main` now has everything described here. The branch `claude/clever-clarke-62n6cp` still exists because **GitHub Pages is still set to build from it**; after the owner switches Pages to `main` (Settings -> Pages) the branch can be deleted. New work should branch from `main`.
+- **State of git:** PR #2 was merged into `main` on 2026-12-10. The skill-gap page (section 11a) was merged into `main` on the same day, and `main` was then **fast-forwarded onto `claude/clever-clarke-62n6cp`** (no force, no rewrite), so **both branches point at the same commit** and the live Pages site serves the current code. GitHub Pages is **still configured** to build from `claude/clever-clarke-62n6cp`; switching it to `main` (Settings -> Pages) is cleanup, not a fix -- until then, anything merged to `main` must also be pushed to that branch to reach the live site (`git push origin main:claude/clever-clarke-62n6cp`). New work should branch from `main`.
 - **Biggest open items:** (a) real microphone round-trip never verified (no mic in the cloud sandbox); (b) `run.bat` never run on Windows; (c) Hindi wording never reviewed by a Hindi speaker; (d) OpenRouter never tested with a real key; (e) Pages source is still the old feature branch (switch it to `main`). See section 17.
 
 ---
@@ -372,7 +372,7 @@ The owner asked (2026-12-10) for the skill-gap chart to be **its own page, not o
 ## 17. Open items and ideas (backlog)
 
 Must-do for the owner / next chat:
-1. **Switch GitHub Pages to `main`** (Settings -> Pages -> Source: branch `main`, folder `/ (root)`). PR #2 is already merged; the site currently still builds from `claude/clever-clarke-62n6cp`, which has the same content.
+1. **Switch GitHub Pages to `main`** (Settings -> Pages -> Source: branch `main`, folder `/ (root)`), then delete `claude/clever-clarke-62n6cp`. Not urgent: both branches currently point at the same commit, so the live site is correct. It matters because every future merge to `main` otherwise needs a second push to the Pages branch to go live.
 2. **Real microphone check on a PC** (Chrome, allow mic): say "my kitchen tap is dripping" and "मेरी साइकिल का टायर पंक्चर हो गया है" at "Tell us what is wrong"; the words must appear in the box.
 3. **Run `run.bat` on the owner's Windows PC** with a real key; confirm "AI ready" chip and "Written by AI".
 4. **OpenRouter real test** with the owner's free key (model names may have changed; update `OPENROUTER_MODEL`/fallbacks from https://openrouter.ai/models?max_price=0).
@@ -381,7 +381,7 @@ Must-do for the owner / next chat:
 7. **Rotate the leaked Gemini keys.**
 
 Done since this file was first written:
-- **Skill gap moved to its own page** (`#skills`, header link, Back button, hash routing) and taken off the home/onboarding and results views -- section 11a. Verified: 109 unit tests, plus `audit_onboarding.js` green on `static desk`, `server desk` and `static mob`.
+- **Skill gap moved to its own page** (`#skills`, header link, Back button, hash routing) and taken off the home/onboarding and results views -- section 11a. Verified: 109 unit tests, plus `audit_onboarding.js` green on `static desk`, `server desk`, `static mob` **and `live`** (the real GitHub Pages site). Merged to `main` and deployed on 2026-12-10; the live home page now shows no chart at all, and https://romeolanepat.github.io/hunarsetu/#skills opens the page directly.
 
 Ideas, if the owner wants more:
 - Public hosting with AI + rate limiting; GitHub Actions workflow that runs `python test_app.py` on every push (none exists yet).
