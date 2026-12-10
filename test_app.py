@@ -1241,5 +1241,48 @@ class HelperJourney(unittest.TestCase):
             srv.shutdown()
 
 
+class RunBat(unittest.TestCase):
+    """run.bat cannot be executed here (no cmd.exe), so check the one thing that silently breaks it.
+
+    cmd.exe parses a whole `if ... (` block in one go, so an unescaped ")" inside the block -- in the middle
+    of an echo message, say -- closes the block early and the file dies with "was unexpected at this time."
+    before anything runs. This happened once; the test is here so it cannot happen again.
+    """
+
+    def lines(self):
+        base = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(base, "run.bat"), encoding="utf-8") as fh:
+            return [ln.rstrip("\r\n") for ln in fh]
+
+    def test_no_unescaped_parentheses_outside_block_delimiters(self):
+        bad = []
+        for i, raw in enumerate(self.lines(), 1):
+            line = raw.strip()
+            if line == ")" or line.endswith("("):  # opening and closing a block is what parentheses are for
+                continue
+            cleaned = line.replace("^(", "").replace("^)", "")  # escaped ones are fine
+            if "(" in cleaned or ")" in cleaned:
+                bad.append("line %d: %s" % (i, line))
+        self.assertEqual(bad, [], "unescaped parentheses would break the batch block:\n" + "\n".join(bad))
+
+    def test_blocks_are_balanced(self):
+        depth = 0
+        for raw in self.lines():
+            line = raw.strip()
+            if line.endswith("("):
+                depth += 1
+            elif line == ")":
+                depth -= 1
+            self.assertGreaterEqual(depth, 0, "a block closes before it opens")
+        self.assertEqual(depth, 0, "a block is left open")
+
+    def test_it_still_does_its_job(self):
+        text = "\n".join(self.lines())
+        self.assertIn("copy .env.example .env", text)       # makes the .env if there is none
+        self.assertIn("OPENROUTER_API_KEY", text)           # tells the user which key to paste
+        self.assertIn("server.py --open", text)             # the server opens the browser once listening
+        self.assertIn('cd /d "%~dp0"', text)                # works from any folder, spaces in the path included
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -2,7 +2,8 @@
 cd /d "%~dp0"
 if not exist .env (
   copy .env.example .env >nul
-  echo Created .env - open it in Notepad and paste your key after OPENROUTER_API_KEY= (or GEMINI_API_KEY= for Gemini).
+  echo Created .env - open it in Notepad and paste your key after OPENROUTER_API_KEY=
+  echo Using Gemini instead? Paste it after GEMINI_API_KEY= on the line further down.
   echo Without a key the app still works, but with keyword rules, labelled not AI.
 )
 set "PY="

@@ -1,6 +1,6 @@
 # HunarSetu: complete project context (handoff file)
 
-Read this first when starting a new chat. It records what the project is, what the owner asked for (verbatim where it matters), every decision taken, how the code works, how it was tested, the live state of GitHub/Pages/keys, what is unfinished, and the traps already hit. Last updated: 2026-12-10. Merged to `main` (PR #2), 109 tests passing. Newest change: the skill-gap chart moved to a page of its own (section 11a).
+Read this first when starting a new chat. It records what the project is, what the owner asked for (verbatim where it matters), every decision taken, how the code works, how it was tested, the live state of GitHub/Pages/keys, what is unfinished, and the traps already hit. Last updated: 2026-12-10. Merged to `main` (PR #2), 116 tests passing. Newest change: the skill-gap chart moved to a page of its own (section 11a).
 
 ---
 
@@ -192,8 +192,9 @@ Not in the repo: `.env` (gitignored; exists only in the cloud container), screen
 
 ```
 OPENROUTER_API_KEY=            # free OpenRouter key (https://openrouter.ai/keys), ":free" models need no card
-OPENROUTER_MODEL=google/gemma-4-31b-it:free
-OPENROUTER_FALLBACK_MODELS=google/gemma-4-26b-a4b-it:free,openrouter/free,nvidia/nemotron-3.5-super-vl:free
+OPENROUTER_MODEL=nvidia/nemotron-3.5-lightning:free        # TEXT ONLY; the suffix matters (see below)
+OPENROUTER_FALLBACK_MODELS=google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free,openrouter/free,nvidia/nemotron-3.5-super-vl:free
+OPENROUTER_TEXT_ONLY_MODELS=nvidia/nemotron-3.5-lightning:free,nvidia/nemotron-3.5-lightning  # skipped when a photo is sent
 GEMINI_API_KEY=                # https://aistudio.google.com/apikey
 GEMINI_MODEL=gemini-3.8-flash  # the brief's default; real, but often returns 503 "high demand"
 GEMINI_FALLBACK_MODELS=gemini-3.5-flash-lite   # this one answered most requests in testing
@@ -201,6 +202,7 @@ AI_PROVIDER=auto               # auto | openrouter | gemini
 PORT=8000                      # optional; if unset the server tries 8000..8010
 ```
 - `load_env()` reads `.env` (UTF-8 with BOM tolerated), never overrides real environment variables (so `GEMINI_API_KEY="" python server.py` forces "no key" in tests).
+- **The owner asked on 2026-12-10 for `nvidia/nemotron-3.5-lightning`.** Two traps, both checked against `https://openrouter.ai/api/v1/models`: (a) the slug in OpenRouter's own doc page is the **paid** variant ($0.025/M in, $0.10/M out); the free one is the same id **with `:free`**, and that is what is configured. (b) It is **text only** (`input_modalities: ["text"]`), unlike every other model in the chain. A photo sent to it returns HTTP 400 and would also put it in the 60 s cooldown, slowing the next text request, so `or_model_chain(image=True)` drops models listed in `OPENROUTER_TEXT_ONLY_MODELS`; if that would empty the chain the chain is kept as-is. Free-model limits (OpenRouter docs): **20 requests/minute, 50/day** under $10 of credits ever purchased, 1000/day at or above it.
 - `auto`: OpenRouter first if its key is set, then Gemini if its key is set. With neither key the app runs in keyword mode, labelled "not AI".
 - OpenRouter free model names change often; verified list on 2026-12-08 (15 free models) was fetched from `https://openrouter.ai/api/v1/models` (public). Gemini 2.5 flash returned 404 "no longer available to new users".
 
@@ -319,7 +321,7 @@ The owner asked (2026-12-10) for the skill-gap chart to be **its own page, not o
 
 ## 13. Testing
 
-**Unit/integration:** `python test_app.py` (no key, no internet needed; 109 tests, about 2 s). Classes: Safety, Analysis, Matching, Join, Plan, HTTP, StaticDemoParity (Node-based parity of safety/NLP/professionals/i18n keys; skipped if Node missing), Photo, ModelFallback, NLP, DemoCoverage (every skill always yields 3 matches for every combination of city/time/language; Patna has a local helper for every skill), AiCache, ForeignScript, Professionals, OpenRouter (mocked HTTP), CityData, HelperJourney. The tests never read `.env` (they clear AI env vars and mock `call_gemini` / `_post_openrouter`).
+**Unit/integration:** `python test_app.py` (no key, no internet needed; 116 tests, about 2 s). Classes: Safety, Analysis, Matching, Join, Plan, HTTP, StaticDemoParity (Node-based parity of safety/NLP/professionals/i18n keys; skipped if Node missing), Photo, ModelFallback, NLP, DemoCoverage (every skill always yields 3 matches for every combination of city/time/language; Patna has a local helper for every skill), AiCache, ForeignScript, Professionals, OpenRouter (mocked HTTP; includes the free-variant and photo-routing checks), CityData, HelperJourney, RunBat (static checks on the batch file, which cannot be executed on Linux). The tests never read `.env` (they clear AI env vars and mock `call_gemini` / `_post_openrouter`).
 
 **Browser audits (need Node + Playwright; run from `tools/e2e`; servers on 8123 (real server) and 8124 (`python -m http.server 8124` in the repo root = static mode)):**
 - `node audit_onboarding.js <server|static|live> <desk|mob>`: about 100 checks of the full flow in both roles: step order, validation messages, city search (Patna, Pune, Sydney, New York, London, Tokyo, Dhaka, Nairobi, Sao Paulo, Mumbai, Hindi names, locality exclusion, "No city found", typed-in place), photo add/remove/skip, simulated voice (mocks `SpeechRecognition`), live NLP, review card (image instead of words), results, plan, Hindi switch with no English leftovers, start over, blocked flow with professionals, helper journey and optional work update, stray "null/undefined" check, horizontal overflow, console errors. `live` targets the real GitHub Pages URL.
@@ -365,6 +367,7 @@ The owner asked (2026-12-10) for the skill-gap chart to be **its own page, not o
 - **GeoNames `name` has diacritics** ("Bhagalpur" stored as a native spelling): display uses the ASCII name when present. `cities1000` also contains tiny admin-seat villages (population under 1,000).
 - **Gemini 3.8 flash overload (503)** is frequent: the fallback model chain, retries and cooldown exist for this. A 400 "API key not valid" means a bad key, not a bad model name.
 - **Tooling quirks in the cloud assistant:** the Write tool refuses to overwrite a file not Read in the same session; `pkill -f server.py` also kills your own test servers; long `sleep`s are blocked (use a polling loop or Monitor); Python heredoc patching with exact-match `replace` + `assert count == 1` was the safest edit method.
+- **`run.bat` is parsed as whole blocks by cmd.exe.** An unescaped `)` inside an `if ... (` block -- even in the middle of an echo message, e.g. `echo ... (or GEMINI_API_KEY= for Gemini).` -- closes the block early and the file dies with `. was unexpected at this time.` before a single line runs. This was shipped once and broke the owner's run. There is no cmd.exe in the sandbox, so the `RunBat` test class checks the file statically instead; keep parentheses out of echo lines.
 - **Never trust a model's Hindi without a human check**; Hindi UI strings were written by the assistant and have not been reviewed.
 
 ---
