@@ -11,12 +11,19 @@ AI turns a broken item into a safe, two-person repair-and-learn plan, so less ge
 4. Tests (no key or internet needed): `python test_app.py`
 
 ## How the app works (user flow)
-1. Pick language (English / हिन्दी), the skill you can teach, your area and free time.
-2. Describe the problem by **typing or speaking** (Hindi, English or Hinglish; voice uses the browser's Web Speech API and the transcript stays editable). A **photo from your device is optional**; it is shrunk in the browser and sent with the text so the AI can look at the item. A typed or spoken description is always required.
-3. **Analysis:** the AI (OpenRouter or Gemini) reads text + photo and returns item, problem, skill (from a fixed list), up to 3 likely causes with confidence, a follow-up question and a risk flag. A local **NLP step** (language/script detection plus keyword extraction against a skill lexicon) runs on every request, is shown to the user, cross-checks the AI's skill and fills it in when the AI is unsure.
-4. **Safety check** (fixed code rules, see below).
-5. **Top 3 helpers** from 80 demo profiles, scored by code, with reasons.
-6. **Joint plan** (max 5 steps: who does what, what each gains), then "We repaired it!" updates the session counter.
+The site is a short step-by-step onboarding, one question per card, with a progress bar and full English/हिन्दी switching.
+
+1. **Why are you here?** "I need help with a problem" or "I want to help people". The choice decides the next cards.
+2. **What can you help with?** The list of work you can do (tailoring, carpentry, cycle repair, phone basics, composting, gardening, plumbing). For someone asking for help this is **optional** ("Can you help someone in return?", used for two-way swaps; there is a Skip button). For someone offering help it is required, because otherwise nobody could be matched to them.
+3. **Name** (a first name or nickname; phone numbers and e-mails are refused). 4. **Free time** (weekday evenings, weekend mornings, weekend evenings; pick any).
+5. **City.** Google-style autocomplete over about **64,500 cities and towns in 252 countries** (population 5,000 and up), shown as *City, State, Country*. Localities and neighbourhoods are excluded on purpose. Works in Hindi script too (e.g. `पटना`). The list is built from GeoNames (see Data below) and searched on the device, so nothing you type here leaves the browser.
+6. *(only for people asking for help)* **Photo of the problem (optional, Skip button).** A picture of an appliance, a failed engine, polluted land or water, anything showing the issue. It is shrunk in the browser and read by the AI (computer vision). A photo alone is enough to search.
+7. *(only for people asking for help)* **Say or type the problem.** Press the microphone (Web Speech API, `hi-IN` / `en-IN`) and speak. Below it is a box with **what the AI heard**, editable, or just type. A live local **NLP** panel shows the language noticed (Hindi / English / Hinglish) and the repair words found.
+8. **Check your details:** name, city, free time, what you can offer, and the help needed (the photo if one was uploaded, and the text), each with an Edit link, then **Search for help** (or **Join as a helper**).
+
+After **Search for help**: the AI reads text + photo and returns item, problem, skill (from a fixed list), up to 3 likely causes with confidence, a follow-up question and a risk flag; then the **safety check** (fixed code rules, see below); then the **top 3 helpers** (peers) with scores, reasons, city and distance, or, for blocked items, the top 3 **professionals**; then a **joint plan** (max 5 steps: who does what, what each gains) and "We repaired it!". After **Join as a helper** the new helper sees the **3 best-matching people near them who need the work they offer**.
+
+A local NLP step runs on every request, is shown to the user, cross-checks the AI's skill and fills it in when the AI is unsure.
 
 **Keeping the AI on:** the server retries busy/overloaded/rate-limited replies (429/5xx), then falls over to the next model in the chain (`OPENROUTER_FALLBACK_MODELS` or `GEMINI_FALLBACK_MODELS`), then to the other provider if it also has a key, within a ~90 s budget. A model that just failed is tried last for a minute. If a photo cannot be read by a model, the AI is asked again with the text only. If everything fails, the page says so, offers a **"Try AI again"** button and uses keyword rules labelled "not AI". The header chip shows whether a key is configured.
 
@@ -34,11 +41,11 @@ For real AI answers, run the app locally with `run.bat` (or host `server.py` som
 ## Demo script (about 5 minutes)
 Before the demo: double-click `run.bat`, check the header chip says **"AI ready"**, and rehearse your demo inputs once (a repeated request can be answered from the saved AI answer if the internet drops, and is labelled as such).
 1. **Blocked first (safety):** type `my fans are not working` or say it in Hindi: `मेरा पंखा घूम नहीं रहा`. The red box appears with no DIY plan and no peer helpers; instead the top 3 matching **electricians** are shown. Try `gas smell from cylinder` to show the 112 advice and gas technicians, and `phone battery is swollen` for electronics repairers. Say: the fixed code rules decide this, the AI cannot override them.
-2. **Normal flow with a photo:** choose "A skill I can teach: Gardening", add a photo of a broken item (any chair, bag or cycle photo), type or speak `meri kursi ka pair dheela ho gaya hai` (Hinglish). Show: what the AI saw in the photo, the **language and keyword check** box (NLP, runs locally), the likely causes with confidence, and the safety-check pass.
-3. **Matching (code, not AI):** the top 3 of 80 profiles with scores and reasons, "two-way swap" vs "one-way help". Change area/free time and watch the ranking change.
+2. **Normal flow with a photo:** choose "I need help", offer Gardening in return, enter a name, free time and your city (try `Patna`), add a photo of a broken item (any chair, bag or cycle photo), type or speak `meri kursi ka pair dheela ho gaya hai` (Hinglish). Show: what the AI saw in the photo, the **language and keyword check** box (NLP, runs locally), the likely causes with confidence, and the safety-check pass.
+3. **Matching (code, not AI):** the top 3 of 80 profiles with scores, reasons, city and distance, "two-way swap" vs "one-way help". Use "Edit my details" to change city or free time and watch the ranking change.
 4. **Joint plan:** press "Make a joint plan", show who does what and what each person gains, then "We repaired it!" and the counter.
 5. **Hindi:** press हिन्दी: every label, dropdown, reason and the chart switches, and the AI text is rewritten in Hindi.
-6. **Data:** the skill-gap chart and the one-sentence "biggest gap"; add yourself with "Join as a helper" and show that you now appear first among equal matches.
+6. **Data and the helper side:** show the skill-gap chart and the one-sentence "biggest gap"; then press "Start over", choose "I want to help people", join, and show the people near you who need your work.
 Good inputs that always find three helpers: `My bag zip is stuck`, `My cycle tyre has a puncture`, `The kitchen tap keeps dripping`, `My plant leaves are turning yellow`, `Phone screen is very slow`, `मेरे बैग की ज़िप अटक गई है`.
 **If the AI is slow or busy:** the server retries and switches to a backup model by itself. If it still fails, the page says so, uses clearly labelled keyword rules, and shows a **"Try AI again"** button; the demo can continue.
 
@@ -58,10 +65,11 @@ Good inputs that always find three helpers: `My bag zip is stuck`, `My cycle tyr
 - Photos are validated (type, magic bytes, size) and sent to the AI only from the server; anything the AI reports seeing in the photo goes through the same safety rules. User text is sent to the AI inside delimiters as data, never as instructions. All AI/user text is inserted with `textContent` (no `innerHTML`). Server binds to `127.0.0.1` only and checks Host/Origin.
 
 ## Matching (code, not AI)
-Only people who offer the needed skill are listed. Score: skill 40, they need what I teach 25, same area 15, shared language 10, same free time 10. Shown with reasons and labelled two-way swap or one-way help. Ties go to the most recently joined profile.
+Only people who offer the needed skill are listed. Score: skill 40, they need something I offered in return 25, same city 15 (same state 8), shared language 10, any shared free-time slot 10. Distance (km, from city coordinates) is shown for information. Shown with reasons and labelled two-way swap or one-way help. Ties go to the most recently joined profile.
 
 ## Data and ethics
-- 36 made-up professional listings (each "(demo)", no contact details) plus 80 made-up peer profiles, each marked "(demo)", spread over 5 areas, 3 time slots and both languages; every real skill has at least 12 helpers, so any request gets three matches (checked by a test). No phone numbers or addresses. "Join" adds a profile only in server memory for the running session.
+- **Cities:** `data/cities.json` is built by `tools/build_cities.py` from the free GeoNames database (https://www.geonames.org, licence CC BY 4.0, attribution shown in the page footer): populated places with 5,000+ people, localities and historical places removed. Only city, state and country are kept (plus coordinates for distance). Hindi names come from GeoNames' alternate names where they exist; state and country names are translated for India and common countries and stay in English otherwise.
+- 36 made-up professional listings (each "(demo)", no contact details) plus 80 made-up peer profiles, each marked "(demo)", spread over 30 real cities (mostly Indian, with Patna, Delhi and Mumbai best covered, plus a few abroad), 3 time slots and both languages; every real skill has at least 12 helpers, so any request gets three matches (checked by a test). No phone numbers or addresses. "Join" adds a profile only in server memory for the running session.
 - Users are told not to enter personal details and that their text and photo go to an AI service (OpenRouter or Google Gemini, whichever you set up). Photos are not stored by this app; they live only in the request. Advise people not to photograph faces or documents.
 - No CO2, weight or money figures are invented anywhere.
 

@@ -12,7 +12,19 @@ from http.server import ThreadingHTTPServer
 os.environ.pop("GEMINI_API_KEY", None)  # tests must work without a key
 import server  # noqa: E402  (load_env() is only called by main(), so a real .env is never read)
 
-ME = {"teach": "gardening", "area": "a1", "free": "weekday_eve", "lang": "hi"}
+PATNA = {"city": "Patna", "city_hi": "पटना", "state": "Bihar", "country": "India", "geo": 1260086, "lat": 25.59, "lon": 85.14}
+MUZAFFARPUR = {"city": "Muzaffarpur", "city_hi": "मुजफ्फरपुर", "state": "Bihar", "country": "India", "geo": 1262330, "lat": 26.12, "lon": 85.39}
+PUNE = {"city": "Pune", "city_hi": "पुणे", "state": "Maharashtra", "country": "India", "geo": 1259229, "lat": 18.52, "lon": 73.86}
+SYDNEY = {"city": "Sydney", "city_hi": "सिडनी", "state": "New South Wales", "country": "Australia", "geo": 2147714, "lat": -33.87, "lon": 151.21}
+CITIES = [PATNA, MUZAFFARPUR, PUNE, SYDNEY]
+
+
+def mk_me(lang="hi", teach="gardening", loc=None, free=("weekday_eve",)):
+    """Who is asking: the work they offer in return (teach = a skill, or "none"), free time list, language, city."""
+    return {"offers": [] if teach == "none" else [teach], "free": list(free), "lang": lang, "loc": loc or PATNA}
+
+
+ME = mk_me("hi")
 
 BLOCKED = ["मेरा पंखा घूम नहीं रहा", "my fans are not working", "phone battery is swollen",
            "gas smell from cylinder", "tubelight not working"]
@@ -137,20 +149,38 @@ class Matching(unittest.TestCase):
             self.assertIn("tailoring", m["profile"]["offers"])
 
     def test_score_weights(self):
-        p = {"offers": ["tailoring"], "needs": ["gardening"], "area": "a1", "languages": ["hi"], "available": ["weekday_eve"]}
+        p = {"offers": ["tailoring"], "needs": ["gardening"], "loc": PATNA, "languages": ["hi"], "available": ["weekday_eve"]}
         r = server.score_profile(p, "tailoring", ME)
-        self.assertEqual(r["score"], 100)
-        self.assertEqual(r["type"], "two_way")
-        p2 = dict(p, needs=[], area="a2", languages=["en"], available=["weekend_morn"])
+        self.assertEqual(r["score"], 100)  # 40 skill + 25 swap + 15 same city + 10 language + 10 time
+        self.assertEqual((r["type"], r["swap"]), ("two_way", ["gardening"]))
+        p2 = dict(p, needs=[], loc=PUNE, languages=["en"], available=["weekend_morn"])
         r = server.score_profile(p2, "tailoring", ME)
         self.assertEqual((r["score"], r["type"]), (40, "one_way"))
+        r = server.score_profile(dict(p2, loc=MUZAFFARPUR), "tailoring", ME)  # same state, different city: +8
+        self.assertEqual((r["score"], r["reasons"]), (48, ["skill", "state"]))
         self.assertIsNone(server.score_profile(dict(p, offers=["carpentry"]), "tailoring", ME))
+
+    def test_free_time_overlap_and_several_offers(self):
+        p = {"offers": ["tailoring"], "needs": ["composting", "plumbing"], "loc": PUNE, "languages": ["en"], "available": ["weekend_eve"]}
+        me = dict(ME, offers=["gardening", "plumbing", "composting"], free=["weekday_eve", "weekend_eve"], lang="en")
+        r = server.score_profile(p, "tailoring", me)
+        self.assertEqual((r["score"], r["swap"]), (40 + 25 + 10 + 10, ["plumbing", "composting"]))
+
+    def test_location_matching(self):
+        self.assertEqual(server.loc_match(PATNA, PATNA), "city")
+        self.assertEqual(server.loc_match(PATNA, MUZAFFARPUR), "state")
+        self.assertIsNone(server.loc_match(PATNA, PUNE))
+        self.assertIsNone(server.loc_match(PATNA, dict(SYDNEY, state="Bihar")))  # same state name in another country is not a match
+
+    def test_local_helpers_rank_first(self):
+        ms = server.top_matches("plumbing", ME, server.load_demo())
+        self.assertEqual(ms[0]["profile"]["loc"]["city"], "Patna")
 
     def test_no_match(self):
         self.assertEqual(server.top_matches("plumbing", ME, []), [])
 
     def test_new_profile_wins_ties(self):
-        base = {"offers": ["plumbing"], "needs": [], "area": "a1", "languages": ["hi"], "available": ["weekday_eve"], "level": "expert", "name": "x"}
+        base = {"offers": ["plumbing"], "needs": [], "loc": PATNA, "languages": ["hi"], "available": ["weekday_eve"], "level": "expert", "name": "x"}
         ps = [dict(base, id="old"), dict(base, id="new", seq=1)]
         self.assertEqual(server.top_matches("plumbing", ME, ps)[0]["profile"]["id"], "new")
 
@@ -160,19 +190,48 @@ class Matching(unittest.TestCase):
         for p in ps:
             self.assertIn("(demo)", p["name"])
             self.assertIn("(डेमो)", p["name_hi"])
-            self.assertTrue(set(p) >= {"name", "offers", "needs", "level", "area", "languages", "available"})
-            self.assertNotRegex(json.dumps(p, ensure_ascii=False), r"\d{6,}")
+            self.assertTrue(set(p) >= {"name", "offers", "needs", "level", "loc", "languages", "available"})
+            self.assertTrue(set(p["loc"]) >= {"city", "state", "country", "geo", "lat", "lon"})
+            self.assertNotRegex(json.dumps(p, ensure_ascii=False), r"(?<![\d.])\d{10,}(?![\d.])|@|\+\d")  # no phone numbers or emails
 
 
 class Join(unittest.TestCase):
+    GOOD = {"name": "Test Person", "offers": ["plumbing"], "free": ["weekend_eve"], "lang": "en", "loc": PATNA}
+
     def test_join_validation(self):
-        good = {"name": "Test Person", "offers": ["plumbing"], "needs": [], "level": "beginner", "area": "a1",
-                "languages": ["en"], "available": ["weekend_eve"]}
-        self.assertEqual(server.validate_join(good)["offers"], ["plumbing"])
-        for bad in [dict(good, name="call 9876543210"), dict(good, offers=[]), dict(good, offers=["magic"]),
-                    dict(good, area="zz"), dict(good, languages=[]), dict(good, name="a@b.com")]:
-            with self.assertRaises(ValueError):
+        p = server.validate_join(self.GOOD)
+        self.assertEqual((p["offers"], p["available"], p["languages"], p["loc"]["city"]), (["plumbing"], ["weekend_eve"], ["en"], "Patna"))
+        self.assertEqual((p["needs"], p["level"], p["joined"]), ([], "", True))
+        for bad in [dict(self.GOOD, name="call 9876543210"), dict(self.GOOD, offers=[]), dict(self.GOOD, offers=["magic"]),
+                    dict(self.GOOD, offers=["electrical"]), dict(self.GOOD, free=[]), dict(self.GOOD, free=["noon"]),
+                    dict(self.GOOD, lang="fr"), dict(self.GOOD, name="a@b.com"), dict(self.GOOD, loc=None), dict(self.GOOD, loc={}),
+                    dict(self.GOOD, loc=dict(PATNA, geo="x")), dict(self.GOOD, loc=dict(PATNA, geo=0)), dict(self.GOOD, loc=dict(PATNA, lat=999)),
+                    dict(self.GOOD, loc=dict(PATNA, city="")), dict(self.GOOD, loc=dict(PATNA, city=5))]:
+            with self.assertRaises(ValueError, msg=str(bad)[:80]):
                 server.validate_join(bad)
+
+    def test_loc_is_cleaned(self):
+        loc = server.validate_loc(dict(PATNA, city="  Patna \n", extra="ignored", state=""))
+        self.assertEqual((loc["city"], loc["state"]), ("Patna", ""))
+        self.assertNotIn("extra", loc)
+
+    def test_me_validation(self):
+        self.assertEqual(server.validate_me(ME)["offers"], ["gardening"])
+        self.assertEqual(server.validate_me(mk_me("en", "none"))["offers"], [])  # offering something in return is optional
+        for bad in [dict(ME, free=[]), dict(ME, offers=["magic"]), dict(ME, lang="fr"), dict(ME, loc=None), {"teach": "x"}, "x", None]:
+            with self.assertRaises(ValueError):
+                server.validate_me(bad)
+
+    def test_needy_matches_nearby_people_who_need_my_work(self):
+        r = server.do_needy({"offers": ["tailoring"], "free": ["weekday_eve"], "lang": "hi", "loc": PATNA})
+        self.assertGreaterEqual(r["total"], 5)
+        self.assertEqual(len(r["people"]), 3)
+        for m in r["people"]:
+            self.assertIn("tailoring", m["profile"]["needs"])
+            self.assertEqual(m["wants"], ["tailoring"])
+        self.assertEqual([m["score"] for m in r["people"]], sorted((m["score"] for m in r["people"]), reverse=True))
+        with self.assertRaises(ValueError):
+            server.do_needy({"offers": [], "free": ["weekday_eve"], "lang": "hi", "loc": PATNA})
 
 
 class Plan(unittest.TestCase):
@@ -297,8 +356,7 @@ class HTTP(unittest.TestCase):
         self.assertEqual(self.post("/api/match", {"analysis": {}, "token": "x", "text": "a", "lang": "en"})[0], 400)
 
     def test_join_and_counter(self):
-        s, d = self.post("/api/join", {"name": "Neha Test", "offers": ["plumbing"], "needs": ["tailoring"], "level": "expert",
-                                       "area": "a1", "languages": ["hi"], "available": ["weekday_eve"]})
+        s, d = self.post("/api/join", {"name": "Neha Test", "offers": ["plumbing"], "free": ["weekday_eve"], "lang": "hi", "loc": PATNA})
         self.assertEqual(s, 200)
         self.assertEqual(len(d["profiles"]), len(server.load_demo()) + 1)
         s, d = self.post("/api/repaired", {})
@@ -326,12 +384,12 @@ class StaticDemoParity(unittest.TestCase):
         block = re.search(r"/\*I18N-START\*/(.*?)/\*I18N-END\*/", html, re.S).group(1)
         script = block + ("const out={en:Object.keys(T.en).sort(),hi:Object.keys(T.hi).sort(),"
                           "fn:Object.keys(T.en).filter(k=>typeof T.en[k]==='function'&&typeof T.hi[k]!=='function'),"
-                          "ex:EXAMPLES.filter(k=>!T.en[k]||!T.hi[k]),"
+                          "ex:[],"
                           "sk:Object.keys(LBL.skill.en).sort().join()===Object.keys(LBL.skill.hi).sort().join(),"
                           "dyn:[...['electric','gas','battery','heat','fire','pressure','injury','ai_text'].map(c=>'c_'+c),"
                           "...['low','medium','high'].map(c=>'conf_'+c),...['hi','en'].map(c=>'l_'+c),...['hi','en','hinglish'].map(c=>'lang_'+c),"
-                          "...['beginner','intermediate','expert'].map(c=>'lvl_'+c),...['skill','needs_mine','area','language','time'].map(c=>'r_'+c),"
-                          "...[1,2,3,4,5].map(c=>'p'+c),...['trade','area','language','time','experience'].map(c=>'pr_'+c)].filter(k=>!T.en[k]||!T.hi[k]),"
+                          "...['beginner','intermediate','expert'].map(c=>'lvl_'+c),...['skill','needs_mine','city','state','language','time'].map(c=>'r_'+c),...['weekday_eve','weekend_morn','weekend_eve'].map(c=>'free_'+c),"
+                          "...['trade','city','state','language','time','experience'].map(c=>'pr_'+c)].filter(k=>!T.en[k]||!T.hi[k]),"
                           "trades:{en:Object.keys(LBL.trade.en).sort(),hi:Object.keys(LBL.trade.hi).sort()}};console.log(JSON.stringify(out))")
         res = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
         self.assertEqual(res.returncode, 0, res.stderr)
@@ -347,7 +405,7 @@ class StaticDemoParity(unittest.TestCase):
         block = re.search(r"/\*I18N-START\*/(.*?)/\*I18N-END\*/", html, re.S).group(1)
         keys = set(re.findall(r"^([a-z0-9_]+):", block, re.M)) | set(re.findall(r",([a-z0-9_]+):", block))
         used = set(re.findall(r'data-(?:i|ph)="([a-z0-9_]+)"', html)) | set(re.findall(r'\bt\("([a-z0-9_]+)"', html))
-        dynamic = {"c_", "conf_", "l_", "lang_", "lvl_", "r_", "p", "pr_"}  # built at runtime from a code
+        dynamic = {"c_", "conf_", "l_", "lang_", "lvl_", "r_", "p", "pr_", "free_"}  # built at runtime from a code
         missing = sorted(k for k in used if k not in keys and k not in dynamic)
         self.assertEqual(missing, [])
 
@@ -586,11 +644,28 @@ class DemoCoverage(unittest.TestCase):
         for skill in server.SKILLS[:-1]:
             self.assertGreaterEqual(sum(skill in p["offers"] for p in ps), 10, skill)
             for teach in server.SKILLS + ["none"]:
-                for area in server.AREAS:
+                for loc in CITIES:
                     for free in server.SLOTS:
                         for lang in server.LANGS:
-                            ms = server.top_matches(skill, {"teach": teach, "area": area, "free": free, "lang": lang}, ps)
-                            self.assertEqual(len(ms), 3, (skill, teach, area, free, lang))
+                            ms = server.top_matches(skill, mk_me(lang, teach, loc, (free,)), ps)
+                            self.assertEqual(len(ms), 3, (skill, teach, loc["city"], free, lang))
+
+    def test_patna_has_a_local_helper_for_every_skill(self):
+        ps = server.load_demo()
+        for skill in server.SKILLS[:-1]:
+            local = [p for p in ps if skill in p["offers"] and p["loc"]["city"] == "Patna"]
+            self.assertTrue(local, skill)
+            # and being local always earns the city points in the score
+            self.assertIn("city", server.score_profile(local[0], skill, mk_me("hi", "none", PATNA))["reasons"])
+
+    def test_every_demo_location_is_a_real_city_in_the_city_list(self):
+        data = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "cities.json"), encoding="utf-8"))
+        geo = {r[0]: r for r in data["r"]}
+        for p in server.load_demo() + server.load_pros():
+            r = geo[p["loc"]["geo"]]
+            self.assertIn(p["loc"]["city"], (r[1], r[2]))
+            self.assertEqual(p["loc"]["country"], data["c"][r[5]][1])
+            self.assertEqual(p["loc"]["state"], data["a"][r[4]] if r[4] >= 0 else "")
 
     def test_two_way_swap_exists_for_every_teachable_skill(self):
         ps = server.load_demo()
@@ -642,7 +717,7 @@ class AiCache(unittest.TestCase):
     def test_plan_cache(self):
         server.call_gemini = lambda *a, **k: (_ for _ in ()).throw(server.AIError("no_key"))
         r = server.analyze("my chairs are broken", "en")
-        me = {"teach": "gardening", "area": "a1", "free": "weekday_eve", "lang": "en"}
+        me = mk_me("en", "gardening")
         d = {"analysis": r["analysis"], "token": r["token"], "text": "my chairs are broken", "lang": "en", "me": me}
         d["helper_id"] = server.do_match(d)["matches"][0]["profile"]["id"]
         plan = {"steps": [{"who": "both", "action": "Look at the joint together"}], "gain_me": "a skill", "gain_helper": "practice", "_model": "m9"}
@@ -672,7 +747,7 @@ class ForeignScript(unittest.TestCase):
 
     def test_plan_retries_then_succeeds(self):
         r = server.analyze("my chairs are broken", "en")  # rules (key absent)
-        me = {"teach": "gardening", "area": "a1", "free": "weekday_eve", "lang": "hi"}
+        me = mk_me("hi", "gardening")
         d = {"analysis": r["analysis"], "token": r["token"], "text": "my chairs are broken", "lang": "en", "me": me}
         d["helper_id"] = server.do_match(d)["matches"][0]["profile"]["id"]
         answers = [{"steps": [{"who": "both", "action": "पैッチ लगाएं"}], "gain_me": "अ", "gain_helper": "ब"},
@@ -683,7 +758,7 @@ class ForeignScript(unittest.TestCase):
 
     def test_plan_falls_back_if_both_tries_bad(self):
         r = server.analyze("my chairs are broken", "en")
-        me = {"teach": "none", "area": "a1", "free": "weekday_eve", "lang": "hi"}
+        me = mk_me("hi", "none")
         d = {"analysis": r["analysis"], "token": r["token"], "text": "my chairs are broken", "lang": "en", "me": me}
         d["helper_id"] = server.do_match(d)["matches"][0]["profile"]["id"]
         server.call_gemini = lambda *a, **k: {"steps": [{"who": "both", "action": "修理 करें"}], "gain_me": "अ", "gain_helper": "ब", "_model": "m"}
@@ -699,7 +774,7 @@ class ForeignScript(unittest.TestCase):
 class Professionals(unittest.TestCase):
     """Blocked items get qualified professionals (demo listings), never DIY steps or peer helpers."""
 
-    ME = {"teach": "none", "area": "a1", "free": "weekday_eve", "lang": "en"}
+    ME = mk_me("en", "none")
 
     def test_data(self):
         pros = server.load_pros()
@@ -708,21 +783,25 @@ class Professionals(unittest.TestCase):
         for p in pros:
             self.assertTrue(p["name"].endswith("(demo)") and p["name_hi"].endswith("(डेमो)"), p["name"])
             self.assertIn(p["trade"], server.DATA["trade_name"])
-            self.assertIn(p["area"], server.AREAS)
+            self.assertTrue(p["loc"]["geo"] > 0 and p["loc"]["city"])
             self.assertTrue(set(p["available"]) <= set(server.SLOTS) and set(p["languages"]) <= set(server.LANGS))
-            self.assertNotRegex(json.dumps(p, ensure_ascii=False), r"\d{6,}")
-            self.assertEqual(set(p), {"id", "name", "name_hi", "trade", "years", "area", "languages", "available"})
+            self.assertNotRegex(json.dumps(p, ensure_ascii=False), r"(?<![\d.])\d{10,}(?![\d.])|@|\+\d")  # no phone numbers or emails
+            self.assertEqual(set(p), {"id", "name", "name_hi", "trade", "years", "loc", "languages", "available"})
 
     def test_every_blocked_category_gets_three_pros_for_every_choice(self):
         pros = server.load_pros()
         cats = list(server.BLOCK_CATEGORIES)
         self.assertEqual(set(cats), set(server.RULES) | {"injury", "ai_text"})
         for c in cats:
-            for area in server.AREAS:
+            for loc in CITIES:
                 for free in server.SLOTS:
                     for lang in server.LANGS:
-                        ms = server.top_pros([c], {"teach": "none", "area": area, "free": free, "lang": lang}, pros)
-                        self.assertEqual(len(ms), 3, (c, area, free, lang))
+                        ms = server.top_pros([c], mk_me(lang, "none", loc, (free,)), pros)
+                        self.assertEqual(len(ms), 3, (c, loc["city"], free, lang))
+
+    def test_every_trade_has_a_professional_in_patna(self):
+        by_city = {p["trade"] for p in server.load_pros() if p["loc"]["city"] == "Patna"}
+        self.assertEqual(by_city, set(server.DATA["trade_name"]))
 
     def test_trade_mapping(self):
         t = lambda cats: {m["profile"]["trade"] for m in server.top_pros(cats, self.ME)}  # noqa: E731
@@ -734,11 +813,13 @@ class Professionals(unittest.TestCase):
         self.assertIn("gas_technician", t(["gas", "fire"]))
 
     def test_scoring(self):
-        p = {"trade": "electrician", "area": "a1", "languages": ["en"], "available": ["weekday_eve"], "years": 10}
-        self.assertEqual(server.score_pro(p, ["electrician"], self.ME)["score"], 100)
-        q = dict(p, area="a2", languages=["hi"], available=["weekend_morn"], years=9)
-        self.assertEqual(server.score_pro(q, ["electrician"], self.ME), {"score": 40, "reasons": ["trade"]})
-        self.assertIsNone(server.score_pro(p, ["gas_technician"], self.ME))
+        me = mk_me("en", "none", PATNA)
+        p = {"trade": "electrician", "loc": PATNA, "languages": ["en"], "available": ["weekday_eve"], "years": 10}
+        self.assertEqual(server.score_pro(p, ["electrician"], me)["score"], 100)  # 40 + 25 city + 15 language + 10 time + 10 experience
+        q = dict(p, loc=PUNE, languages=["hi"], available=["weekend_morn"], years=9)
+        self.assertEqual(server.score_pro(q, ["electrician"], me), {"score": 40, "reasons": ["trade"]})
+        self.assertEqual(server.score_pro(dict(q, loc=MUZAFFARPUR), ["electrician"], me), {"score": 52, "reasons": ["trade", "state"]})
+        self.assertIsNone(server.score_pro(p, ["gas_technician"], me))
 
     def test_best_of_each_trade_then_scores(self):
         m = server.top_pros(["fire"], self.ME)
@@ -749,7 +830,7 @@ class Professionals(unittest.TestCase):
         r = server.do_pros({"categories": ["electric"], "me": self.ME})
         self.assertEqual(len(r["pros"]), 3)
         for bad in [{"categories": [], "me": self.ME}, {"categories": ["nope"], "me": self.ME}, {"categories": "electric", "me": self.ME},
-                    {"categories": ["electric"] * 13, "me": self.ME}, {"categories": ["electric"], "me": {"teach": "x"}}, {"me": self.ME}]:
+                    {"categories": ["electric"] * 13, "me": self.ME}, {"categories": ["electric"], "me": {"teach": "x"}}, {"categories": ["electric"], "me": dict(self.ME, loc=None)}, {"me": self.ME}]:
             with self.assertRaises(ValueError, msg=str(bad)[:50]):
                 server.do_pros(bad)
 
@@ -767,15 +848,16 @@ class Professionals(unittest.TestCase):
         rules = json.load(open(os.path.join(base, "data", "rules.json"), encoding="utf-8"))
         pros = server.load_pros()
         combos = [(c, a, f, l) for c in (["electric"], ["gas", "fire"], ["battery"], ["heat"], ["pressure"], ["injury"], ["ai_text"], ["fire"])
-                  for a in server.AREAS for f in server.SLOTS for l in server.LANGS]
+                  for a in range(len(CITIES)) for f in server.SLOTS for l in server.LANGS]
         script = engine + ("const E=makeEngine(%s);const P=%s;const out=[];for(const [c,a,f,l] of %s){"
-                           "out.push(E.topPros(c,{teach:'none',area:a,free:f,lang:l},P).map(x=>[x.profile.id,x.score,x.reasons.join('+')]))}"
+                           "out.push(E.topPros(c,{offers:[],free:[f],lang:l,loc:L[a]},P).map(x=>[x.profile.id,x.score,x.reasons.join('+')]))}"
                            "console.log(JSON.stringify(out))") % (json.dumps(rules), json.dumps(pros), json.dumps(combos))
+        script = "const L=%s;" % json.dumps(CITIES) + script
         res = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=60)
         self.assertEqual(res.returncode, 0, res.stderr)
         js = json.loads(res.stdout)
         for (c, a, f, l), got in zip(combos, js):
-            me = {"teach": "none", "area": a, "free": f, "lang": l}
+            me = mk_me(l, "none", CITIES[a], (f,))
             want = [[m["profile"]["id"], m["score"], "+".join(m["reasons"])] for m in server.top_pros(c, me, pros)]
             self.assertEqual(got, want, (c, a, f, l))
 
@@ -933,7 +1015,7 @@ class OpenRouter(unittest.TestCase):
         server._post_openrouter = lambda *a, **k: self._ok(json.dumps(good))
         r = server.analyze("my chair leg is loose", "en")
         self.assertEqual((r["source"], r["provider"], r["model"]), ("ai", "openrouter", "m-a:free"))
-        me = {"teach": "gardening", "area": "a1", "free": "weekday_eve", "lang": "en"}
+        me = mk_me("en", "gardening")
         d = {"analysis": r["analysis"], "token": r["token"], "text": "my chair leg is loose", "lang": "en", "me": me}
         d["helper_id"] = server.do_match(d)["matches"][0]["profile"]["id"]
         plan = {"steps": [{"who": "both", "action": "Look at the joint together"}], "gain_me": "a", "gain_helper": "b"}

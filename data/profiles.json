@@ -12,7 +12,6 @@
     "gardening"
    ],
    "level": "expert",
-   "area": "a1",
    "languages": [
     "hi",
     "en"
@@ -20,7 +19,16 @@
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Patna",
+    "city_hi": "पटना",
+    "state": "Bihar",
+    "country": "India",
+    "geo": 1260086,
+    "lat": 25.59,
+    "lon": 85.14
+   }
   },
   {
    "id": "d02",
@@ -33,13 +41,21 @@
     "tailoring"
    ],
    "level": "expert",
-   "area": "a2",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Patna",
+    "city_hi": "पटना",
+    "state": "Bihar",
+    "country": "India",
+    "geo": 1260086,
+    "lat": 25.59,
+    "lon": 85.14
+   }
   },
   {
    "id": "d03",
@@ -53,14 +69,22 @@
     "cycle repair"
    ],
    "level": "intermediate",
-   "area": "a3",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Patna",
+    "city_hi": "पटना",
+    "state": "Bihar",
+    "country": "India",
+    "geo": 1260086,
+    "lat": 25.59,
+    "lon": 85.14
+   }
   },
   {
    "id": "d04",
@@ -73,7 +97,6 @@
     "phone basics"
    ],
    "level": "expert",
-   "area": "a1",
    "languages": [
     "hi",
     "en"
@@ -81,7 +104,16 @@
    "available": [
     "weekend_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Patna",
+    "city_hi": "पटना",
+    "state": "Bihar",
+    "country": "India",
+    "geo": 1260086,
+    "lat": 25.59,
+    "lon": 85.14
+   }
   },
   {
    "id": "d05",
@@ -95,14 +127,22 @@
     "carpentry"
    ],
    "level": "intermediate",
-   "area": "a4",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Delhi",
+    "city_hi": "दिल्ली",
+    "state": "Delhi",
+    "country": "India",
+    "geo": 1273294,
+    "lat": 28.65,
+    "lon": 77.23
+   }
   },
   {
    "id": "d06",
@@ -115,13 +155,21 @@
     "plumbing"
    ],
    "level": "intermediate",
-   "area": "a2",
    "languages": [
     "en"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Patna",
+    "city_hi": "पटना",
+    "state": "Bihar",
+    "country": "India",
+    "geo": 1260086,
+    "lat": 25.59,
+    "lon": 85.14
+   }
   },
   {
    "id": "d07",
@@ -134,7 +182,6 @@
     "tailoring"
    ],
    "level": "beginner",
-   "area": "a5",
    "languages": [
     "hi",
     "en"
@@ -142,7 +189,16 @@
    "available": [
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Delhi",
+    "city_hi": "दिल्ली",
+    "state": "Delhi",
+    "country": "India",
+    "geo": 1273294,
+    "lat": 28.65,
+    "lon": 77.23
+   }
   },
   {
    "id": "d08",
@@ -155,7 +211,6 @@
     "gardening"
    ],
    "level": "expert",
-   "area": "a3",
    "languages": [
     "hi",
     "en"
@@ -163,7 +218,16 @@
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Patna",
+    "city_hi": "पटना",
+    "state": "Bihar",
+    "country": "India",
+    "geo": 1260086,
+    "lat": 25.59,
+    "lon": 85.14
+   }
   },
   {
    "id": "d09",
@@ -176,13 +240,21 @@
     "phone basics"
    ],
    "level": "intermediate",
-   "area": "a1",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Mumbai",
+    "city_hi": "ग्रेटर मुम्बई",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1275339,
+    "lat": 19.07,
+    "lon": 72.88
+   }
   },
   {
    "id": "d10",
@@ -196,13 +268,21 @@
     "composting"
    ],
    "level": "intermediate",
-   "area": "a4",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Delhi",
+    "city_hi": "दिल्ली",
+    "state": "Delhi",
+    "country": "India",
+    "geo": 1273294,
+    "lat": 28.65,
+    "lon": 77.23
+   }
   },
   {
    "id": "d11",
@@ -215,14 +295,22 @@
     "tailoring"
    ],
    "level": "expert",
-   "area": "a2",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Mumbai",
+    "city_hi": "ग्रेटर मुम्बई",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1275339,
+    "lat": 19.07,
+    "lon": 72.88
+   }
   },
   {
    "id": "d12",
@@ -235,14 +323,22 @@
     "carpentry"
    ],
    "level": "intermediate",
-   "area": "a5",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Delhi",
+    "city_hi": "दिल्ली",
+    "state": "Delhi",
+    "country": "India",
+    "geo": 1273294,
+    "lat": 28.65,
+    "lon": 77.23
+   }
   },
   {
    "id": "d13",
@@ -255,7 +351,6 @@
     "plumbing"
    ],
    "level": "expert",
-   "area": "a3",
    "languages": [
     "hi",
     "en"
@@ -263,7 +358,16 @@
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Kolkata",
+    "city_hi": "कलकत्ता",
+    "state": "West Bengal",
+    "country": "India",
+    "geo": 1275004,
+    "lat": 22.56,
+    "lon": 88.36
+   }
   },
   {
    "id": "d14",
@@ -276,14 +380,22 @@
     "cycle repair"
    ],
    "level": "intermediate",
-   "area": "a1",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Mumbai",
+    "city_hi": "ग्रेटर मुम्बई",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1275339,
+    "lat": 19.07,
+    "lon": 72.88
+   }
   },
   {
    "id": "d15",
@@ -296,7 +408,6 @@
     "phone basics"
    ],
    "level": "intermediate",
-   "area": "a4",
    "languages": [
     "hi",
     "en"
@@ -304,7 +415,16 @@
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Mumbai",
+    "city_hi": "ग्रेटर मुम्बई",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1275339,
+    "lat": 19.07,
+    "lon": 72.88
+   }
   },
   {
    "id": "d16",
@@ -317,13 +437,21 @@
     "gardening"
    ],
    "level": "beginner",
-   "area": "a5",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Mumbai",
+    "city_hi": "ग्रेटर मुम्बई",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1275339,
+    "lat": 19.07,
+    "lon": 72.88
+   }
   },
   {
    "id": "d17",
@@ -337,13 +465,21 @@
     "plumbing"
    ],
    "level": "expert",
-   "area": "a1",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Kolkata",
+    "city_hi": "कलकत्ता",
+    "state": "West Bengal",
+    "country": "India",
+    "geo": 1275004,
+    "lat": 22.56,
+    "lon": 88.36
+   }
   },
   {
    "id": "d18",
@@ -356,14 +492,22 @@
     "cycle repair"
    ],
    "level": "expert",
-   "area": "a3",
    "languages": [
     "en"
    ],
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Delhi",
+    "city_hi": "दिल्ली",
+    "state": "Delhi",
+    "country": "India",
+    "geo": 1273294,
+    "lat": 28.65,
+    "lon": 77.23
+   }
   },
   {
    "id": "d19",
@@ -376,7 +520,6 @@
     "composting"
    ],
    "level": "beginner",
-   "area": "a2",
    "languages": [
     "hi",
     "en"
@@ -384,7 +527,16 @@
    "available": [
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Bengaluru",
+    "city_hi": "बंगलौर",
+    "state": "Karnataka",
+    "country": "India",
+    "geo": 1277333,
+    "lat": 12.97,
+    "lon": 77.59
+   }
   },
   {
    "id": "d20",
@@ -397,13 +549,21 @@
     "phone basics"
    ],
    "level": "expert",
-   "area": "a4",
    "languages": [
     "en"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Kolkata",
+    "city_hi": "कलकत्ता",
+    "state": "West Bengal",
+    "country": "India",
+    "geo": 1275004,
+    "lat": 22.56,
+    "lon": 88.36
+   }
   },
   {
    "id": "d21",
@@ -416,14 +576,22 @@
     "carpentry"
    ],
    "level": "intermediate",
-   "area": "a5",
    "languages": [
     "en",
     "hi"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Bengaluru",
+    "city_hi": "बंगलौर",
+    "state": "Karnataka",
+    "country": "India",
+    "geo": 1277333,
+    "lat": 12.97,
+    "lon": 77.59
+   }
   },
   {
    "id": "d22",
@@ -437,13 +605,21 @@
     "tailoring"
    ],
    "level": "intermediate",
-   "area": "a2",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Kolkata",
+    "city_hi": "कलकत्ता",
+    "state": "West Bengal",
+    "country": "India",
+    "geo": 1275004,
+    "lat": 22.56,
+    "lon": 88.36
+   }
   },
   {
    "id": "d23",
@@ -456,14 +632,22 @@
     "cycle repair"
    ],
    "level": "intermediate",
-   "area": "a3",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Hyderabad",
+    "city_hi": "हैदराबाद",
+    "state": "Telangana",
+    "country": "India",
+    "geo": 1269843,
+    "lat": 17.38,
+    "lon": 78.46
+   }
   },
   {
    "id": "d24",
@@ -476,14 +660,22 @@
     "tailoring"
    ],
    "level": "beginner",
-   "area": "a1",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Kolkata",
+    "city_hi": "कलकत्ता",
+    "state": "West Bengal",
+    "country": "India",
+    "geo": 1275004,
+    "lat": 22.56,
+    "lon": 88.36
+   }
   },
   {
    "id": "d25",
@@ -496,13 +688,21 @@
     "gardening"
    ],
    "level": "expert",
-   "area": "a4",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Delhi",
+    "city_hi": "दिल्ली",
+    "state": "Delhi",
+    "country": "India",
+    "geo": 1273294,
+    "lat": 28.65,
+    "lon": 77.23
+   }
   },
   {
    "id": "d26",
@@ -515,14 +715,22 @@
     "phone basics"
    ],
    "level": "intermediate",
-   "area": "a5",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Bengaluru",
+    "city_hi": "बंगलौर",
+    "state": "Karnataka",
+    "country": "India",
+    "geo": 1277333,
+    "lat": 12.97,
+    "lon": 77.59
+   }
   },
   {
    "id": "d27",
@@ -535,7 +743,6 @@
     "gardening"
    ],
    "level": "beginner",
-   "area": "a3",
    "languages": [
     "hi",
     "en"
@@ -543,7 +750,16 @@
    "available": [
     "weekend_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Bengaluru",
+    "city_hi": "बंगलौर",
+    "state": "Karnataka",
+    "country": "India",
+    "geo": 1277333,
+    "lat": 12.97,
+    "lon": 77.59
+   }
   },
   {
    "id": "d28",
@@ -556,7 +772,6 @@
     "composting"
    ],
    "level": "expert",
-   "area": "a2",
    "languages": [
     "en",
     "hi"
@@ -564,7 +779,16 @@
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Hyderabad",
+    "city_hi": "हैदराबाद",
+    "state": "Telangana",
+    "country": "India",
+    "geo": 1269843,
+    "lat": 17.38,
+    "lon": 78.46
+   }
   },
   {
    "id": "d29",
@@ -577,13 +801,21 @@
     "tailoring"
    ],
    "level": "beginner",
-   "area": "a1",
    "languages": [
     "en"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Hyderabad",
+    "city_hi": "हैदराबाद",
+    "state": "Telangana",
+    "country": "India",
+    "geo": 1269843,
+    "lat": 17.38,
+    "lon": 78.46
+   }
   },
   {
    "id": "d30",
@@ -596,7 +828,6 @@
     "plumbing"
    ],
    "level": "intermediate",
-   "area": "a5",
    "languages": [
     "hi",
     "en"
@@ -604,7 +835,16 @@
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Chennai",
+    "city_hi": "चेन्नई",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "geo": 1264527,
+    "lat": 13.09,
+    "lon": 80.28
+   }
   },
   {
    "id": "d31",
@@ -619,14 +859,22 @@
     "gardening"
    ],
    "level": "beginner",
-   "area": "a2",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Pune",
+    "city_hi": "पुणे",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1259229,
+    "lat": 18.52,
+    "lon": 73.86
+   }
   },
   {
    "id": "d32",
@@ -639,14 +887,22 @@
     "gardening"
    ],
    "level": "beginner",
-   "area": "a4",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Hyderabad",
+    "city_hi": "हैदराबाद",
+    "state": "Telangana",
+    "country": "India",
+    "geo": 1269843,
+    "lat": 17.38,
+    "lon": 78.46
+   }
   },
   {
    "id": "d33",
@@ -660,7 +916,6 @@
     "tailoring"
    ],
    "level": "intermediate",
-   "area": "a1",
    "languages": [
     "hi",
     "en"
@@ -669,7 +924,16 @@
     "weekday_eve",
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Chennai",
+    "city_hi": "चेन्नई",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "geo": 1264527,
+    "lat": 13.09,
+    "lon": 80.28
+   }
   },
   {
    "id": "d34",
@@ -683,13 +947,21 @@
     "composting"
    ],
    "level": "intermediate",
-   "area": "a3",
    "languages": [
     "en"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Lucknow",
+    "city_hi": "लखनऊ",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "geo": 1264733,
+    "lat": 26.84,
+    "lon": 80.92
+   }
   },
   {
    "id": "d35",
@@ -703,14 +975,22 @@
     "cycle repair"
    ],
    "level": "expert",
-   "area": "a5",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Chennai",
+    "city_hi": "चेन्नई",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "geo": 1264527,
+    "lat": 13.09,
+    "lon": 80.28
+   }
   },
   {
    "id": "d36",
@@ -723,14 +1003,22 @@
     "phone basics"
    ],
    "level": "expert",
-   "area": "a2",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Chennai",
+    "city_hi": "चेन्नई",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "geo": 1264527,
+    "lat": 13.09,
+    "lon": 80.28
+   }
   },
   {
    "id": "d37",
@@ -744,7 +1032,6 @@
     "composting"
    ],
    "level": "beginner",
-   "area": "a4",
    "languages": [
     "hi",
     "en"
@@ -752,7 +1039,16 @@
    "available": [
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Pune",
+    "city_hi": "पुणे",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1259229,
+    "lat": 18.52,
+    "lon": 73.86
+   }
   },
   {
    "id": "d38",
@@ -765,13 +1061,21 @@
     "cycle repair"
    ],
    "level": "beginner",
-   "area": "a1",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Lucknow",
+    "city_hi": "लखनऊ",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "geo": 1264733,
+    "lat": 26.84,
+    "lon": 80.92
+   }
   },
   {
    "id": "d39",
@@ -785,7 +1089,6 @@
     "plumbing"
    ],
    "level": "intermediate",
-   "area": "a3",
    "languages": [
     "hi",
     "en"
@@ -793,7 +1096,16 @@
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Lucknow",
+    "city_hi": "लखनऊ",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "geo": 1264733,
+    "lat": 26.84,
+    "lon": 80.92
+   }
   },
   {
    "id": "d40",
@@ -807,7 +1119,6 @@
     "carpentry"
    ],
    "level": "intermediate",
-   "area": "a5",
    "languages": [
     "en"
    ],
@@ -815,7 +1126,16 @@
     "weekday_eve",
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Jaipur",
+    "city_hi": "जयपुर",
+    "state": "Rajasthan",
+    "country": "India",
+    "geo": 1269515,
+    "lat": 26.92,
+    "lon": 75.79
+   }
   },
   {
    "id": "d41",
@@ -829,13 +1149,21 @@
     "carpentry"
    ],
    "level": "expert",
-   "area": "a2",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Jaipur",
+    "city_hi": "जयपुर",
+    "state": "Rajasthan",
+    "country": "India",
+    "geo": 1269515,
+    "lat": 26.92,
+    "lon": 75.79
+   }
   },
   {
    "id": "d42",
@@ -848,7 +1176,6 @@
     "tailoring"
    ],
    "level": "expert",
-   "area": "a4",
    "languages": [
     "hi",
     "en"
@@ -856,7 +1183,16 @@
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Pune",
+    "city_hi": "पुणे",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1259229,
+    "lat": 18.52,
+    "lon": 73.86
+   }
   },
   {
    "id": "d43",
@@ -869,14 +1205,22 @@
     "phone basics"
    ],
    "level": "beginner",
-   "area": "a1",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Pune",
+    "city_hi": "पुणे",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1259229,
+    "lat": 18.52,
+    "lon": 73.86
+   }
   },
   {
    "id": "d44",
@@ -887,14 +1231,22 @@
    ],
    "needs": [],
    "level": "beginner",
-   "area": "a3",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Lucknow",
+    "city_hi": "लखनऊ",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "geo": 1264733,
+    "lat": 26.84,
+    "lon": 80.92
+   }
   },
   {
    "id": "d45",
@@ -908,14 +1260,22 @@
     "gardening"
    ],
    "level": "intermediate",
-   "area": "a5",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Ahmedabad",
+    "city_hi": "अमदाबाद",
+    "state": "Gujarat",
+    "country": "India",
+    "geo": 1279233,
+    "lat": 23.03,
+    "lon": 72.59
+   }
   },
   {
    "id": "d46",
@@ -927,14 +1287,22 @@
    ],
    "needs": [],
    "level": "intermediate",
-   "area": "a2",
    "languages": [
     "en"
    ],
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Jaipur",
+    "city_hi": "जयपुर",
+    "state": "Rajasthan",
+    "country": "India",
+    "geo": 1269515,
+    "lat": 26.92,
+    "lon": 75.79
+   }
   },
   {
    "id": "d47",
@@ -948,7 +1316,6 @@
     "tailoring"
    ],
    "level": "expert",
-   "area": "a4",
    "languages": [
     "hi"
    ],
@@ -956,7 +1323,16 @@
     "weekday_eve",
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Ahmedabad",
+    "city_hi": "अमदाबाद",
+    "state": "Gujarat",
+    "country": "India",
+    "geo": 1279233,
+    "lat": 23.03,
+    "lon": 72.59
+   }
   },
   {
    "id": "d48",
@@ -969,14 +1345,22 @@
     "composting"
    ],
    "level": "expert",
-   "area": "a1",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Ahmedabad",
+    "city_hi": "अमदाबाद",
+    "state": "Gujarat",
+    "country": "India",
+    "geo": 1279233,
+    "lat": 23.03,
+    "lon": 72.59
+   }
   },
   {
    "id": "d49",
@@ -990,7 +1374,6 @@
     "cycle repair"
    ],
    "level": "beginner",
-   "area": "a3",
    "languages": [
     "hi",
     "en"
@@ -998,7 +1381,16 @@
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Ranchi",
+    "city_hi": "राँची",
+    "state": "Jharkhand",
+    "country": "India",
+    "geo": 1258526,
+    "lat": 23.34,
+    "lon": 85.31
+   }
   },
   {
    "id": "d50",
@@ -1011,13 +1403,21 @@
     "phone basics"
    ],
    "level": "beginner",
-   "area": "a5",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Ranchi",
+    "city_hi": "राँची",
+    "state": "Jharkhand",
+    "country": "India",
+    "geo": 1258526,
+    "lat": 23.34,
+    "lon": 85.31
+   }
   },
   {
    "id": "d51",
@@ -1030,7 +1430,6 @@
     "composting"
    ],
    "level": "intermediate",
-   "area": "a2",
    "languages": [
     "hi",
     "en"
@@ -1038,7 +1437,16 @@
    "available": [
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Ranchi",
+    "city_hi": "राँची",
+    "state": "Jharkhand",
+    "country": "India",
+    "geo": 1258526,
+    "lat": 23.34,
+    "lon": 85.31
+   }
   },
   {
    "id": "d52",
@@ -1052,13 +1460,21 @@
     "cycle repair"
    ],
    "level": "intermediate",
-   "area": "a4",
    "languages": [
     "en"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Varanasi",
+    "city_hi": "काशी",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "geo": 1253405,
+    "lat": 25.32,
+    "lon": 83.01
+   }
   },
   {
    "id": "d53",
@@ -1072,14 +1488,22 @@
     "plumbing"
    ],
    "level": "expert",
-   "area": "a1",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Varanasi",
+    "city_hi": "काशी",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "geo": 1253405,
+    "lat": 25.32,
+    "lon": 83.01
+   }
   },
   {
    "id": "d54",
@@ -1092,7 +1516,6 @@
     "carpentry"
    ],
    "level": "expert",
-   "area": "a3",
    "languages": [
     "hi",
     "en"
@@ -1101,7 +1524,16 @@
     "weekday_eve",
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Varanasi",
+    "city_hi": "काशी",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "geo": 1253405,
+    "lat": 25.32,
+    "lon": 83.01
+   }
   },
   {
    "id": "d55",
@@ -1116,14 +1548,22 @@
     "carpentry"
    ],
    "level": "beginner",
-   "area": "a5",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Gaya",
+    "city_hi": "",
+    "state": "Bihar",
+    "country": "India",
+    "geo": 1271439,
+    "lat": 24.8,
+    "lon": 85.0
+   }
   },
   {
    "id": "d56",
@@ -1136,14 +1576,22 @@
     "tailoring"
    ],
    "level": "beginner",
-   "area": "a2",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Gaya",
+    "city_hi": "",
+    "state": "Bihar",
+    "country": "India",
+    "geo": 1271439,
+    "lat": 24.8,
+    "lon": 85.0
+   }
   },
   {
    "id": "d57",
@@ -1156,14 +1604,22 @@
     "phone basics"
    ],
    "level": "intermediate",
-   "area": "a4",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Bhopal",
+    "city_hi": "भोपाल",
+    "state": "Madhya Pradesh",
+    "country": "India",
+    "geo": 1275841,
+    "lat": 23.25,
+    "lon": 77.4
+   }
   },
   {
    "id": "d58",
@@ -1175,14 +1631,22 @@
    ],
    "needs": [],
    "level": "intermediate",
-   "area": "a1",
    "languages": [
     "en"
    ],
    "available": [
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Bhopal",
+    "city_hi": "भोपाल",
+    "state": "Madhya Pradesh",
+    "country": "India",
+    "geo": 1275841,
+    "lat": 23.25,
+    "lon": 77.4
+   }
   },
   {
    "id": "d59",
@@ -1196,13 +1660,21 @@
     "gardening"
    ],
    "level": "expert",
-   "area": "a3",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Indore",
+    "city_hi": "इंदूर",
+    "state": "Madhya Pradesh",
+    "country": "India",
+    "geo": 1269743,
+    "lat": 22.72,
+    "lon": 75.83
+   }
   },
   {
    "id": "d60",
@@ -1215,7 +1687,6 @@
     "gardening"
    ],
    "level": "expert",
-   "area": "a5",
    "languages": [
     "hi",
     "en"
@@ -1223,7 +1694,16 @@
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Indore",
+    "city_hi": "इंदूर",
+    "state": "Madhya Pradesh",
+    "country": "India",
+    "geo": 1269743,
+    "lat": 22.72,
+    "lon": 75.83
+   }
   },
   {
    "id": "d61",
@@ -1237,7 +1717,6 @@
     "carpentry"
    ],
    "level": "beginner",
-   "area": "a2",
    "languages": [
     "hi",
     "en"
@@ -1246,7 +1725,16 @@
     "weekday_eve",
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Chandigarh",
+    "city_hi": "चंडीगढ़",
+    "state": "Chandigarh",
+    "country": "India",
+    "geo": 1274746,
+    "lat": 30.74,
+    "lon": 76.79
+   }
   },
   {
    "id": "d62",
@@ -1259,13 +1747,21 @@
     "composting"
    ],
    "level": "beginner",
-   "area": "a4",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Chandigarh",
+    "city_hi": "चंडीगढ़",
+    "state": "Chandigarh",
+    "country": "India",
+    "geo": 1274746,
+    "lat": 30.74,
+    "lon": 76.79
+   }
   },
   {
    "id": "d63",
@@ -1279,7 +1775,6 @@
     "cycle repair"
    ],
    "level": "intermediate",
-   "area": "a1",
    "languages": [
     "hi",
     "en"
@@ -1287,7 +1782,16 @@
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Nagpur",
+    "city_hi": "नागपुर",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1262180,
+    "lat": 21.15,
+    "lon": 79.08
+   }
   },
   {
    "id": "d64",
@@ -1301,13 +1805,21 @@
     "phone basics"
    ],
    "level": "intermediate",
-   "area": "a3",
    "languages": [
     "en"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Nagpur",
+    "city_hi": "नागपुर",
+    "state": "Maharashtra",
+    "country": "India",
+    "geo": 1262180,
+    "lat": 21.15,
+    "lon": 79.08
+   }
   },
   {
    "id": "d65",
@@ -1320,14 +1832,22 @@
     "composting"
    ],
    "level": "expert",
-   "area": "a5",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Surat",
+    "city_hi": "सुरत",
+    "state": "Gujarat",
+    "country": "India",
+    "geo": 1255364,
+    "lat": 21.2,
+    "lon": 72.83
+   }
   },
   {
    "id": "d66",
@@ -1340,14 +1860,22 @@
     "cycle repair"
    ],
    "level": "expert",
-   "area": "a2",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Surat",
+    "city_hi": "सुरत",
+    "state": "Gujarat",
+    "country": "India",
+    "geo": 1255364,
+    "lat": 21.2,
+    "lon": 72.83
+   }
   },
   {
    "id": "d67",
@@ -1361,7 +1889,6 @@
     "plumbing"
    ],
    "level": "beginner",
-   "area": "a4",
    "languages": [
     "hi",
     "en"
@@ -1369,7 +1896,16 @@
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Kanpur",
+    "city_hi": "कानपुर",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "geo": 1267995,
+    "lat": 26.47,
+    "lon": 80.35
+   }
   },
   {
    "id": "d68",
@@ -1382,7 +1918,6 @@
     "carpentry"
    ],
    "level": "beginner",
-   "area": "a1",
    "languages": [
     "hi"
    ],
@@ -1390,7 +1925,16 @@
     "weekday_eve",
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Kanpur",
+    "city_hi": "कानपुर",
+    "state": "Uttar Pradesh",
+    "country": "India",
+    "geo": 1267995,
+    "lat": 26.47,
+    "lon": 80.35
+   }
   },
   {
    "id": "d69",
@@ -1404,14 +1948,22 @@
     "carpentry"
    ],
    "level": "intermediate",
-   "area": "a3",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Guwahati",
+    "city_hi": "गुवहाटी",
+    "state": "Assam",
+    "country": "India",
+    "geo": 1271476,
+    "lat": 26.18,
+    "lon": 91.75
+   }
   },
   {
    "id": "d70",
@@ -1424,14 +1976,22 @@
     "tailoring"
    ],
    "level": "intermediate",
-   "area": "a5",
    "languages": [
     "en"
    ],
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Guwahati",
+    "city_hi": "गुवहाटी",
+    "state": "Assam",
+    "country": "India",
+    "geo": 1271476,
+    "lat": 26.18,
+    "lon": 91.75
+   }
   },
   {
    "id": "d71",
@@ -1444,13 +2004,21 @@
     "phone basics"
    ],
    "level": "expert",
-   "area": "a2",
    "languages": [
     "hi"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Bhubaneswar",
+    "city_hi": "भुवनेश्वर",
+    "state": "Odisha",
+    "country": "India",
+    "geo": 1275817,
+    "lat": 20.27,
+    "lon": 85.83
+   }
   },
   {
    "id": "d72",
@@ -1461,7 +2029,6 @@
    ],
    "needs": [],
    "level": "expert",
-   "area": "a4",
    "languages": [
     "hi",
     "en"
@@ -1469,7 +2036,16 @@
    "available": [
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Bhubaneswar",
+    "city_hi": "भुवनेश्वर",
+    "state": "Odisha",
+    "country": "India",
+    "geo": 1275817,
+    "lat": 20.27,
+    "lon": 85.83
+   }
   },
   {
    "id": "d73",
@@ -1484,14 +2060,22 @@
     "gardening"
    ],
    "level": "beginner",
-   "area": "a1",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Muzaffarpur",
+    "city_hi": "मुजफ्फरपुर",
+    "state": "Bihar",
+    "country": "India",
+    "geo": 1262330,
+    "lat": 26.12,
+    "lon": 85.39
+   }
   },
   {
    "id": "d74",
@@ -1504,14 +2088,22 @@
     "gardening"
    ],
    "level": "beginner",
-   "area": "a3",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve",
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "Bhāgalpur",
+    "city_hi": "",
+    "state": "Bihar",
+    "country": "India",
+    "geo": 1276300,
+    "lat": 25.24,
+    "lon": 86.97
+   }
   },
   {
    "id": "d75",
@@ -1525,7 +2117,6 @@
     "tailoring"
    ],
    "level": "intermediate",
-   "area": "a5",
    "languages": [
     "hi",
     "en"
@@ -1534,7 +2125,16 @@
     "weekday_eve",
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Dhaka",
+    "city_hi": "ढाका",
+    "state": "Dhaka Division",
+    "country": "Bangladesh",
+    "geo": 1185241,
+    "lat": 23.71,
+    "lon": 90.41
+   }
   },
   {
    "id": "d76",
@@ -1548,13 +2148,21 @@
     "composting"
    ],
    "level": "intermediate",
-   "area": "a2",
    "languages": [
     "en"
    ],
    "available": [
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Kathmandu",
+    "city_hi": "काठमांडू",
+    "state": "Bagmati Province",
+    "country": "Nepal",
+    "geo": 1283240,
+    "lat": 27.7,
+    "lon": 85.32
+   }
   },
   {
    "id": "d77",
@@ -1568,14 +2176,22 @@
     "cycle repair"
    ],
    "level": "expert",
-   "area": "a4",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Colombo",
+    "city_hi": "कोलंबो",
+    "state": "Western Province",
+    "country": "Sri Lanka",
+    "geo": 1248991,
+    "lat": 6.94,
+    "lon": 79.85
+   }
   },
   {
    "id": "d78",
@@ -1588,14 +2204,22 @@
     "phone basics"
    ],
    "level": "expert",
-   "area": "a1",
    "languages": [
     "hi",
     "en"
    ],
    "available": [
     "weekend_morn"
-   ]
+   ],
+   "loc": {
+    "city": "London",
+    "city_hi": "लंडन",
+    "state": "England",
+    "country": "United Kingdom",
+    "geo": 2643743,
+    "lat": 51.51,
+    "lon": -0.13
+   }
   },
   {
    "id": "d79",
@@ -1609,7 +2233,6 @@
     "composting"
    ],
    "level": "beginner",
-   "area": "a3",
    "languages": [
     "hi",
     "en"
@@ -1617,7 +2240,16 @@
    "available": [
     "weekend_morn",
     "weekend_eve"
-   ]
+   ],
+   "loc": {
+    "city": "New York City",
+    "city_hi": "न्यूयॉर्क",
+    "state": "New York",
+    "country": "United States",
+    "geo": 5128581,
+    "lat": 40.71,
+    "lon": -74.01
+   }
   },
   {
    "id": "d80",
@@ -1630,13 +2262,21 @@
     "cycle repair"
    ],
    "level": "beginner",
-   "area": "a5",
    "languages": [
     "hi"
    ],
    "available": [
     "weekday_eve"
-   ]
+   ],
+   "loc": {
+    "city": "Dubai",
+    "city_hi": "दुबई",
+    "state": "Dubai",
+    "country": "United Arab Emirates",
+    "geo": 292223,
+    "lat": 25.08,
+    "lon": 55.31
+   }
   }
  ]
 }

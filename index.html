@@ -10,113 +10,148 @@
   --g9:#123626;--g8:#1a4733;--g7:#1f4d3a;--g6:#2c6b50;--g1:#e6f0ea;--g0:#f1f7f3;
   --bg:#faf6ee;--card:#fff;--ink:#1d2b24;--muted:#5b675f;--line:#e8e1cf;--line2:#d9d1bb;
   --gold:#f2a900;--gold2:#e29d00;--goldsoft:#fff3d1;--goldline:#ecd28a;--goldink:#2b2100;
-  --red:#b3261e;--redbg:#fdecea;--r:16px;--shadow:0 1px 2px rgba(20,40,30,.05),0 10px 28px rgba(31,77,58,.08)
+  --red:#b3261e;--redbg:#fdecea;--r:18px;--shadow:0 1px 2px rgba(20,40,30,.05),0 14px 34px rgba(31,77,58,.10)
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Mangal,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans Devanagari",Mangal,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
 [hidden]{display:none!important}
 
 /* ---- header ---- */
 .site{background:linear-gradient(135deg,var(--g9),var(--g7) 62%,var(--g6));color:#fff}
-.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;padding:14px 0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 0}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand svg{flex:none;width:46px;height:46px}
-.brand h1{margin:0;font-size:1.7rem;line-height:1.1;letter-spacing:.2px}
-.brand small{display:block;color:#bfe0cf;font-size:.8rem;margin-top:2px}
+.brand svg{flex:none;width:42px;height:42px}
+.brand h1{margin:0;font-size:1.5rem;line-height:1.1}
+.brand small{display:block;color:#bfe0cf;font-size:.78rem;margin-top:2px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .seg{display:inline-flex;border:1px solid #7fb39a;border-radius:10px;overflow:hidden}
 .seg button{background:transparent;color:#fff;border:0;padding:7px 16px;font:inherit;font-size:.95rem;cursor:pointer}
 .seg button+button{border-left:1px solid #7fb39a}
 .seg button[aria-pressed=true]{background:var(--gold);color:var(--goldink);font-weight:700}
-.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 13px;font-size:.85rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;white-space:nowrap}
-.dot{width:9px;height:9px;border-radius:50%;background:#9aa;display:inline-block}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 13px;font-size:.82rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;white-space:nowrap;max-width:100%}
+.dot{width:9px;height:9px;border-radius:50%;background:#9aa;display:inline-block;flex:none}
 .dot.on{background:#5be29a;box-shadow:0 0 0 3px rgba(91,226,154,.25)}.dot.off{background:var(--gold)}
-.hero{padding:6px 0 22px}
-.hero p.tag{margin:6px 0 14px;font-size:1.25rem;color:#ffe9b0;max-width:42ch;line-height:1.35}
-.sdg{display:flex;flex-wrap:wrap;gap:8px}
-.sdg span{font-size:.78rem;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:2px 9px;color:#d9efe3}
+.hero{padding:6px 0 70px;text-align:center}
+.hero p{margin:4px auto 0;font-size:1.25rem;color:#ffe9b0;max-width:40ch;line-height:1.35}
+.stage{margin-top:-52px;padding-bottom:10px}
 
-/* ---- progress ---- */
-.prog{display:flex;gap:6px;margin:-14px 0 0;padding:0;list-style:none;position:relative;z-index:2}
-.prog li{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;font-size:.78rem;color:var(--muted);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
-.prog li b{width:24px;height:24px;border-radius:50%;background:#efe9d8;color:#6b624a;display:grid;place-items:center;font-size:.8rem}
-.prog li.done{color:var(--g7)}.prog li.done b{background:var(--g6);color:#fff}
-.prog li.now{border-color:var(--gold);color:var(--ink);font-weight:700}.prog li.now b{background:var(--gold);color:var(--goldink)}
-.prog li.bad{border-color:var(--red);color:var(--red)}.prog li.bad b{background:var(--red);color:#fff}
-.prog span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
-
-/* ---- panels ---- */
-main{padding-bottom:10px}
-.notice{border-radius:12px;padding:10px 14px;margin:16px 0 0;font-size:.9rem;background:var(--goldsoft);border:1px solid var(--goldline);display:flex;gap:10px;align-items:flex-start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:18px 0;box-shadow:var(--shadow)}
-.panel>h2,.ph{margin:0 0 4px;font-size:1.2rem;color:var(--g7);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.num{width:28px;height:28px;border-radius:50%;background:var(--g7);color:#fff;display:inline-grid;place-items:center;font-size:.9rem;flex:none}
-.sub{margin:0 0 14px;color:var(--muted);font-size:.92rem}
-h3{margin:16px 0 6px;font-size:.98rem;color:var(--g8)}
-.cols{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:18px}
-.cols>.panel{margin:18px 0}
-@media(max-width:820px){.cols{grid-template-columns:1fr;gap:0}}
-label{display:block;font-weight:600;font-size:.9rem;margin:0 0 4px}
-.field{margin-bottom:12px}
-select,input[type=text],textarea{width:100%;font:inherit;color:var(--ink);padding:10px 12px;border:2px solid var(--line2);border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
-select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f4d3a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:34px}
-textarea{min-height:104px;resize:vertical}
-select:hover,input[type=text]:hover,textarea:hover{border-color:#bdb396}
-:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
-select:focus,input[type=text]:focus,textarea:focus{border-color:var(--g6);outline:none;box-shadow:0 0 0 4px rgba(44,107,80,.18)}
-.btn{font:inherit;font-weight:700;background:var(--gold);color:var(--goldink);border:0;border-radius:12px;padding:11px 20px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .08s,background .15s,box-shadow .15s;box-shadow:0 2px 0 #c58a00}
+/* ---- onboarding card ---- */
+.notice{border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:.88rem;background:var(--goldsoft);border:1px solid var(--goldline);display:flex;gap:10px;align-items:flex-start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 28px;max-width:720px;margin:0 auto}
+.onb-top{margin-bottom:20px}
+.step-label{font-size:.85rem;font-weight:700;color:var(--g6);letter-spacing:.3px;margin-bottom:8px}
+.progress{height:8px;background:#ece6d3;border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--g6),var(--gold));border-radius:6px;transition:width .35s ease}
+.stepbody{min-height:250px;animation:enter .3s ease}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stepbody h2{margin:0 0 6px;font-size:1.55rem;line-height:1.25;color:var(--g8)}
+.stepbody .sub{margin:0 0 18px;color:var(--muted)}
+.nav{display:flex;gap:10px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.spacer{flex:1}
+.btn{font:inherit;font-weight:700;background:var(--gold);color:var(--goldink);border:0;border-radius:12px;padding:11px 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s,background .15s;box-shadow:0 2px 0 #c58a00}
 .btn:hover{background:var(--gold2)}.btn:active{transform:translateY(1px);box-shadow:none}
-.btn.big{padding:13px 26px;font-size:1.05rem}
-.btn.alt{background:#fff;border:2px solid var(--g7);color:var(--g7);box-shadow:none;padding:9px 16px}
+.btn.big{padding:13px 28px;font-size:1.05rem}
+.btn.alt{background:#fff;border:2px solid var(--g7);color:var(--g7);box-shadow:none;padding:9px 18px}
 .btn.alt:hover{background:var(--g0)}
 .btn.small{padding:6px 12px;font-size:.85rem;box-shadow:none}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.btn.rec{background:#fff;border-color:var(--gold);color:var(--goldink);animation:pulse 1.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,169,0,.6)}100%{box-shadow:0 0 0 12px rgba(242,169,0,0)}}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.linkbtn{font:inherit;background:none;border:0;color:var(--g7);text-decoration:underline;cursor:pointer;padding:8px 10px;font-weight:600}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+
+/* choice cards */
+.choices{display:grid;gap:12px}
+.choice{display:flex;gap:14px;align-items:center;text-align:left;width:100%;font:inherit;background:#fffdf8;border:2px solid var(--line2);border-radius:14px;padding:16px 18px;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s,transform .08s}
+.choice:hover{border-color:var(--g6);background:var(--g0)}
+.choice:active{transform:scale(.995)}
+.choice[aria-pressed=true],.choice[aria-checked=true]{border-color:var(--g7);background:var(--g1);box-shadow:0 0 0 3px rgba(44,107,80,.15)}
+.choice .ico{font-size:1.9rem;flex:none;width:46px;text-align:center}
+.choice b{display:block;font-size:1.05rem}
+.choice span.t{color:var(--muted);font-size:.9rem}
+.choice .tick{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;color:#fff;font-size:.9rem;flex:none}
+.choice[aria-pressed=true] .tick,.choice[aria-checked=true] .tick{background:var(--g7);border-color:var(--g7)}
+.chipgrid{display:flex;flex-wrap:wrap;gap:10px}
+.tag{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;background:#fffdf8;border:2px solid var(--line2);border-radius:999px;padding:9px 16px;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
+.tag:hover{border-color:var(--g6)}
+.tag[aria-pressed=true]{background:var(--g7);border-color:var(--g7);color:#fff}
+
+/* inputs */
+label.lbl{display:block;font-weight:600;font-size:.9rem;margin:0 0 5px}
+input[type=text],textarea,select{width:100%;font:inherit;color:var(--ink);padding:13px 14px;border:2px solid var(--line2);border-radius:12px;background:#fff;transition:border-color .15s,box-shadow .15s}
+input[type=text]{font-size:1.1rem}
+input[type=text]:hover,textarea:hover{border-color:#bdb396}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--g6);outline:none;box-shadow:0 0 0 4px rgba(44,107,80,.18)}
+textarea{min-height:120px;resize:vertical}
+.err{color:var(--red);font-weight:600;font-size:.9rem;margin-top:6px;min-height:1.2em}
+.hint{color:var(--muted);font-size:.85rem}
+
+/* city combobox */
+.combo{position:relative}
+.listbox{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);max-height:320px;overflow:auto;padding:6px;margin:0;list-style:none}
+.listbox li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.listbox li[aria-selected=true],.listbox li:hover{background:var(--g1)}
+.listbox li .pin{flex:none}
+.listbox li b{font-weight:700}.listbox li span{color:var(--muted);font-size:.9rem}
+.listbox .empty{cursor:default;color:var(--muted)}
+.picked{margin-top:12px;display:inline-flex;gap:8px;align-items:center;background:var(--g1);border:1px solid #bcd9c5;border-radius:12px;padding:8px 14px;font-weight:600}
+
+/* photo + voice */
+.drop{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border:2px dashed var(--line2);border-radius:16px;padding:24px 16px;background:#fffdf8;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--g6);background:var(--g0)}
+.drop svg{width:54px;height:54px}
+.drop .row{justify-content:center;margin-top:0}
+.preview{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fffdf8}
+.preview img{width:150px;max-width:100%;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.micwrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0 16px}
+.mic{width:92px;height:92px;border-radius:50%;border:0;background:var(--gold);color:var(--goldink);font-size:2.3rem;cursor:pointer;box-shadow:0 4px 0 #c58a00;transition:transform .08s}
+.mic:hover{background:var(--gold2)}.mic:active{transform:translateY(2px);box-shadow:none}
+.mic.rec{background:#fff;border:3px solid var(--gold);animation:pulse 1.2s infinite}
+.mic:disabled{opacity:.45;cursor:not-allowed}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,169,0,.6)}100%{box-shadow:0 0 0 22px rgba(242,169,0,0)}}
+.status{min-height:1.4em;font-size:.92rem;font-weight:600;color:var(--g7);text-align:center}
+.status.bad{color:var(--red)}
+.nlp-live{margin-top:10px;background:var(--g0);border:1px solid #cfe2d6;border-radius:12px;padding:8px 12px;font-size:.88rem}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+
+/* review */
+.rv{display:grid;gap:0;margin:4px 0}
+.rv>div{display:grid;grid-template-columns:130px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.rv>div:last-child{border:0}
+.rv dt{color:var(--muted);font-weight:600;font-size:.9rem}
+.rv dd{margin:0;word-break:break-word}
+.rv img{max-width:220px;width:100%;border-radius:10px;border:1px solid var(--line);display:block;margin-bottom:8px}
+
+/* generic */
 .muted{color:var(--muted);font-size:.88rem}
 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 11px;font-size:.8rem;font-weight:600;background:var(--g1);color:var(--g7);border:1px solid #c6dccf;max-width:100%}
 .chip.gold{background:var(--gold);color:var(--goldink);border-color:var(--gold)}
 .chip.soft{background:var(--goldsoft);color:#6b4e00;border-color:var(--goldline)}
 .chip.plain{background:#f3efe3;color:#4d4a3d;border-color:var(--line)}
-.chip.btnlike{cursor:pointer;font:inherit;font-weight:600;font-size:.85rem;padding:5px 13px}
-.chip.btnlike:hover{background:#d8e9df}
-.samples{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 
-/* ---- problem input ---- */
-.drop{display:flex;gap:12px;align-items:center;border:2px dashed var(--line2);border-radius:12px;padding:10px 14px;cursor:pointer;background:#fffdf8;transition:border-color .15s,background .15s;margin-bottom:12px}
-.drop:hover,.drop.over{border-color:var(--g6);background:var(--g0)}
-.drop svg{flex:none;width:34px;height:34px}
-.drop b{display:block;font-size:.95rem}
-.drop input{position:absolute;opacity:0;width:1px;height:1px}
-.drop:focus-within{outline:3px solid #1a73e8;outline-offset:2px}
-.thumb{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:12px;background:#fffdf8}
-.thumb img{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-.status{min-height:1.3em;font-size:.9rem;font-weight:600;color:var(--g7)}
-.status.err{color:var(--red)}
-
-/* ---- result ---- */
+/* ---- results ---- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:18px auto;box-shadow:var(--shadow);max-width:1000px}
+.panel>h2,.ph{margin:0 0 4px;font-size:1.2rem;color:var(--g7);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{width:28px;height:28px;border-radius:50%;background:var(--g7);color:#fff;display:inline-grid;place-items:center;font-size:.9rem;flex:none}
+.sub2{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+h3{margin:16px 0 6px;font-size:.98rem;color:var(--g8)}
+.sumbar{max-width:1000px;margin:0 auto 6px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow)}
+.sumbar .who{font-weight:700;margin-right:auto}
 .spin{width:22px;height:22px;border:3px solid #dcd5c0;border-top-color:var(--g6);border-radius:50%;animation:sp .8s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 .loading{display:flex;gap:14px;align-items:center}
-.headline{font-size:1.4rem;font-weight:800;color:var(--ink);margin:6px 0 2px;line-height:1.25}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0;font-size:.95rem}
-.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0}
+.headline{font-size:1.4rem;font-weight:800;margin:6px 0 2px;line-height:1.25}
 .box{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fffdf8;margin:10px 0}
 .box.nlp{background:var(--g0);border-color:#cfe2d6}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .cause{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
 .cause:last-child{border:0}
 .meter{display:inline-flex;gap:3px;flex:none}.meter i{width:16px;height:8px;border-radius:3px;background:#e4ddc8}
 .meter.l1 i:nth-child(-n+1),.meter.l2 i:nth-child(-n+2),.meter.l3 i{background:var(--g6)}
-.ok{background:var(--g1);border:1px solid #bcd9c5;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start}
-.block{background:var(--redbg);border:2px solid var(--red);border-radius:var(--r);padding:16px 20px;color:#5c130e;margin:18px 0}
+.okbox{background:var(--g1);border:1px solid #bcd9c5;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start}
+.block{background:var(--redbg);border:2px solid var(--red);border-radius:var(--r);padding:16px 20px;color:#5c130e;margin:18px auto;max-width:1000px}
 .block h2{margin:0 0 6px;color:var(--red);font-size:1.25rem}
 .block .em{background:var(--red);color:#fff;border-radius:10px;padding:8px 12px;margin-top:10px;font-weight:700}
-
-/* ---- helpers ---- */
 .hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:14px;margin-top:12px}
 .helper{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fffdf8;display:flex;flex-direction:column;gap:8px;position:relative}
 .helper.top{border:2px solid var(--gold);background:#fffaf0}
@@ -130,9 +165,7 @@ select:focus,input[type=text]:focus,textarea:focus{border-color:var(--g6);outlin
 .facts{font-size:.85rem;color:var(--muted);display:grid;gap:2px}
 .facts b{color:var(--ink);font-weight:600}
 .reasons{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:5px}
-
-/* ---- plan ---- */
-.steps{list-style:none;padding:0;margin:12px 0;position:relative}
+.steps{list-style:none;padding:0;margin:12px 0}
 .steps li{display:flex;gap:14px;padding:0 0 16px;position:relative}
 .steps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--line2)}
 .steps .n{width:32px;height:32px;border-radius:50%;background:var(--g7);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
@@ -141,31 +174,22 @@ select:focus,input[type=text]:focus,textarea:focus{border-color:var(--g6);outlin
 .gain{border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
 .gain.me{background:var(--g0);border-color:#cfe2d6}.gain.he{background:var(--goldsoft);border-color:var(--goldline)}
 .gain h4{margin:0 0 4px;font-size:.92rem}
-
-/* ---- chart ---- */
 .callout{background:var(--goldsoft);border:1px solid var(--goldline);border-radius:12px;padding:10px 14px;font-weight:700;margin:4px 0 12px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin-bottom:6px}
-.legend i,.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .crow{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ead9}
-.crow:last-child{border:0}
-.crow .nm{font-weight:600;font-size:.92rem}
-.bl{display:flex;align-items:center;gap:8px;font-size:.8rem;margin:2px 0}.bl+.bl{margin-top:3px}
-.cbar{height:12px;border-radius:4px;min-width:3px;transition:width .5s}
-.cbar.o{background:var(--g6)}.cbar.n{background:var(--gold)}
-@media(max-width:520px){.crow{grid-template-columns:1fr;gap:2px}}
-
-/* ---- join ---- */
-details.panel>summary{cursor:pointer;list-style:none;font-size:1.2rem;font-weight:700;color:var(--g7);display:flex;align-items:center;gap:10px}
-details.panel>summary::-webkit-details-marker{display:none}
-details.panel>summary::after{content:"＋";margin-left:auto;font-size:1.3rem;color:var(--g6)}
-details.panel[open]>summary::after{content:"－"}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.chk{display:flex;flex-wrap:wrap;gap:6px 8px}
-.chk label{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:500;background:#f6f2e6;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
-.chk input{accent-color:var(--g7)}
-.msg{margin-top:10px;font-weight:600}
-footer{padding:26px 16px 40px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line);margin-top:20px}
-@media(max-width:520px){.brand h1{font-size:1.4rem}.hero p.tag{font-size:1.05rem}.panel{padding:14px 14px}.prog li{font-size:.68rem;padding:6px 2px}.cause{flex-wrap:wrap;gap:4px 12px}.btn.big{width:100%;justify-content:center}}
+.crow:last-child{border:0}.crow .nm{font-weight:600;font-size:.92rem}
+.bl{display:flex;align-items:center;gap:8px;font-size:.8rem;margin:2px 0}
+.cbar{height:12px;border-radius:4px;min-width:3px;transition:width .5s}.cbar.o{background:var(--g6)}.cbar.n{background:var(--gold)}
+.done-hero{text-align:center;padding:6px 0 4px}
+.done-hero .big{font-size:3rem}
+footer{padding:26px 16px 40px;color:var(--muted);font-size:.85rem;text-align:center;margin-top:20px}
+footer a{color:var(--g7)}
+@media(max-width:600px){
+  .card{padding:20px 16px;border-radius:16px}.stepbody h2{font-size:1.3rem}.brand h1{font-size:1.3rem}.hero p{font-size:1.05rem}
+  .nav .btn.big{padding:12px 20px}.rv>div{grid-template-columns:1fr auto}.rv dt{grid-column:1/-1}
+  .crow{grid-template-columns:1fr;gap:2px}.panel{padding:16px 14px}.cause{flex-wrap:wrap;gap:4px 12px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -179,215 +203,185 @@ footer{padding:26px 16px 40px;color:var(--muted);font-size:.85rem;text-align:cen
     <div class="tools">
       <div class="seg" role="group" aria-label="Language / भाषा"><button type="button" id="btn-en" aria-pressed="true">English</button><button type="button" id="btn-hi" aria-pressed="false">हिन्दी</button></div>
       <span class="pill" id="ai-chip" role="status"><i class="dot" id="ai-dot"></i><span id="ai-text"></span></span>
-      <span class="pill"><span data-i="counter"></span>: <b id="counter">0</b></span>
     </div>
   </div>
-  <div class="hero">
-    <p class="tag" data-i="tagline"></p>
-    <div class="sdg"><span data-i="sdg12"></span><span data-i="sdg17"></span><span data-i="free_tag"></span></div>
-  </div>
+  <div class="hero"><p data-i="tagline"></p></div>
 </div></header>
 
-<main class="wrap">
-  <ol class="prog" id="prog" aria-label="Progress"></ol>
-  <div class="notice" id="privacy"><span aria-hidden="true">🔒</span><span data-i="privacy"></span></div>
+<main class="wrap stage">
   <div class="notice" id="static-note" hidden><span aria-hidden="true">ℹ️</span><span data-i="static_note"></span></div>
 
-  <div class="cols">
-    <section class="panel" id="s1">
-      <h2><span class="num">1</span><span data-i="s1"></span></h2>
-      <p class="sub" data-i="s1_sub"></p>
-      <div class="field"><label for="teach" data-i="teach"></label><select id="teach"></select></div>
-      <div class="field"><label for="area" data-i="area"></label><select id="area"></select></div>
-      <div class="field"><label for="free" data-i="free"></label><select id="free"></select></div>
-    </section>
-
-    <section class="panel" id="s2">
-      <h2><span class="num">2</span><span data-i="s2"></span></h2>
-      <p class="sub" data-i="s2_sub"></p>
-      <label class="drop" id="drop" for="photo">
-        <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="9" width="30" height="21" rx="4" fill="#e6f0ea" stroke="#1f4d3a" stroke-width="2"/><circle cx="18" cy="19.5" r="5.5" fill="#fff" stroke="#1f4d3a" stroke-width="2"/><path d="M12 9l2-4h8l2 4" fill="none" stroke="#1f4d3a" stroke-width="2"/></svg>
-        <span><b data-i="photo_add"></b><span class="muted" data-i="photo_hint"></span></span>
-        <input type="file" id="photo" accept="image/*">
-      </label>
-      <div class="thumb" id="thumb" hidden><img id="thumb-img" alt="" data-alt="photo_alt"><div><div class="status" id="thumb-info"></div><button type="button" class="btn alt small" id="photo-remove"></button></div></div>
-      <label for="problem" data-i="transcript"></label>
-      <textarea id="problem" maxlength="600" data-ph="placeholder"></textarea>
-      <div class="muted" data-i="samples_label" style="margin-top:8px"></div>
-      <div class="samples" id="samples"></div>
-      <div class="row" style="margin-top:0">
-        <button type="button" class="btn alt" id="mic"></button>
-        <button type="button" class="btn big" id="analyze"></button>
-      </div>
-      <div class="status" id="voice-status" role="status" aria-live="polite" style="margin-top:8px"></div>
-      <p class="muted" style="margin:4px 0 0" data-i="hinglish"></p>
-    </section>
-  </div>
-
-  <div id="result" aria-live="polite"></div>
-  <div id="pros"></div>
-  <div id="helpers"></div>
-  <div id="plan"></div>
-
-  <section class="panel" id="chart-card">
-    <h2><span class="num" aria-hidden="true">📊</span><span data-i="chart_title"></span></h2>
-    <p class="sub" id="chart-sub"></p>
-    <div class="callout" id="gap"></div>
-    <div class="legend"><span class="lg"><i style="background:var(--g6)"></i><span data-i="legend_off"></span></span><span class="lg"><i style="background:var(--gold)"></i><span data-i="legend_need"></span></span></div>
-    <div id="chart"></div>
+  <section class="card" id="wizard" aria-labelledby="step-title">
+    <div class="onb-top"><div class="step-label" id="step-label"></div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress"><i id="bar-fill"></i></div></div>
+    <div class="stepbody" id="step"></div>
+    <div class="nav"><button type="button" class="btn alt" id="btn-back"></button><span class="spacer"></span><button type="button" class="linkbtn" id="btn-skip"></button><button type="button" class="btn big" id="btn-next"></button></div>
   </section>
 
-  <details class="panel" id="join-card">
-    <summary><span class="num" aria-hidden="true">＋</span><span data-i="join_title"></span></summary>
-    <p class="sub" style="margin-top:8px" data-i="join_note"></p>
-    <form id="join" autocomplete="off">
-      <div class="grid3">
-        <div class="field"><label for="j-name" data-i="j_name"></label><input type="text" id="j-name" maxlength="30" required></div>
-        <div class="field"><label for="j-level" data-i="j_level"></label><select id="j-level"></select></div>
-        <div class="field"><label for="j-area" data-i="area"></label><select id="j-area"></select></div>
-      </div>
-      <h3 data-i="j_offers"></h3><div class="chk" id="j-offers"></div>
-      <h3 data-i="j_needs"></h3><div class="chk" id="j-needs"></div>
-      <h3 data-i="j_langs"></h3><div class="chk" id="j-langs"></div>
-      <h3 data-i="j_slots"></h3><div class="chk" id="j-slots"></div>
-      <div class="row"><button class="btn" type="submit" data-i="j_submit"></button></div>
-      <div class="msg" id="join-msg" role="status"></div>
-    </form>
-  </details>
+  <div id="results" hidden>
+    <div class="sumbar" id="sumbar"></div>
+    <div id="result" aria-live="polite"></div>
+    <div id="pros"></div>
+    <div id="helpers"></div>
+    <div id="plan"></div>
+  </div>
+  <div id="done" hidden></div>
+  <section class="panel" id="chart-card" hidden>
+    <h2><span class="num" aria-hidden="true">📊</span><span data-i="chart_title"></span></h2>
+    <p class="sub2" id="chart-sub"></p>
+    <div class="callout" id="gap"></div>
+    <div class="legend"><span><i style="background:var(--g6)"></i><span data-i="legend_off"></span></span><span><i style="background:var(--gold)"></i><span data-i="legend_need"></span></span></div>
+    <div id="chart"></div>
+  </section>
 </main>
-<footer data-i="footer"></footer>
+<footer><div data-i="footer"></div><div style="margin-top:6px"><span data-i="city_attr"></span> · <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">geonames.org</a></div></footer>
 
 <script>
 "use strict";
 const SKILLS=["tailoring","carpentry","cycle repair","phone basics","composting","gardening","plumbing","electrical"];
-const AREAS=["a1","a2","a3","a4","a5"], SLOTS=["weekday_eve","weekend_morn","weekend_eve"], LEVELS=["beginner","intermediate","expert"], LANGS=["hi","en"];
+const OFFER_SKILLS=SKILLS.filter(s=>s!=="electrical");
+const SLOTS=["weekday_eve","weekend_morn","weekend_eve"], LANGS=["hi","en"];
+const SKILL_ICON={"tailoring":"🧵","carpentry":"🪚","cycle repair":"🚲","phone basics":"📱","composting":"🌱","gardening":"🪴","plumbing":"🚰","electrical":"⚡"};
+const SLOT_ICON={weekday_eve:"🌆",weekend_morn:"🌅",weekend_eve:"🌙"};
 
 /*I18N-START*/
 const T={
 en:{
 title:"HunarSetu",subtitle:"Repair together · Learn together",tagline:"Before you throw it away, find the hands that can help you save it.",
-sdg12:"SDG 12 · Responsible consumption",sdg17:"SDG 17 · Partnerships",free_tag:"Free · Hindi & English",
-counter:"Repairs reported",ai_on:"AI ready",ai_off:"AI off: keyword mode",ai_static:"Demo mode: no AI",
-privacy:"Please do not enter personal details (real names, phone numbers, addresses). Your text and photo are sent to an AI service (OpenRouter or Google Gemini, depending on how this app is set up) to be analysed. If the AI is unavailable, simple keyword rules are used and clearly labelled “not AI”. All demo profiles are made up.",
-static_note:"Static demo mode: no server was found, so everything runs inside your browser. No AI is used (answers come from keyword rules and a template plan, labelled “not AI”), photos are not analysed, and nothing you type is sent anywhere. Joined profiles and the counter reset when you reload.",
-p1:"Describe",p2:"AI analysis",p3:"Safety",p4:"Helpers",p5:"Plan",
-s1:"About you",s1_sub:"Used to find the best match for you.",teach:"A skill I can teach",area:"My area",free:"My free time",none:"Nothing in particular",
-s2:"What is broken?",s2_sub:"Describe it by typing or speaking (needed). Adding a photo is optional but helps the AI.",
-photo_add:"Add a photo (optional)",photo_hint:"Choose a picture of the broken item from your device.",photo_remove:"Remove photo",photo_alt:"Your selected photo",
+ai_on:"AI ready",ai_off:"AI off: keyword mode",ai_static:"Demo mode: no AI",
+static_note:"Static demo mode: no server was found, so everything runs inside your browser. No AI is used (answers come from keyword rules and a template plan, labelled “not AI”), photos are not analysed, and nothing you type is sent anywhere. Joined profiles and counters reset when you reload.",
+step_of:(i,n)=>`Step ${i} of ${n}`,back:"← Back",next:"Continue →",skip:"Skip",
+q_role:"What brings you to HunarSetu?",role_sub:"Choose what fits you best. You can always start again.",
+role_offer:"I want to help people",role_offer_sub:"Share my skills with neighbours who need a hand.",
+role_seek:"I need help with a problem",role_seek_sub:"Find someone nearby who can help me fix or save something.",
+q_offers_seek:"Can you help someone in return? (optional)",offers_seek_sub:"Pick any work you can help with. It makes it easier to find a swap partner. You can skip this.",
+q_offers_offer:"What work can you help with?",offers_offer_sub:"Choose everything that applies. People who need this help will find you.",offers_need:"Please choose at least one kind of work.",
+q_name:"What should we call you?",name_sub:"A first name or nickname is enough. Please do not write your full name, phone number or address.",name_ph:"e.g. Asha",name_err:"Please enter 2 to 30 characters, without a phone number or email.",
+q_free:"When are you free?",free_sub:"Choose every time that suits you.",free_need:"Please choose at least one time.",
+q_city:"Which city do you live in?",city_sub:"Start typing and pick your city from the list. Cities only, not localities.",city_ph:"e.g. Patna",city_pick:"Please pick your city from the list.",city_loading:"Loading the world city list…",city_none:"No city found. Try another spelling.",city_fail:"The city list could not be loaded. Please reload the page.",
+q_photo:"Show us the problem (optional)",photo_sub:"Upload a photo of the broken item, a place or any issue, such as an appliance, a failed engine, polluted land or water. Our AI will look at it.",
+photo_add:"📷 Choose a photo",photo_camera:"📸 Take a photo",photo_drop:"or drag a photo here",skip_photo:"Skip this step",photo_remove:"Remove photo",photo_alt:"Your selected photo",
 photo_ready:(kb)=>`Photo ready · ${kb} KB`,photo_bad:"This file is not a usable picture. Please choose a JPG, PNG or WEBP photo.",photo_big:"This photo is too large. Please choose a smaller one.",photo_static:"Photo added, but demo mode cannot analyse photos.",
-transcript:"Type or speak the problem. What we heard appears here and you can edit it:",
-placeholder:"e.g. The zip of my bag is stuck / मेरा बैग फट गया है",samples_label:"Try an example:",
-hinglish:"You can write or speak in Hindi, English or Hinglish (mixed).",
-mic:"🎤 Speak",mic_stop:"■ Stop",analyze:"Analyse the problem",analysing:"Analysing…",
-v_listening:"Listening… speak now.",v_na:"Voice input is not available in this browser. Please type the problem instead (Chrome works best).",v_err:"Voice did not work. You can type instead.",v_empty:"Please type or speak the problem first. A photo alone is not enough.",
+q_say:"Tell us what is wrong",say_sub:"Press the microphone and describe the problem in Hindi or English, or type it below.",
+mic_start:"Tap the microphone to speak",mic_stop:"Tap to stop",v_listening:"Listening… speak now.",v_na:"Voice input is not available in this browser. Please type the problem instead (Chrome works best).",v_err:"Voice did not work. You can type instead.",v_denied:"Microphone access was blocked. Allow it in the browser, or type instead.",
+heard_label:"What the AI heard (fix any mistakes here):",heard_ph:"Your words will appear here. You can also just type.",
+say_need:"Please speak or type what is wrong.",say_need_static:"Please speak or type what is wrong (demo mode cannot read photos).",
+nlp_live:"Language and keyword check (on this device, no AI)",nlp_lang:"Language noticed",nlp_words:"Key words noticed",nlp_none:"no known repair words yet",
+lang_hi:"Hindi",lang_en:"English",lang_hinglish:"Hinglish",
+q_review:"Check your details",review_sub:"Make sure everything is right, then search.",rv_name:"Name",rv_city:"City",rv_free:"Free time",rv_offers:"Can help with",rv_problem:"Help needed",rv_edit:"Edit",rv_none:"Nothing",rv_photo_only:"(photo only, no description)",
+btn_search:"🔍 Search for help",btn_join:"🤝 Join as a helper",
+free_weekday_eve:"Weekday evenings",free_weekend_morn:"Weekend mornings",free_weekend_eve:"Weekend evenings",
+sum_you:"You",edit_details:"✏ Edit my details",new_search:"↺ Start over",
 load_an:"The AI is reading your description…",load_an_photo:"The AI is looking at your photo and reading your description…",load_plan:"The AI is writing your joint plan…",
 s3:"What we understood",item:"Item",problem:"Problem",skill:"Skill needed",causes:"Likely causes",followup:"A question that may help",answer:"Your answer (optional)",risk:"AI risk check",
-photo_seen:"Seen in your photo",
-risk_none:"No serious risk seen",risk_low:"Low risk (ordinary hand-tool repair)",
+photo_seen:"Seen in your photo",risk_none:"No serious risk seen",risk_low:"Low risk (ordinary hand-tool repair)",
 conf_low:"low confidence",conf_medium:"medium confidence",conf_high:"high confidence",
 src_ai:"Written by AI",src_ai_cached:"AI answer saved from earlier",src_rules:"Not AI: keyword rules",
 note_no_key:"No API key is set, so the AI was not used.",note_fail:"The AI did not answer in time or gave an unusable answer, so keyword rules were used.",note_static:"Demo mode: no AI is used here.",
-photo_not:"Your photo could not be analysed this time.",stale:"This text was written in the language you used earlier. Press “Analyse” again to get it in this language.",retry_ai:"↻ Try AI again",
-nlp_title:"Language and keyword check (runs on this computer, no AI)",nlp_lang:"Language noticed",nlp_words:"Key words noticed",nlp_none:"no known repair words",
-lang_hi:"Hindi",lang_en:"English",lang_hinglish:"Hinglish",
-nlp_agree:"The AI and the keyword check agree on the skill.",nlp_filled:"The AI was unsure, so the keyword check chose the skill.",
+photo_not:"Your photo could not be analysed this time.",retry_ai:"↻ Try AI again",stale:"This text was written in the language you used earlier. Press “Try AI again” to get it in this language.",
+nlp_agree:"The AI and the keyword check agree on the skill.",nlp_filled:"The AI was unsure, so the keyword check chose the skill.",nlp_title:"Language and keyword check (runs on this computer, no AI)",
 unknown_skill:"unknown",s4:"Safety check",safe:"Safety check passed: this looks like an ordinary hand-tool repair. Stop and ask a qualified repairer if anything feels unsafe.",
 blocked_title:"Not safe to repair yourself",blocked_advice:"Please do not try to repair this yourself. Contact a qualified professional (listed below). No DIY steps or peer helpers are shown for this item.",
-pros_title:"Qualified professionals who can help",pros_sub:(n)=>`Matched from ${n} professionals by trade, area, language and time.`,pros_note:"These are demo listings. In real life, check the person's ID and licence, ask for a written quote, and never share personal details here.",pros_loading:"Finding professionals…",pros_none:"No professional is listed for this yet. Please ask a licensed technician in your area.",pr_trade:"Right trade for this problem",pr_area:"Same area",pr_language:"Speaks your language",pr_time:"Free at your time",pr_experience:"10+ years of experience",yrs:(n)=>`${n} years of experience`,pro_badge:"professional",
 emergency:"Fire or gas leak: move away from it and call 112 now.",
 c_electric:"Mains electricity (wiring, fans, lights, switches, chargers, appliances) can cause shock or fire.",
 c_gas:"Gas and cylinders can leak, explode or burn.",c_battery:"Damaged or swollen batteries can overheat and catch fire.",
 c_heat:"Overheating can lead to fire or burns.",c_fire:"Fire, smoke or burning is dangerous.",c_pressure:"Pressure cookers and pressure vessels can burst.",
 c_injury:"The AI flagged a risk of serious injury.",c_ai_text:"The analysis mentioned something unsafe (such as mains power, gas or batteries).",
+pros_title:"Qualified professionals who can help",pros_sub:(n)=>`Matched from ${n} professionals by trade, city, language and time.`,pros_note:"These are demo listings. In real life, check the person's ID and licence, ask for a written quote, and never share personal details here.",pros_loading:"Finding professionals…",pros_none:"No professional is listed for this yet. Please ask a licensed technician in your area.",
+pr_trade:"Right trade for this problem",pr_city:"Same city",pr_state:"Same state",pr_language:"Speaks your language",pr_time:"Free at your time",pr_experience:"10+ years of experience",yrs:(n)=>`${n} years of experience`,
 s5:"Your top 3 helpers",helpers_sub:(n,k,s)=>`Matched from ${n} profiles. ${k} of them offer ${s}.`,choose_skill:"We could not tell which skill is needed. Please choose one:",find:"Find helpers",
-no_match:"No one in the list offers this skill yet. Try joining below as a helper, or ask a local repairer.",
+no_match:"No one in the list offers this skill yet. Please ask a local repairer.",
 score:"Match score",two_way:"Two-way swap",one_way:"One-way help",best:"BEST MATCH",why:"Why this match",
-r_skill:"Offers the skill you need",r_needs_mine:"Needs what you can teach",r_area:"Same area",r_language:"Shares your language",r_time:"Same free time",
-offers:"Offers",needs:"Needs",level:"Level",langs:"Languages",avail:"Available",
+r_skill:"Offers the skill you need",rn_skill:"Needs the work you offer",r_needs_mine:"Needs what you can offer",r_city:"Same city",r_state:"Same state",r_language:"Shares your language",r_time:"Free at your time",
+offers:"Offers",needs:"Needs",langs:"Languages",avail:"Available",km:(n)=>`≈ ${n} km away`,same_city_txt:"in your city",
 make_plan:"Make a joint plan",planning:"Writing the plan…",new_badge:"joined this session",
 s6:"Joint plan",who_me:"You",who_helper:"Helper",who_both:"Both",gain_me:"What you gain",gain_helper:"What your helper gains",
 repaired:"✔ We repaired it!",repaired_thanks:"Thank you! Counted.",plan_with:"with",
-lvl_beginner:"Beginner",lvl_intermediate:"Intermediate",lvl_expert:"Experienced",
-l_hi:"Hindi",l_en:"English",
+lvl_beginner:"Beginner",lvl_intermediate:"Intermediate",lvl_expert:"Experienced",l_hi:"Hindi",l_en:"English",
+done_title:(n)=>`Welcome, ${n}!`,done_sub:"You are now listed as a helper for this session.",needy_title:"People who need your help",needy_sub:(n)=>`${n} people in the demo list need work you offer. Here are the best matches.`,needy_none:"No one in the demo list needs this yet.",wants:"Needs",
 chart_title:"Skill gap: offering vs needing",chart_sub:(n)=>`Built from all ${n} profiles in this session.`,legend_off:"People offering",legend_need:"People needing",
 gap_none:"Right now, offers cover all needs in this list.",
 gap:(s,n,o)=>`Biggest gap: ${s}. ${n} ${n==1?"person needs":"people need"} it but only ${o} offer${o==1?"s":""} it.`,
-join_title:"Join as a helper (this session only)",join_note:"Adds a profile to this running session only. Use a first name or nickname; no phone numbers, addresses or other personal details.",
-j_name:"Name or nickname",j_level:"My level",j_offers:"Skills I offer (at least one)",j_needs:"Skills I need",j_langs:"Languages I speak",j_slots:"When I am free",
-j_submit:"Add my profile",j_ok:"Added! You now appear first among equal matches.",j_err:"Please check the form: a short name without numbers or contact details, and at least one skill, language and time.",
-footer:"HunarSetu is a demo. Always stop if a repair feels unsafe. Demo profiles are made up. SDG 12 (responsible consumption) · SDG 17 (partnerships).",
-demo:"(demo)",err_net:"Something went wrong talking to the server. Please try again.",err_slow:"The AI is taking too long. Please try again.",
-ex1:"My bag zip is stuck",ex2:"My cycle tyre has a puncture",ex3:"The kitchen tap keeps dripping",ex4:"My plant leaves are turning yellow",ex5:"Phone screen is very slow",ex6:"meri kursi ka pair dheela ho gaya hai"
+footer:"HunarSetu is a demo. Always stop if a repair feels unsafe. Demo profiles are made up. Your text, voice transcript and photo go to an AI service (OpenRouter or Google Gemini, depending on set-up); please share no personal details. SDG 12 · SDG 17.",
+city_attr:"City data: GeoNames (CC BY 4.0)",err_net:"Something went wrong talking to the server. Please try again.",err_slow:"The AI is taking too long. Please try again.",
+join_err:"Could not join. Please check your details and try again."
 },
 hi:{
 title:"हुनरसेतु",subtitle:"साथ मिलकर मरम्मत · साथ मिलकर सीखना",tagline:"फेंकने से पहले, उन हाथों को ढूँढिए जो इसे बचाने में आपकी मदद कर सकें।",
-sdg12:"SDG 12 · ज़िम्मेदार उपभोग",sdg17:"SDG 17 · साझेदारी",free_tag:"मुफ़्त · हिंदी और अंग्रेज़ी",
-counter:"दर्ज मरम्मतें",ai_on:"AI तैयार",ai_off:"AI बंद: कीवर्ड मोड",ai_static:"डेमो मोड: AI नहीं",
-privacy:"कृपया निजी जानकारी (असली नाम, फोन नंबर, पता) न लिखें। आपका लिखा या बोला हुआ और फोटो विश्लेषण के लिए एक AI सेवा (OpenRouter या Google Gemini, ऐप की सेटिंग के अनुसार) को भेजे जाते हैं। AI न चले तो साधारण कीवर्ड नियम चलते हैं और उन पर साफ़ लिखा होता है “AI नहीं”। सभी डेमो प्रोफ़ाइल काल्पनिक हैं।",
+ai_on:"AI तैयार",ai_off:"AI बंद: कीवर्ड मोड",ai_static:"डेमो मोड: AI नहीं",
 static_note:"स्थिर डेमो मोड: कोई सर्वर नहीं मिला, इसलिए सब कुछ आपके ब्राउज़र में चलता है। यहाँ AI इस्तेमाल नहीं होता (जवाब कीवर्ड नियमों और तैयार योजना से आते हैं, जिन पर “AI नहीं” लिखा है), फोटो का विश्लेषण नहीं होता और आप जो लिखते हैं वह कहीं नहीं भेजा जाता। पेज दोबारा खोलने पर जुड़ी प्रोफ़ाइलें और गिनती मिट जाती हैं।",
-p1:"बताइए",p2:"AI विश्लेषण",p3:"सुरक्षा",p4:"मददगार",p5:"योजना",
-s1:"आपके बारे में",s1_sub:"आपके लिए सबसे अच्छा मेल ढूँढने में काम आता है।",teach:"एक हुनर जो मैं सिखा सकता/सकती हूँ",area:"मेरा इलाका",free:"मेरा खाली समय",none:"कुछ खास नहीं",
-s2:"क्या टूटा है?",s2_sub:"टाइप करके या बोलकर बताइए (ज़रूरी)। फोटो जोड़ना वैकल्पिक है, पर AI की मदद करता है।",
-photo_add:"फोटो जोड़िए (वैकल्पिक)",photo_hint:"अपने डिवाइस से टूटी चीज़ की तस्वीर चुनिए।",photo_remove:"फोटो हटाइए",photo_alt:"आपकी चुनी हुई फोटो",
+step_of:(i,n)=>`कदम ${i} / ${n}`,back:"← पीछे",next:"आगे →",skip:"छोड़िए",
+q_role:"आप हुनरसेतु में किसलिए आए हैं?",role_sub:"जो आपके लिए सही लगे वह चुनिए। आप दोबारा शुरू भी कर सकते हैं।",
+role_offer:"मैं लोगों की मदद करना चाहता/चाहती हूँ",role_offer_sub:"जिन पड़ोसियों को सहारा चाहिए, उनके साथ अपना हुनर बाँटना चाहता/चाहती हूँ।",
+role_seek:"मुझे एक समस्या में मदद चाहिए",role_seek_sub:"मेरे पास कोई ऐसा ढूँढिए जो कुछ ठीक करने या बचाने में मदद कर सके।",
+q_offers_seek:"क्या आप बदले में किसी की मदद कर सकते हैं? (वैकल्पिक)",offers_seek_sub:"जिस काम में आप मदद कर सकते हैं वह चुनिए। इससे अदला-बदली का साथी ढूँढना आसान होता है। आप इसे छोड़ भी सकते हैं।",
+q_offers_offer:"आप किस काम में मदद कर सकते हैं?",offers_offer_sub:"जो-जो लागू हो सब चुनिए। जिन्हें यह मदद चाहिए वे आपको ढूँढ लेंगे।",offers_need:"कृपया कम से कम एक तरह का काम चुनिए।",
+q_name:"हम आपको क्या कहकर बुलाएँ?",name_sub:"पहला नाम या उपनाम काफ़ी है। कृपया पूरा नाम, फोन नंबर या पता न लिखें।",name_ph:"जैसे: आशा",name_err:"कृपया 2 से 30 अक्षर लिखिए, फोन नंबर या ईमेल के बिना।",
+q_free:"आप कब खाली रहते हैं?",free_sub:"जो-जो समय आपको ठीक लगें वे सब चुनिए।",free_need:"कृपया कम से कम एक समय चुनिए।",
+q_city:"आप किस शहर में रहते हैं?",city_sub:"टाइप करना शुरू कीजिए और सूची में से अपना शहर चुनिए। सिर्फ़ शहर, मोहल्ला नहीं।",city_ph:"जैसे: पटना",city_pick:"कृपया सूची में से अपना शहर चुनिए।",city_loading:"दुनिया के शहरों की सूची लोड हो रही है…",city_none:"कोई शहर नहीं मिला। दूसरी वर्तनी आज़माइए।",city_fail:"शहरों की सूची लोड नहीं हो सकी। कृपया पेज दोबारा खोलिए।",
+q_photo:"हमें समस्या दिखाइए (वैकल्पिक)",photo_sub:"टूटी चीज़, किसी जगह या किसी भी समस्या की फोटो डालिए, जैसे कोई उपकरण, खराब इंजन, प्रदूषित ज़मीन या पानी। हमारा AI उसे देखेगा।",
+photo_add:"📷 फोटो चुनिए",photo_camera:"📸 फोटो खींचिए",photo_drop:"या फोटो यहाँ खींचकर छोड़िए",skip_photo:"यह कदम छोड़िए",photo_remove:"फोटो हटाइए",photo_alt:"आपकी चुनी हुई फोटो",
 photo_ready:(kb)=>`फोटो तैयार · ${kb} KB`,photo_bad:"यह फ़ाइल काम की तस्वीर नहीं है। कृपया JPG, PNG या WEBP फोटो चुनिए।",photo_big:"यह फोटो बहुत बड़ी है। कृपया छोटी फोटो चुनिए।",photo_static:"फोटो जुड़ गई, पर डेमो मोड फोटो का विश्लेषण नहीं कर सकता।",
-transcript:"समस्या लिखिए या बोलिए। जो हमने सुना वह यहाँ दिखेगा और आप उसे बदल सकते हैं:",
-placeholder:"जैसे: मेरा बैग फट गया है / my bag zip is stuck",samples_label:"एक उदाहरण आज़माइए:",
-hinglish:"आप हिंदी, अंग्रेज़ी या हिंग्लिश (मिली-जुली) में लिख या बोल सकते हैं।",
-mic:"🎤 बोलिए",mic_stop:"■ रोकिए",analyze:"समस्या समझिए",analysing:"समझ रहे हैं…",
-v_listening:"सुन रहे हैं… अब बोलिए।",v_na:"इस ब्राउज़र में आवाज़ से लिखना उपलब्ध नहीं है। कृपया समस्या टाइप कीजिए (Chrome सबसे अच्छा है)।",v_err:"आवाज़ काम नहीं की। आप टाइप कर सकते हैं।",v_empty:"पहले समस्या टाइप करके या बोलकर बताइए। सिर्फ़ फोटो काफ़ी नहीं है।",
+q_say:"बताइए क्या खराब है",say_sub:"माइक्रोफ़ोन दबाइए और हिंदी या अंग्रेज़ी में समस्या बताइए, या नीचे टाइप कीजिए।",
+mic_start:"बोलने के लिए माइक्रोफ़ोन दबाइए",mic_stop:"रोकने के लिए दबाइए",v_listening:"सुन रहे हैं… अब बोलिए।",v_na:"इस ब्राउज़र में आवाज़ से लिखना उपलब्ध नहीं है। कृपया समस्या टाइप कीजिए (Chrome सबसे अच्छा है)।",v_err:"आवाज़ काम नहीं की। आप टाइप कर सकते हैं।",v_denied:"माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र में अनुमति दीजिए, या टाइप कीजिए।",
+heard_label:"AI ने जो सुना (गलती हो तो यहीं ठीक कीजिए):",heard_ph:"आपके शब्द यहाँ दिखेंगे। आप सीधे टाइप भी कर सकते हैं।",
+say_need:"कृपया बोलकर या टाइप करके बताइए कि क्या खराब है।",say_need_static:"कृपया बोलकर या टाइप करके बताइए कि क्या खराब है (डेमो मोड फोटो नहीं पढ़ सकता)।",
+nlp_live:"भाषा और कीवर्ड जाँच (इसी डिवाइस पर, AI नहीं)",nlp_lang:"पहचानी गई भाषा",nlp_words:"पहचाने गए मुख्य शब्द",nlp_none:"अभी कोई जाना-पहचाना मरम्मत शब्द नहीं",
+lang_hi:"हिंदी",lang_en:"अंग्रेज़ी",lang_hinglish:"हिंग्लिश",
+q_review:"अपना विवरण जाँचिए",review_sub:"देख लीजिए कि सब सही है, फिर खोजिए।",rv_name:"नाम",rv_city:"शहर",rv_free:"खाली समय",rv_offers:"इनमें मदद कर सकते हैं",rv_problem:"ज़रूरी मदद",rv_edit:"बदलिए",rv_none:"कुछ नहीं",rv_photo_only:"(सिर्फ़ फोटो, कोई विवरण नहीं)",
+btn_search:"🔍 मदद खोजिए",btn_join:"🤝 मददगार के रूप में जुड़िए",
+free_weekday_eve:"सप्ताह के दिनों की शाम",free_weekend_morn:"सप्ताहांत की सुबह",free_weekend_eve:"सप्ताहांत की शाम",
+sum_you:"आप",edit_details:"✏ मेरा विवरण बदलिए",new_search:"↺ फिर से शुरू कीजिए",
 load_an:"AI आपका विवरण पढ़ रहा है…",load_an_photo:"AI आपकी फोटो देख रहा है और विवरण पढ़ रहा है…",load_plan:"AI आपकी साझा योजना लिख रहा है…",
 s3:"हमने क्या समझा",item:"चीज़",problem:"समस्या",skill:"ज़रूरी हुनर",causes:"संभावित कारण",followup:"एक सवाल जो मदद कर सकता है",answer:"आपका जवाब (वैकल्पिक)",risk:"AI जोखिम जाँच",
-photo_seen:"आपकी फोटो में दिखा",
-risk_none:"कोई गंभीर जोखिम नहीं दिखा",risk_low:"कम जोखिम (साधारण हाथ के औज़ारों की मरम्मत)",
+photo_seen:"आपकी फोटो में दिखा",risk_none:"कोई गंभीर जोखिम नहीं दिखा",risk_low:"कम जोखिम (साधारण हाथ के औज़ारों की मरम्मत)",
 conf_low:"कम भरोसा",conf_medium:"मध्यम भरोसा",conf_high:"ज़्यादा भरोसा",
 src_ai:"AI ने लिखा",src_ai_cached:"पहले का सहेजा AI जवाब",src_rules:"AI नहीं: कीवर्ड नियम",
 note_no_key:"API कुंजी सेट नहीं है, इसलिए AI इस्तेमाल नहीं हुआ।",note_fail:"AI ने समय पर जवाब नहीं दिया या जवाब काम का नहीं था, इसलिए कीवर्ड नियम चले।",note_static:"डेमो मोड: यहाँ AI इस्तेमाल नहीं होता।",
-photo_not:"इस बार आपकी फोटो का विश्लेषण नहीं हो सका।",stale:"यह पाठ आपकी पिछली भाषा में लिखा गया था। इस भाषा में पाने के लिए फिर से “समझिए” दबाइए।",retry_ai:"↻ AI से फिर कोशिश कीजिए",
-nlp_title:"भाषा और कीवर्ड जाँच (इसी कंप्यूटर पर चलती है, AI नहीं)",nlp_lang:"पहचानी गई भाषा",nlp_words:"पहचाने गए मुख्य शब्द",nlp_none:"कोई जाना-पहचाना मरम्मत शब्द नहीं",
-lang_hi:"हिंदी",lang_en:"अंग्रेज़ी",lang_hinglish:"हिंग्लिश",
-nlp_agree:"हुनर के बारे में AI और कीवर्ड जाँच एकमत हैं।",nlp_filled:"AI को पक्का नहीं था, इसलिए कीवर्ड जाँच ने हुनर चुना।",
+photo_not:"इस बार आपकी फोटो का विश्लेषण नहीं हो सका।",retry_ai:"↻ AI से फिर कोशिश कीजिए",stale:"यह पाठ आपकी पिछली भाषा में लिखा गया था। इस भाषा में पाने के लिए “AI से फिर कोशिश कीजिए” दबाइए।",
+nlp_agree:"हुनर के बारे में AI और कीवर्ड जाँच एकमत हैं।",nlp_filled:"AI को पक्का नहीं था, इसलिए कीवर्ड जाँच ने हुनर चुना।",nlp_title:"भाषा और कीवर्ड जाँच (इसी कंप्यूटर पर चलती है, AI नहीं)",
 unknown_skill:"अज्ञात",s4:"सुरक्षा जाँच",safe:"सुरक्षा जाँच पास: यह साधारण हाथ के औज़ारों की मरम्मत लगती है। कुछ भी असुरक्षित लगे तो रुकिए और योग्य मिस्त्री से पूछिए।",
 blocked_title:"खुद ठीक करना सुरक्षित नहीं",blocked_advice:"कृपया इसे खुद ठीक करने की कोशिश न करें। नीचे दिए किसी योग्य पेशेवर से संपर्क कीजिए। इस चीज़ के लिए खुद करने के तरीके या साथी मददगार नहीं दिखाए जाएँगे।",
-pros_title:"योग्य पेशेवर जो मदद कर सकते हैं",pros_sub:(n)=>`${n} पेशेवरों में से काम, इलाके, भाषा और समय के आधार पर मिलान किया गया।`,pros_note:"ये डेमो सूची हैं। असल ज़िंदगी में उस व्यक्ति का पहचान-पत्र और लाइसेंस जाँचिए, लिखित अनुमान माँगिए, और यहाँ निजी जानकारी कभी न दीजिए।",pros_loading:"पेशेवर ढूँढ रहे हैं…",pros_none:"इसके लिए अभी कोई पेशेवर सूचीबद्ध नहीं है। कृपया अपने इलाके के लाइसेंसधारी तकनीशियन से पूछिए।",pr_trade:"इस समस्या के लिए सही काम",pr_area:"एक ही इलाका",pr_language:"आपकी भाषा बोलते हैं",pr_time:"आपके समय पर खाली",pr_experience:"10+ साल का अनुभव",yrs:(n)=>`${n} साल का अनुभव`,pro_badge:"पेशेवर",
 emergency:"आग या गैस रिसाव: वहाँ से दूर हटिए और अभी 112 पर कॉल कीजिए।",
 c_electric:"बिजली (तार, पंखे, लाइट, स्विच, चार्जर, उपकरण) से करंट या आग लग सकती है।",
 c_gas:"गैस और सिलेंडर से रिसाव, धमाका या आग हो सकती है।",c_battery:"खराब या फूली बैटरी गर्म होकर आग पकड़ सकती है।",
 c_heat:"ज़्यादा गर्म होने से आग या जलने का खतरा है।",c_fire:"आग, धुआँ या जलना खतरनाक है।",c_pressure:"प्रेशर कुकर और दबाव वाले बर्तन फट सकते हैं।",
 c_injury:"AI ने गंभीर चोट के खतरे का संकेत दिया।",c_ai_text:"विश्लेषण में कुछ असुरक्षित बात आई (जैसे बिजली, गैस या बैटरी)।",
+pros_title:"योग्य पेशेवर जो मदद कर सकते हैं",pros_sub:(n)=>`${n} पेशेवरों में से काम, शहर, भाषा और समय के आधार पर मिलान किया गया।`,pros_note:"ये डेमो सूची हैं। असल ज़िंदगी में उस व्यक्ति का पहचान-पत्र और लाइसेंस जाँचिए, लिखित अनुमान माँगिए, और यहाँ निजी जानकारी कभी न दीजिए।",pros_loading:"पेशेवर ढूँढ रहे हैं…",pros_none:"इसके लिए अभी कोई पेशेवर सूचीबद्ध नहीं है। कृपया अपने इलाके के लाइसेंसधारी तकनीशियन से पूछिए।",
+pr_trade:"इस समस्या के लिए सही काम",pr_city:"एक ही शहर",pr_state:"एक ही राज्य",pr_language:"आपकी भाषा बोलते हैं",pr_time:"आपके समय पर खाली",pr_experience:"10+ साल का अनुभव",yrs:(n)=>`${n} साल का अनुभव`,
 s5:"आपके 3 सबसे अच्छे मददगार",helpers_sub:(n,k,s)=>`${n} प्रोफ़ाइलों में से मिलान किया गया। इनमें से ${k} लोग ${s} देते हैं।`,choose_skill:"हम समझ नहीं पाए कि कौन-सा हुनर चाहिए। कृपया एक चुनिए:",find:"मददगार ढूँढिए",
-no_match:"सूची में अभी कोई यह हुनर नहीं देता। नीचे मददगार के रूप में जुड़िए, या किसी स्थानीय मिस्त्री से पूछिए।",
+no_match:"सूची में अभी कोई यह हुनर नहीं देता। कृपया किसी स्थानीय मिस्त्री से पूछिए।",
 score:"मेल का अंक",two_way:"दोनों तरफ़ अदला-बदली",one_way:"एकतरफ़ा मदद",best:"सबसे अच्छा मेल",why:"यह मेल क्यों",
-r_skill:"आपका ज़रूरी हुनर देते हैं",r_needs_mine:"जो आप सिखा सकते हैं, वह चाहते हैं",r_area:"एक ही इलाका",r_language:"आपकी भाषा बोलते हैं",r_time:"खाली समय एक जैसा",
-offers:"देते हैं",needs:"चाहते हैं",level:"स्तर",langs:"भाषाएँ",avail:"उपलब्ध",
+r_skill:"आपका ज़रूरी हुनर देते हैं",rn_skill:"आपका दिया काम चाहते हैं",r_needs_mine:"जो आप दे सकते हैं, वह चाहते हैं",r_city:"एक ही शहर",r_state:"एक ही राज्य",r_language:"आपकी भाषा बोलते हैं",r_time:"आपके समय पर खाली",
+offers:"देते हैं",needs:"चाहते हैं",langs:"भाषाएँ",avail:"उपलब्ध",km:(n)=>`लगभग ${n} किमी दूर`,same_city_txt:"आपके शहर में",
 make_plan:"साझा योजना बनाइए",planning:"योजना लिख रहे हैं…",new_badge:"इस सत्र में जुड़े",
 s6:"साझा योजना",who_me:"आप",who_helper:"मददगार",who_both:"दोनों",gain_me:"आपको क्या मिलेगा",gain_helper:"मददगार को क्या मिलेगा",
 repaired:"✔ हमने ठीक कर दिया!",repaired_thanks:"धन्यवाद! गिन लिया।",plan_with:"के साथ",
-lvl_beginner:"शुरुआती",lvl_intermediate:"मध्यम",lvl_expert:"अनुभवी",
-l_hi:"हिंदी",l_en:"अंग्रेज़ी",
+lvl_beginner:"शुरुआती",lvl_intermediate:"मध्यम",lvl_expert:"अनुभवी",l_hi:"हिंदी",l_en:"अंग्रेज़ी",
+done_title:(n)=>`स्वागत है, ${n}!`,done_sub:"आप इस सत्र के लिए मददगार के रूप में दर्ज हो गए हैं।",needy_title:"वे लोग जिन्हें आपकी मदद चाहिए",needy_sub:(n)=>`डेमो सूची में ${n} लोगों को आपके दिए काम में मदद चाहिए। सबसे अच्छे मेल ये हैं।`,needy_none:"डेमो सूची में अभी किसी को यह नहीं चाहिए।",wants:"चाहते हैं",
 chart_title:"हुनर का अंतर: देने वाले बनाम चाहने वाले",chart_sub:(n)=>`इस सत्र की सभी ${n} प्रोफ़ाइलों से बना।`,legend_off:"देने वाले लोग",legend_need:"चाहने वाले लोग",
 gap_none:"अभी इस सूची में देने वाले सभी ज़रूरतों को पूरा करते हैं।",
 gap:(s,n,o)=>`सबसे बड़ा अंतर: ${s}। ${n} लोगों को इसकी ज़रूरत है, पर सिर्फ़ ${o} लोग इसे देते हैं।`,
-join_title:"मददगार के रूप में जुड़िए (सिर्फ़ इस सत्र के लिए)",join_note:"यह प्रोफ़ाइल सिर्फ़ इस चालू सत्र में जुड़ती है। पहला नाम या उपनाम लिखिए; फोन नंबर, पता या अन्य निजी जानकारी नहीं।",
-j_name:"नाम या उपनाम",j_level:"मेरा स्तर",j_offers:"मैं जो हुनर देता/देती हूँ (कम से कम एक)",j_needs:"मुझे जो हुनर चाहिए",j_langs:"मैं जो भाषाएँ बोलता/बोलती हूँ",j_slots:"मैं कब खाली हूँ",
-j_submit:"मेरी प्रोफ़ाइल जोड़िए",j_ok:"जुड़ गई! बराबर अंक होने पर अब आप सबसे पहले दिखेंगे।",j_err:"कृपया फ़ॉर्म जाँचिए: बिना अंक या संपर्क जानकारी वाला छोटा नाम, और कम से कम एक हुनर, भाषा और समय।",
-footer:"हुनरसेतु एक डेमो है। मरम्मत असुरक्षित लगे तो तुरंत रुकिए। डेमो प्रोफ़ाइल काल्पनिक हैं। SDG 12 (ज़िम्मेदार उपभोग) · SDG 17 (साझेदारी)।",
-demo:"(डेमो)",err_net:"सर्वर से बात करने में दिक्कत हुई। कृपया फिर कोशिश कीजिए।",err_slow:"AI को बहुत समय लग रहा है। कृपया फिर कोशिश कीजिए।",
-ex1:"मेरे बैग की ज़िप अटक गई है",ex2:"मेरी साइकिल का टायर पंक्चर हो गया है",ex3:"रसोई का नल टपक रहा है",ex4:"मेरे पौधे की पत्तियाँ पीली पड़ रही हैं",ex5:"मेरा फोन बहुत स्लो चल रहा है",ex6:"meri kursi ka pair dheela ho gaya hai"
+footer:"हुनरसेतु एक डेमो है। मरम्मत असुरक्षित लगे तो तुरंत रुकिए। डेमो प्रोफ़ाइल काल्पनिक हैं। आपका लिखा, बोला हुआ और फोटो एक AI सेवा (OpenRouter या Google Gemini, सेटअप के अनुसार) को जाते हैं; कृपया निजी जानकारी न दीजिए। SDG 12 · SDG 17।",
+city_attr:"शहरों का डेटा: GeoNames (CC BY 4.0)",err_net:"सर्वर से बात करने में दिक्कत हुई। कृपया फिर कोशिश कीजिए।",err_slow:"AI को बहुत समय लग रहा है। कृपया फिर कोशिश कीजिए।",
+join_err:"जुड़ नहीं सके। कृपया अपना विवरण जाँचकर फिर कोशिश कीजिए।"
 }};
-const EXAMPLES=["ex1","ex2","ex3","ex4","ex5","ex6"];
 const LBL={
 skill:{en:{"tailoring":"Tailoring","carpentry":"Carpentry","cycle repair":"Cycle repair","phone basics":"Phone basics","composting":"Composting","gardening":"Gardening","plumbing":"Plumbing","electrical":"Electrical"},
        hi:{"tailoring":"सिलाई","carpentry":"बढ़ईगिरी","cycle repair":"साइकिल मरम्मत","phone basics":"फोन की बुनियादी बातें","composting":"खाद बनाना","gardening":"बागवानी","plumbing":"नलसाज़ी","electrical":"बिजली का काम"}},
-area:{en:{a1:"Riverside",a2:"Old Market",a3:"Green Park",a4:"Station Road",a5:"Hill View"},hi:{a1:"रिवरसाइड",a2:"पुराना बाज़ार",a3:"ग्रीन पार्क",a4:"स्टेशन रोड",a5:"हिल व्यू"}},
 trade:{en:{electrician:"Electrician",gas_technician:"Gas technician (LPG)",appliance_repair:"Appliance repairer",electronics_repair:"Phone and electronics repairer",fire_safety:"Fire-safety inspector",handyman:"Skilled handyman"},
-       hi:{electrician:"इलेक्ट्रीशियन",gas_technician:"गैस तकनीशियन (LPG)",appliance_repair:"उपकरण मिस्त्री",electronics_repair:"फोन व इलेक्ट्रॉनिक्स मिस्त्री",fire_safety:"अग्नि-सुरक्षा निरीक्षक",handyman:"कुशल मिस्त्री"}},
-slot:{en:{weekday_eve:"Weekday evenings",weekend_morn:"Weekend mornings",weekend_eve:"Weekend evenings"},hi:{weekday_eve:"सप्ताह के दिनों की शाम",weekend_morn:"सप्ताहांत की सुबह",weekend_eve:"सप्ताहांत की शाम"}}
+       hi:{electrician:"इलेक्ट्रीशियन",gas_technician:"गैस तकनीशियन (LPG)",appliance_repair:"उपकरण मिस्त्री",electronics_repair:"फोन व इलेक्ट्रॉनिक्स मिस्त्री",fire_safety:"अग्नि-सुरक्षा निरीक्षक",handyman:"कुशल मिस्त्री"}}
 };
+/* Hindi names for places (GeoNames has English names only for states and countries); unknown ones stay as they are */
+const HI_PLACE={
+state:{"Bihar":"बिहार","Delhi":"दिल्ली","Maharashtra":"महाराष्ट्र","West Bengal":"पश्चिम बंगाल","Tamil Nadu":"तमिलनाडु","Karnataka":"कर्नाटक","Telangana":"तेलंगाना","Andhra Pradesh":"आंध्र प्रदेश","Uttar Pradesh":"उत्तर प्रदेश","Gujarat":"गुजरात","Rajasthan":"राजस्थान","Madhya Pradesh":"मध्य प्रदेश","Odisha":"ओडिशा","Punjab":"पंजाब","Haryana":"हरियाणा","Jharkhand":"झारखंड","Chhattisgarh":"छत्तीसगढ़","Kerala":"केरल","Assam":"असम","Uttarakhand":"उत्तराखंड","Himachal Pradesh":"हिमाचल प्रदेश","Jammu and Kashmir":"जम्मू और कश्मीर","Goa":"गोवा","Chandigarh":"चंडीगढ़","Puducherry":"पुदुचेरी","Meghalaya":"मेघालय","Manipur":"मणिपुर","Tripura":"त्रिपुरा","Nagaland":"नागालैंड","Mizoram":"मिज़ोरम","Arunachal Pradesh":"अरुणाचल प्रदेश","Sikkim":"सिक्किम","Ladakh":"लद्दाख","England":"इंग्लैंड","New York":"न्यूयॉर्क","California":"कैलिफ़ोर्निया","Dhaka Division":"ढाका संभाग","Western Province":"पश्चिमी प्रांत","Bagmati Province":"बागमती प्रांत","New South Wales":"न्यू साउथ वेल्स"},
+country:{"India":"भारत","Bangladesh":"बांग्लादेश","Nepal":"नेपाल","Sri Lanka":"श्रीलंका","Pakistan":"पाकिस्तान","United States":"संयुक्त राज्य अमेरिका","United Kingdom":"यूनाइटेड किंगडम","United Arab Emirates":"संयुक्त अरब अमीरात","Australia":"ऑस्ट्रेलिया","Canada":"कनाडा","Germany":"जर्मनी","France":"फ़्रांस","Japan":"जापान","China":"चीन","Singapore":"सिंगापुर","Saudi Arabia":"सऊदी अरब","Qatar":"क़तर","Kuwait":"कुवैत","Oman":"ओमान","Bhutan":"भूटान","Afghanistan":"अफ़ग़ानिस्तान","Malaysia":"मलेशिया","Indonesia":"इंडोनेशिया","Thailand":"थाईलैंड","Nigeria":"नाइजीरिया","South Africa":"दक्षिण अफ़्रीका","Kenya":"केन्या","Italy":"इटली","Spain":"स्पेन","Brazil":"ब्राज़ील","Russia":"रूस","Mexico":"मेक्सिको","New Zealand":"न्यूज़ीलैंड","Maldives":"मालदीव","Myanmar":"म्यांमार","Egypt":"मिस्र","Turkey":"तुर्की","Iran":"ईरान","Iraq":"इराक़","Ireland":"आयरलैंड","Netherlands":"नीदरलैंड","Switzerland":"स्विट्ज़रलैंड","Sweden":"स्वीडन","Philippines":"फ़िलीपींस","Vietnam":"वियतनाम","South Korea":"दक्षिण कोरिया","Argentina":"अर्जेंटीना"}};
 /*I18N-END*/
 
-const S={lang:"en",photo:null,analysis:null,token:null,text:"",aLang:"en",source:"",note:"",model:"",provider:"",aiProv:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
-  blocked:null,pros:null,prosLoading:false,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",statusKey:"",repairedDone:false,answer:"",
-  profiles:[],stats:null,repaired:0,busy:false,aiOn:false,models:[],loading:""};
+const S={lang:"en",role:"",offers:[],name:"",free:[],loc:null,photo:null,text:"",step:0,mode:"wizard",
+  aText:"",analysis:null,token:null,aLang:"en",source:"",note:"",model:"",provider:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
+  blocked:null,pros:null,prosLoading:false,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",
+  repairedDone:false,answer:"",profiles:[],stats:null,repaired:0,busy:false,loading:"",errMsg:"",
+  aiOn:false,aiProv:"",models:[],proTotal:36,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null};
 
 const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==="function"?v(...a):(v===undefined?k:v)};
 const sk=s=>LBL.skill[S.lang][s]||s;
@@ -398,6 +392,14 @@ function el(tag,props,...kids){const e=document.createElement(tag);
 const $=id=>document.getElementById(id);
 const nameOf=p=>S.lang==="hi"?(p.name_hi||p.name):p.name;
 const chip=(txt,cls)=>el("span",{class:"chip "+(cls||"")},txt);
+const PROV={openrouter:"OpenRouter",gemini:"Gemini"};
+const shortModel=m=>(m||"").split("/").pop();
+function cityName(loc){return S.lang==="hi"&&loc.city_hi?loc.city_hi:loc.city}
+const place=(kind,name)=>S.lang==="hi"&&name&&HI_PLACE[kind][name]||name;
+function stateCountry(state,country){return [place("state",state),place("country",country)].filter(Boolean).join(", ")}
+function locText(loc){return [cityName(loc),stateCountry(loc.state,loc.country)].filter(Boolean).join(", ")}
+function km(a,b){if(!a||!b||(!a.lat&&!a.lon)||(!b.lat&&!b.lon))return null;const R=6371,d=Math.PI/180,x=(b.lon-a.lon)*d*Math.cos((a.lat+b.lat)/2*d),y=(b.lat-a.lat)*d;return Math.round(Math.sqrt(x*x+y*y)*R)}
+function distText(loc){if(!S.loc)return"";if(loc.geo===S.loc.geo)return t("same_city_txt");const d=km(S.loc,loc);return d==null?"":t("km",d)}
 
 let STATIC=false;
 async function api(path,body,timeoutMs){
@@ -409,180 +411,187 @@ async function api(path,body,timeoutMs){
   }finally{clearTimeout(tm)}
 }
 
-/* ---------- static text and selects ---------- */
-function fillSelect(sel,opts,keep){const cur=keep?sel.value:null;sel.replaceChildren(...opts.map(([v,l])=>el("option",{value:v},l)));if(cur&&opts.some(o=>o[0]===cur))sel.value=cur}
-function checks(id,items,labelFn,name){const box=$(id);const had=new Set([...box.querySelectorAll("input:checked")].map(i=>i.value));
-  box.replaceChildren(...items.map(v=>el("label",null,el("input",{type:"checkbox",value:v,name,checked:had.has(v)}),labelFn(v))))}
-function applyStatic(){
+/* ================= wizard ================= */
+const stepsFor=role=>role==="seek"?["role","offers","name","free","city","photo","say","review"]:role==="offer"?["role","offers","name","free","city","review"]:["role"];
+const curStep=()=>stepsFor(S.role)[S.step];
+const validName=n=>{n=(n||"").trim();return n.length>=2&&n.length<=30&&!/\d{5,}|@|https?:|www\./i.test(n)};
+
+function renderHeader(){
   document.documentElement.lang=S.lang;document.title=t("title")+" · "+t("subtitle");
   document.querySelectorAll("[data-i]").forEach(n=>n.textContent=t(n.dataset.i));
-  document.querySelectorAll("[data-ph]").forEach(n=>n.placeholder=t(n.dataset.ph));
   $("btn-en").setAttribute("aria-pressed",S.lang==="en");$("btn-hi").setAttribute("aria-pressed",S.lang==="hi");
-  fillSelect($("teach"),[["none",t("none")],...SKILLS.map(s=>[s,sk(s)])],true);
-  fillSelect($("area"),AREAS.map(a=>[a,LBL.area[S.lang][a]]),true);
-  fillSelect($("free"),SLOTS.map(a=>[a,LBL.slot[S.lang][a]]),true);
-  fillSelect($("j-level"),LEVELS.map(a=>[a,t("lvl_"+a)]),true);
-  fillSelect($("j-area"),AREAS.map(a=>[a,LBL.area[S.lang][a]]),true);
-  checks("j-offers",SKILLS,sk,"offers");checks("j-needs",SKILLS,sk,"needs");
-  checks("j-langs",LANGS,l=>t("l_"+l),"langs");checks("j-slots",SLOTS,s=>LBL.slot[S.lang][s],"slots");
-  $("mic").textContent=listening?t("mic_stop"):t("mic");$("mic").classList.toggle("rec",!!listening);
-  $("analyze").textContent=S.busy==="analyze"?t("analysing"):t("analyze");
-  $("photo-remove").textContent=t("photo_remove");
-  if(S.statusKey)$("voice-status").textContent=t(S.statusKey);
-  $("counter").textContent=S.repaired;
-  $("samples").replaceChildren(...EXAMPLES.map(k=>el("button",{type:"button",class:"chip btnlike",onclick:()=>{$("problem").value=t(k);$("problem").focus()}},t(k))));
   $("ai-dot").className="dot "+(STATIC?"":S.aiOn?"on":"off");
   $("ai-text").textContent=STATIC?t("ai_static"):S.aiOn?`${t("ai_on")} · ${PROV[S.aiProv]||"AI"} · ${shortModel(S.models[0])}`:t("ai_off");
-  if(S.photo)setThumb();
 }
-
-/* ---------- rendering ---------- */
-const stale=()=>S.analysis&&S.aLang!==S.lang;
-const PROV={openrouter:"OpenRouter",gemini:"Gemini"};
-const shortModel=m=>(m||"").split("/").pop();
-function srcBadge(src,model,cached,prov){return src==="ai"?chip("✦ "+t(cached?"src_ai_cached":"src_ai")+(prov?" · "+(PROV[prov]||prov):"")+(model?" · "+shortModel(model):""),"gold"):chip(t("src_rules"),"soft")}
-function noteText(n){return n==="static"?t("note_static"):n==="no_key"?t("note_no_key"):t("note_fail")}
-function retryBtn(fn){return !STATIC&&S.aiOn?el("button",{class:"btn alt small",type:"button",disabled:!!S.busy,onclick:fn},t("retry_ai")):null}
-
-function renderProgress(){
-  const an=!!S.analysis||!!S.blocked,safe=!!S.analysis&&!S.blocked,hl=!!(S.matches&&S.matches.length)||!!(S.pros&&S.pros.pros&&S.pros.pros.length),pl=!!S.plan;
-  const st=[an,an,safe||!!S.blocked,hl,pl];const firstOpen=st.indexOf(false);
-  $("prog").replaceChildren(...[1,2,3,4,5].map((n,i)=>{
-    let cls=st[i]?"done":(i===firstOpen?"now":"");if(i===2&&S.blocked)cls="bad";
-    return el("li",{class:cls,"aria-current":i===firstOpen?"step":null},el("b",null,cls==="bad"?"!":(st[i]?"✓":n)),el("span",null,t("p"+n)))}));
+function choice(ico,title,sub,pressed,onclick,kind){
+  return el("button",{type:"button",class:"choice",role:kind==="check"?"checkbox":null,"aria-checked":kind==="check"?String(pressed):null,"aria-pressed":kind==="check"?null:String(pressed),onclick},
+    el("span",{class:"ico","aria-hidden":"true"},ico),el("span",null,el("b",null,title),sub?el("span",{class:"t"},sub):null),el("span",{class:"tick","aria-hidden":"true"},pressed?"✓":""));
 }
-function renderLoading(msg){const box=$("result");box.replaceChildren(el("section",{class:"panel"},el("div",{class:"loading"},el("div",{class:"spin"}),el("div",null,el("b",null,msg)))))}
+function toggle(arr,v){const i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v)}
 
-function renderResult(){
-  const box=$("result");if(S.loading){renderLoading(S.loading);return}
-  box.replaceChildren();
-  if(S.blocked){box.append(blockCard(S.blocked));return}
-  const a=S.analysis;if(!a)return;
-  const nlp=S.nlp;
-  const c=el("section",{class:"panel"},
-    el("h2",null,el("span",{class:"num"},"✓"),t("s3"),srcBadge(S.source,S.model,S.cached,S.provider),S.source==="rules"?retryBtn(retryAnalysis):null),
-    S.source==="rules"?el("p",{class:"sub"},noteText(S.note)):null,
-    S.photoUsed==="not_analysed"?el("p",{class:"sub"},"📷 "+t("photo_not")):null,
-    stale()?el("p",{class:"sub"},"⚠ "+t("stale")):null,
-    el("div",{class:"headline"},a.item),
-    el("p",{style:"margin:0 0 6px"},a.problem),
-    a.visible_in_photo?el("div",{class:"box"},el("b",null,"📷 "+t("photo_seen")+": "),a.visible_in_photo):null,
-    el("div",{class:"chips"},chip("🛠 "+(a.skill_needed==="unknown"?t("unknown_skill"):sk(a.skill_needed)),"gold"),chip((a.ai_risk==="none"?"✓ "+t("risk_none"):"✓ "+t("risk_low")),"")),
-    nlp?el("div",{class:"box nlp"},el("b",null,"🧠 "+t("nlp_title")),
-      el("div",{class:"muted",style:"margin-top:4px"},`${t("nlp_lang")}: `,el("b",null,t("lang_"+nlp.language))),
-      el("div",{class:"muted"},t("nlp_words")+": ",nlp.keywords.length?"":t("nlp_none")),
-      nlp.keywords.length?el("div",{class:"chips"},nlp.keywords.map(k=>chip(k.word+" → "+sk(k.skill),"plain"))):null,
-      S.agrees?el("div",{style:"margin-top:6px;font-weight:600;color:var(--g7)"},"✓ "+t("nlp_agree")):null,
-      S.skillBy==="nlp"?el("div",{style:"margin-top:6px;font-weight:600;color:var(--g7)"},"✓ "+t("nlp_filled")):null):null,
-    el("h3",null,t("causes")),
-    el("div",null,a.causes.map(x=>el("div",{class:"cause"},el("span",{class:"meter l"+({low:1,medium:2,high:3})[x.confidence],title:t("conf_"+x.confidence)},el("i"),el("i"),el("i")),el("span",null,x.text),chip(t("conf_"+x.confidence),"plain")))),
-    el("h3",null,t("followup")),el("p",{style:"margin:0 0 8px"},a.follow_up),
-    el("label",{for:"answer"},t("answer")),el("input",{type:"text",id:"answer",maxlength:"300",value:S.answer,oninput:e=>{S.answer=e.target.value}}),
-    el("h3",null,"🛡 "+t("s4")),el("div",{class:"ok"},el("span",{"aria-hidden":"true"},"✅"),el("span",null,t("safe"))));
-  box.append(c);
-}
-function blockCard(b){
-  return el("section",{class:"block",role:"alert"},el("h2",null,"⚠ "+t("blocked_title")),
-    el("ul",{style:"margin:6px 0;padding-left:20px"},b.categories.map(x=>el("li",null,t("c_"+x)))),
-    el("p",{style:"margin:8px 0 0"},el("b",null,t("blocked_advice"))),
-    b.emergency?el("div",{class:"em"},"☎ "+t("emergency")):null)}
-
-function reasonText(r){const pts={skill:40,needs_mine:25,area:15,language:10,time:10};return `+${pts[r]} ${t("r_"+r)}`}
-function renderHelpers(){
-  const box=$("helpers");box.replaceChildren();if(!S.analysis||S.blocked)return;
-  const skill=S.analysis.skill_needed!=="unknown"?S.analysis.skill_needed:S.skillOverride;
-  const offerN=skill?S.profiles.filter(p=>p.offers.includes(skill)).length:0;
-  const card=el("section",{class:"panel"},el("h2",null,el("span",{class:"num"},"4"),t("s5")),
-    skill?el("p",{class:"sub"},t("helpers_sub",S.profiles.length,offerN,sk(skill))):null);box.append(card);
-  if(S.analysis.skill_needed==="unknown"){
-    const sel=el("select",{id:"skill-pick","aria-label":t("choose_skill"),style:"max-width:320px"},SKILLS.filter(s=>s!=="electrical").map(s=>el("option",{value:s},sk(s))));
-    if(S.skillOverride)sel.value=S.skillOverride;
-    card.append(el("p",null,t("choose_skill")),sel,el("div",{class:"row"},el("button",{class:"btn",type:"button",onclick:()=>{S.skillOverride=sel.value;S.plan=null;doMatch()}},t("find"))));
+function stepContent(id){
+  const h=(k,sub)=>[el("h2",{id:"step-title"},t(k)),sub?el("p",{class:"sub"},t(sub)):null];
+  if(id==="role"){
+    return [h("q_role","role_sub"),el("div",{class:"choices",role:"group","aria-labelledby":"step-title"},
+      choice("🤝",t("role_seek"),t("role_seek_sub"),S.role==="seek",()=>{S.role="seek";S.stepErr="";go(1)}),
+      choice("🌱",t("role_offer"),t("role_offer_sub"),S.role==="offer",()=>{S.role="offer";S.stepErr="";go(1)}))];
   }
-  if(!S.matches)return;
-  if(!S.matches.length){card.append(el("p",null,t("no_match")));return}
-  const g=el("div",{class:"hgrid"});card.append(g);
-  S.matches.forEach((m,i)=>{const p=m.profile;const nm=nameOf(p);
-    g.append(el("article",{class:"helper"+(i===0?" top":"")},
-      i===0?el("span",{class:"ribbon"},t("best")):null,
-      el("div",{class:"who-row"},el("div",{class:"av","aria-hidden":"true"},Array.from(nm)[0]||"?"),
-        el("div",null,el("h4",null,`${i+1}. ${nm}`),el("div",{class:"chips",style:"margin-top:3px"},chip(t("lvl_"+p.level),"plain"),p.joined?chip(t("new_badge"),"gold"):null))),
-      el("div",{class:"scorebar","aria-label":`${t("score")} ${m.score}/100`},el("span",{class:"n"},m.score),el("div",{class:"track"},el("i",{style:`width:${m.score}%`})),el("span",{class:"muted"},"/100")),
-      el("div",null,chip(m.type==="two_way"?"⇄ "+t("two_way"):"→ "+t("one_way"),m.type==="two_way"?"gold":"")),
-      el("div",{class:"facts"},
-        el("div",null,el("b",null,"📍 "),LBL.area[S.lang][p.area]," · ",p.languages.map(l=>t("l_"+l)).join(", ")),
-        el("div",null,el("b",null,t("offers")+": "),p.offers.map(sk).join(", ")),
-        el("div",null,el("b",null,t("needs")+": "),p.needs.length?p.needs.map(sk).join(", "):"–"),
-        el("div",null,el("b",null,t("avail")+": "),p.available.map(s=>LBL.slot[S.lang][s]).join(", "))),
-      el("div",{class:"muted"},t("why")),
-      el("ul",{class:"reasons"},m.reasons.map(r=>el("li",null,chip(reasonText(r),"soft")))),
-      el("button",{class:"btn",type:"button",disabled:!!S.busy,onclick:()=>doPlan(p.id),style:"margin-top:auto"},S.busy==="plan"&&S.planFor===p.id?t("planning"):t("make_plan"))))});
+  if(id==="offers"){
+    const seek=S.role==="seek";
+    return [h(seek?"q_offers_seek":"q_offers_offer",seek?"offers_seek_sub":"offers_offer_sub"),
+      el("div",{class:"chipgrid",role:"group","aria-labelledby":"step-title"},OFFER_SKILLS.map(s=>
+        el("button",{type:"button",class:"tag","aria-pressed":String(S.offers.includes(s)),onclick:e=>{toggle(S.offers,s);e.currentTarget.setAttribute("aria-pressed",String(S.offers.includes(s)));S.stepErr="";$("step-err").textContent="";refreshNav()}},SKILL_ICON[s]+" "+sk(s)))),
+      el("div",{class:"err",id:"step-err",role:"alert"},S.stepErr)];
+  }
+  if(id==="name"){
+    return [h("q_name","name_sub"),el("label",{class:"lbl",for:"in-name"},t("rv_name")),
+      el("input",{type:"text",id:"in-name",maxlength:"30",autocomplete:"off",placeholder:t("name_ph"),value:S.name,oninput:e=>{S.name=e.target.value;S.stepErr="";$("step-err").textContent="";refreshNav()},
+        onkeydown:e=>{if(e.key==="Enter"){e.preventDefault();next()}}}),
+      el("div",{class:"err",id:"step-err",role:"alert"},S.stepErr)];
+  }
+  if(id==="free"){
+    return [h("q_free","free_sub"),el("div",{class:"choices",role:"group","aria-labelledby":"step-title"},SLOTS.map(s=>
+      choice(SLOT_ICON[s],t("free_"+s),"",S.free.includes(s),()=>{toggle(S.free,s);S.stepErr="";renderStep(false)},"check"))),
+      el("div",{class:"err",id:"step-err",role:"alert"},S.stepErr)];
+  }
+  if(id==="city")return [h("q_city","city_sub"),cityBox()];
+  if(id==="photo")return [h("q_photo","photo_sub"),photoBox()];
+  if(id==="say")return [h("q_say","say_sub"),sayBox()];
+  if(id==="review")return [h("q_review","review_sub"),reviewBox(),el("div",{class:"err",id:"step-err",role:"alert"},S.stepErr)];
+  return [];
 }
-function renderPlan(){
-  const box=$("plan");box.replaceChildren();if(S.blocked)return;
-  if(S.planLoading){box.append(el("section",{class:"panel"},el("div",{class:"loading"},el("div",{class:"spin"}),el("b",null,t("load_plan")))));return}
-  if(!S.plan)return;
-  const who={me:t("who_me"),helper:t("who_helper"),both:t("who_both")},cls={me:"",helper:"gold",both:"soft"};
-  const hp=S.matches&&S.matches.find(m=>m.profile.id===S.planFor);
-  box.append(el("section",{class:"panel",id:"plan-card"},
-    el("h2",null,el("span",{class:"num"},"5"),t("s6")+(hp?` · ${t("plan_with")} ${nameOf(hp.profile)}`:""),srcBadge(S.plan.source,S.plan.model,S.plan.cached,S.plan.provider),S.plan.source==="rules"?retryBtn(()=>doPlan(S.planFor)):null),
-    S.plan.source==="rules"?el("p",{class:"sub"},noteText(S.plan.note)):null,
-    S.planLang!==S.lang?el("p",{class:"sub"},"⚠ "+t("stale")):null,
-    el("ol",{class:"steps"},S.plan.plan.steps.map((s,i)=>el("li",null,el("div",{class:"n"},i+1),el("div",{class:"t"},chip(who[s.who],cls[s.who]),el("div",null,s.action))))),
-    el("div",{class:"gains"},el("div",{class:"gain me"},el("h4",null,"🌱 "+t("gain_me")),el("div",null,S.plan.plan.gain_me)),el("div",{class:"gain he"},el("h4",null,"🤝 "+t("gain_helper")),el("div",null,S.plan.plan.gain_helper))),
-    el("div",{class:"row",style:"margin-top:16px"},el("button",{class:"btn big",type:"button",disabled:S.repairedDone,onclick:doRepaired},S.repairedDone?"🎉 "+t("repaired_thanks"):t("repaired")))));
-}
-function renderChart(){
-  const st=S.stats;const box=$("chart");box.replaceChildren();if(!st)return;
-  $("chart-sub").textContent=t("chart_sub",S.profiles.length);
-  const max=Math.max(1,...SKILLS.map(s=>Math.max(st.offering[s],st.needing[s])));
-  SKILLS.forEach(s=>{const o=st.offering[s],n=st.needing[s];
-    box.append(el("div",{class:"crow",role:"img","aria-label":`${sk(s)}: ${t("legend_off")} ${o}, ${t("legend_need")} ${n}`},el("div",{class:"nm"},sk(s)),
-      el("div",null,el("div",{class:"bl"},el("span",{class:"cbar o",style:`width:${Math.round(o/max*78)}%`}),el("span",null,o)),
-      el("div",{class:"bl"},el("span",{class:"cbar n",style:`width:${Math.round(n/max*78)}%`}),el("span",null,n)))))});
-  let best=null,gap=0;SKILLS.forEach(s=>{const g=st.needing[s]-st.offering[s];if(g>gap){gap=g;best=s}});
-  $("gap").textContent="📊 "+(best?t("gap",sk(best),st.needing[best],st.offering[best]):t("gap_none"));
-}
-function renderPros(){
-  const box=$("pros");box.replaceChildren();if(!S.blocked)return;
-  const card=el("section",{class:"panel"},el("h2",null,el("span",{class:"num"},"🧰"),t("pros_title")));box.append(card);
-  if(S.prosLoading&&!S.pros){card.append(el("div",{class:"loading"},el("div",{class:"spin"}),el("b",null,t("pros_loading"))));return}
-  if(!S.pros||!S.pros.pros.length){card.append(el("p",null,t("pros_none")));return}
-  card.append(el("p",{class:"sub"},t("pros_sub",S.proTotal||36)));
-  const g=el("div",{class:"hgrid"});card.append(g);
-  S.pros.pros.forEach((m,i)=>{const p=m.profile;const nm=nameOf(p);
-    g.append(el("article",{class:"helper"+(i===0?" top":"")},
-      i===0?el("span",{class:"ribbon"},t("best")):null,
-      el("div",{class:"who-row"},el("div",{class:"av","aria-hidden":"true"},Array.from(nm)[0]||"?"),
-        el("div",null,el("h4",null,`${i+1}. ${nm}`),el("div",{class:"chips",style:"margin-top:3px"},chip("🔧 "+LBL.trade[S.lang][p.trade],"gold"),chip(t("yrs",p.years),"plain")))),
-      el("div",{class:"scorebar","aria-label":`${t("score")} ${m.score}/100`},el("span",{class:"n"},m.score),el("div",{class:"track"},el("i",{style:`width:${m.score}%`})),el("span",{class:"muted"},"/100")),
-      el("div",{class:"facts"},
-        el("div",null,el("b",null,"📍 "),LBL.area[S.lang][p.area]," · ",p.languages.map(l=>t("l_"+l)).join(", ")),
-        el("div",null,el("b",null,t("avail")+": "),p.available.map(s=>LBL.slot[S.lang][s]).join(", "))),
-      el("div",{class:"muted"},t("why")),
-      el("ul",{class:"reasons"},m.reasons.map(r=>el("li",null,chip(`+${({trade:40,area:25,language:15,time:10,experience:10})[r]} ${t("pr_"+r)}`,"soft")))))) });
-  card.append(el("p",{class:"muted",style:"margin:12px 0 0"},"ℹ️ "+t("pros_note")));
-}
-function renderAll(){applyStatic();renderProgress();renderResult();renderPros();renderHelpers();renderPlan();renderChart()}
 
-async function loadPros(){
-  if(!S.blocked){S.pros=null;return}
-  S.prosLoading=true;renderPros();
-  const mine=S.blocked;
-  try{const d=await api("api/pros",{categories:S.blocked.categories,me:me()});if(S.blocked===mine)S.pros=d}catch(e){if(S.blocked===mine)S.pros={pros:[],trades:[]}}
-  S.prosLoading=false;renderPros();renderProgress();
+function stepOK(id){
+  if(id==="role")return !!S.role;
+  if(id==="offers")return S.role==="seek"||S.offers.length>0;
+  if(id==="name")return validName(S.name);
+  if(id==="free")return S.free.length>0;
+  if(id==="city")return !!S.loc;
+  if(id==="say")return S.text.trim().length>=2||(!!S.photo&&!STATIC);
+  return true;
 }
-function setBlocked(b){S.blocked=b;S.pros=null;loadPros()}
-
-/* ---------- status line (stored as a key so it re-translates) ---------- */
-function setStatus(key,err){S.statusKey=key||"";const e=$("voice-status");e.textContent=key?t(key):"";e.classList.toggle("err",!!err)}
-
-/* ---------- photo ---------- */
-function setThumb(){
-  $("thumb").hidden=!S.photo;if(!S.photo)return;
-  $("thumb-img").src=S.photo.dataUrl;$("thumb-img").alt=t("photo_alt");
-  $("thumb-info").textContent=STATIC?t("photo_static"):t("photo_ready",S.photo.kb);
+function stepMsg(id){
+  if(id==="offers")return t("offers_need");
+  if(id==="name")return t("name_err");
+  if(id==="free")return t("free_need");
+  if(id==="city")return t("city_pick");
+  if(id==="say")return STATIC?t("say_need_static"):t("say_need");
+  return "";
 }
+function renderStep(anim=true){
+  const steps=stepsFor(S.role),id=steps[S.step],n=steps.length;
+  const body=$("step");body.style.animation=anim?"":"none";body.replaceChildren(...stepContent(id).flat(Infinity).filter(Boolean));
+  $("step-label").textContent=S.role?t("step_of",S.step+1,n):t("step_of",1,"6–8");
+  const pct=S.role?Math.round(S.step/(n-1)*100):0;$("bar-fill").style.width=Math.max(6,pct)+"%";$("progress").setAttribute("aria-valuenow",pct);
+  refreshNav();
+  if(anim){const f=body.querySelector("input[type=text]");if(f&&(id==="name"||id==="city"))setTimeout(()=>f.focus(),60)}
+}
+function refreshNav(){
+  const id=curStep(),last=id==="review";
+  $("btn-back").textContent=t("back");$("btn-back").hidden=S.step===0;
+  const skippable=(id==="photo")||(id==="offers"&&S.role==="seek");
+  const hasVal=id==="photo"?!!S.photo:id==="offers"?S.offers.length>0:false;
+  $("btn-skip").hidden=!(skippable&&!hasVal);$("btn-skip").textContent=id==="photo"?t("skip_photo"):t("skip");
+  $("btn-next").hidden=id==="role";
+  $("btn-next").textContent=last?(S.role==="seek"?t("btn_search"):t("btn_join")):t("next");
+  const need=!stepOK(id);$("btn-next").setAttribute("aria-disabled",String(need));$("btn-next").style.opacity=need?".55":"";
+}
+function go(d){S.step=Math.max(0,Math.min(stepsFor(S.role).length-1,S.step+d));renderStep(true)}
+function jump(id){const i=stepsFor(S.role).indexOf(id);if(i>=0){S.step=i;renderStep(true)}}
+function next(){
+  const id=curStep();
+  if(!stepOK(id)){S.stepErr=stepMsg(id);const e=$("step-err")||$("say-err");if(e)e.textContent=S.stepErr;return}
+  if(id==="review"){S.role==="seek"?startSearch():startJoin();return}
+  go(1);
+}
+
+/* ---- city search (Google-style, from a built-in list of ~64,000 cities and towns) ---- */
+let CITIES=null,CITY_LOADING=null;
+const fold=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function loadCities(){
+  if(CITIES)return Promise.resolve(CITIES);
+  if(CITY_LOADING)return CITY_LOADING;
+  CITY_LOADING=fetch("data/cities.json").then(r=>{if(!r.ok)throw new Error("cities");return r.json()}).then(d=>{
+    d.k=d.r.map(r=>(" "+fold(r[1])+" "+fold(r[2])+" "+(r[3]||"").replace(/\|/g," ")));
+    d.st=d.a.map(a=>fold(a));d.co=d.c.map(c=>fold(c[1]));CITIES=d;return d}).catch(e=>{CITY_LOADING=null;throw e});
+  return CITY_LOADING;
+}
+function searchCities(q,limit=8){
+  const d=CITIES;if(!d)return[];
+  const toks=fold(q).split(/[\s,]+/).filter(Boolean);if(!toks.length)return[];
+  const first=toks[0],rest=toks.slice(1),starts=[],words=[];
+  for(let i=0;i<d.r.length;i++){
+    const k=d.k[i];
+    if(!k.includes(" "+first))continue;
+    const r=d.r[i];
+    if(rest.length){const ctx=" "+d.st[r[4]]+" "+d.co[r[5]]+" "+k;if(!rest.every(w=>ctx.includes(" "+w)))continue}
+    (fold(r[1]).startsWith(first)||(r[2]&&r[2].toLowerCase().startsWith(first))||(r[3]&&r[3].startsWith(first))?starts:words).push(i);
+    if(starts.length>=limit)break;
+  }
+  return starts.concat(words).slice(0,limit).map(i=>{const r=d.r[i];return{city:r[1],city_hi:r[3]?r[3].split("|")[0]:"",state:r[4]>=0?d.a[r[4]]:"",country:d.c[r[5]][1],geo:r[0],lat:r[6],lon:r[7]}});
+}
+function cityBox(){
+  const wrap=el("div",null);
+  const input=el("input",{type:"text",id:"in-city",role:"combobox","aria-autocomplete":"list","aria-expanded":"false","aria-controls":"city-list",autocomplete:"off",placeholder:t("city_ph"),value:S.loc?locText(S.loc):"",maxlength:"60"});
+  const list=el("ul",{class:"listbox",id:"city-list",role:"listbox",hidden:true});
+  const picked=el("div",null),err=el("div",{class:"err",id:"step-err",role:"alert"},S.stepErr);
+  let opts=[],active=-1,timer=null;
+  const showPicked=()=>{picked.replaceChildren(S.loc?el("div",{class:"picked"},"📍 "+locText(S.loc)," ✓"):null)};
+  const close=()=>{list.hidden=true;input.setAttribute("aria-expanded","false");input.removeAttribute("aria-activedescendant");active=-1};
+  const choose=o=>{S.loc={city:o.city,city_hi:o.city_hi,state:o.state,country:o.country,geo:o.geo,lat:o.lat,lon:o.lon};input.value=locText(S.loc);close();S.stepErr="";err.textContent="";showPicked();refreshNav()};
+  const paint=()=>{
+    list.replaceChildren();
+    if(!opts.length){list.append(el("li",{class:"empty",role:"option","aria-disabled":"true"},t("city_none")))}
+    opts.forEach((o,i)=>list.append(el("li",{id:"city-opt-"+i,role:"option","aria-selected":String(i===active),onmousedown:e=>{e.preventDefault();choose(o)}},
+      el("span",{class:"pin","aria-hidden":"true"},"📍"),el("span",null,el("b",null,S.lang==="hi"&&o.city_hi?o.city_hi:o.city),el("br"),el("span",null,stateCountry(o.state,o.country))))));
+    list.hidden=false;input.setAttribute("aria-expanded","true");
+    if(active>=0)input.setAttribute("aria-activedescendant","city-opt-"+active);
+  };
+  const run=async()=>{
+    const q=input.value.trim();
+    if(q.length<1){close();return}
+    try{await loadCities()}catch(e){list.replaceChildren(el("li",{class:"empty"},t("city_fail")));list.hidden=false;return}
+    if(input.value.trim()!==q)return;
+    opts=searchCities(q);active=opts.length?0:-1;paint();
+  };
+  input.addEventListener("input",()=>{S.loc=null;showPicked();refreshNav();clearTimeout(timer);timer=setTimeout(run,90)});
+  input.addEventListener("focus",()=>{loadCities().catch(()=>{});if(input.value.trim()&&!S.loc)run()});
+  input.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement!==input)close()},150));
+  input.addEventListener("keydown",e=>{
+    const sel=()=>{const x=list.querySelector('[aria-selected="true"]');if(x)x.scrollIntoView({block:"nearest"})};
+    if(e.key==="ArrowDown"){e.preventDefault();if(list.hidden){run();return}active=Math.min(opts.length-1,active+1);paint();sel()}
+    else if(e.key==="ArrowUp"){e.preventDefault();active=Math.max(0,active-1);paint();sel()}
+    else if(e.key==="Enter"){e.preventDefault();if(!list.hidden&&active>=0&&opts[active])choose(opts[active]);else next()}
+    else if(e.key==="Escape"){close()}
+  });
+  wrap.append(el("label",{class:"lbl",for:"in-city"},t("rv_city")),el("div",{class:"combo"},input,list),picked,err,el("p",{class:"hint",style:"margin-top:10px"},t("city_attr")));
+  showPicked();return wrap;
+}
+
+/* ---- photo (computer-vision step) ---- */
+function cameraIcon(){
+  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 36 36");svg.setAttribute("aria-hidden","true");
+  const mk=(n,a)=>{const e=document.createElementNS(ns,n);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);svg.append(e)};
+  mk("rect",{x:3,y:9,width:30,height:21,rx:4,fill:"#e6f0ea",stroke:"#1f4d3a","stroke-width":2});mk("circle",{cx:18,cy:19.5,r:5.5,fill:"#fff",stroke:"#1f4d3a","stroke-width":2});mk("path",{d:"M12 9l2-4h8l2 4",fill:"none",stroke:"#1f4d3a","stroke-width":2});
+  return svg;
+}
+function photoBox(){
+  const box=el("div",null);
+  const fileIn=el("input",{type:"file",id:"photo",accept:"image/*",hidden:true,onchange:e=>onPhoto(e.target.files[0])});
+  const camIn=el("input",{type:"file",id:"photo-cam",accept:"image/*",capture:"environment",hidden:true,onchange:e=>onPhoto(e.target.files[0])});
+  const drop=el("div",{class:"drop",id:"drop"},cameraIcon(),
+    el("div",{class:"row"},el("button",{type:"button",class:"btn",id:"btn-photo",onclick:()=>fileIn.click()},t("photo_add")),el("button",{type:"button",class:"btn alt",onclick:()=>camIn.click()},t("photo_camera"))),
+    el("div",{class:"muted"},t("photo_drop")));
+  ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+  drop.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)onPhoto(f)});
+  if(S.photo){
+    box.append(el("div",{class:"preview"},el("img",{src:S.photo.dataUrl,alt:t("photo_alt")}),el("div",null,el("div",{class:"status",style:"text-align:left"},STATIC?t("photo_static"):t("photo_ready",S.photo.kb)),
+      el("div",{class:"row"},el("button",{type:"button",class:"btn alt small",onclick:()=>{S.photo=null;setStatus("");renderStep(false)}},t("photo_remove"))))));
+  }else box.append(drop);
+  box.append(el("div",{class:"status"+(S.statusBad?" bad":""),id:"photo-status",role:"status"},S.statusKey?t(S.statusKey):""),fileIn,camIn);return box;
+}
+function setStatus(key,bad){S.statusKey=key||"";S.statusBad=!!bad;const e=$("photo-status")||$("say-status");if(e){e.textContent=key?t(key):"";e.classList.toggle("bad",!!bad)}}
 function loadImage(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error("img"));
   fr.onload=()=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error("img"));im.src=fr.result};fr.readAsDataURL(file)})}
 async function compress(file){
@@ -598,43 +607,90 @@ async function compress(file){
 async function onPhoto(file){
   if(!file)return;setStatus("");
   const tooBig=file.size>25*1024*1024;
-  if(!/^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type)||tooBig){setStatus(tooBig?"photo_big":"photo_bad",true);$("photo").value="";return}
-  try{S.photo=await compress(file);setThumb()}catch(e){S.photo=null;setThumb();setStatus(e.message==="big"?"photo_big":"photo_bad",true)}
-  $("photo").value="";
+  if(!/^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type)||tooBig){setStatus(tooBig?"photo_big":"photo_bad",true);return}
+  try{S.photo=await compress(file);setStatus("");renderStep(false)}catch(e){S.photo=null;renderStep(false);setStatus(e.message==="big"?"photo_big":"photo_bad",true)}
 }
-function clearPhoto(){S.photo=null;setThumb();setStatus("")}
 
-/* ---------- actions ---------- */
-const me=()=>({teach:$("teach").value,area:$("area").value,free:$("free").value,lang:S.lang});
-async function doAnalyze(){
-  const text=$("problem").value.trim();
-  if(!text){setStatus("v_empty",true);$("problem").focus();return}
-  setStatus("");
-  await runAnalysis(text,false);
+/* ---- speak or type (NLP step) ---- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recog=null,listening=false;
+function sayBox(){
+  const box=el("div",null);
+  const mic=el("button",{type:"button",class:"mic"+(listening?" rec":""),id:"mic","aria-label":listening?t("mic_stop"):t("mic_start"),onclick:toggleMic,disabled:!SR},"🎤");
+  const ta=el("textarea",{id:"in-text",maxlength:"600",placeholder:t("heard_ph"),"aria-describedby":"say-err",oninput:e=>{S.text=e.target.value;S.stepErr="";$("say-err").textContent="";refreshNav();paintNlp()}});
+  ta.value=S.text;
+  const msg=listening?t("v_listening"):(S.statusKey?t(S.statusKey):(!SR?t("v_na"):t("mic_start")));
+  box.append(el("div",{class:"micwrap"},mic,el("div",{class:"status"+((S.statusBad||!SR)?" bad":""),id:"say-status",role:"status","aria-live":"polite"},msg)),
+    el("label",{class:"lbl",for:"in-text"},t("heard_label")),ta,el("div",{class:"nlp-live",id:"nlp-live"}),el("div",{class:"err",id:"say-err",role:"alert"},S.stepErr));
+  setTimeout(paintNlp,0);return box;
 }
-const retryAnalysis=()=>runAnalysis(S.text||$("problem").value.trim(),true);
+function paintNlp(){
+  const box=$("nlp-live");if(!box)return;box.replaceChildren();
+  const txt=S.text.trim();box.hidden=!txt||!ENG;if(!txt||!ENG)return;
+  const n=ENG.nlp(txt);
+  box.append(el("b",null,"🧠 "+t("nlp_live")),el("div",{class:"muted"},t("nlp_lang")+": ",el("b",null,t("lang_"+n.language))),
+    el("div",{class:"muted"},t("nlp_words")+": ",n.keywords.length?"":t("nlp_none")),n.keywords.length?el("div",{class:"chips"},n.keywords.map(k=>chip(k.word+" → "+sk(k.skill),"plain"))):null);
+}
+function toggleMic(){
+  if(!SR){setStatus("v_na",true);return}
+  if(listening){recog.stop();return}
+  setStatus("");
+  recog=new SR();recog.lang=S.lang==="hi"?"hi-IN":"en-IN";recog.interimResults=true;recog.continuous=false;
+  const base=S.text.trim();
+  recog.onresult=ev=>{let s="";for(const r of ev.results)s+=r[0].transcript;S.text=(base?base+" ":"")+s;const ta=$("in-text");if(ta)ta.value=S.text;paintNlp();refreshNav()};
+  recog.onerror=ev=>{setStatus(ev&&(ev.error==="not-allowed"||ev.error==="service-not-allowed")?"v_denied":"v_err",true)};
+  recog.onend=()=>{listening=false;if(S.statusKey==="v_listening")setStatus("");const m=$("mic");if(m){m.classList.remove("rec");m.setAttribute("aria-label",t("mic_start"))}const st=$("say-status");if(st&&!S.statusKey)st.textContent=t("mic_start")};
+  try{recog.start();listening=true;S.statusKey="v_listening";S.statusBad=false;const m=$("mic");if(m){m.classList.add("rec");m.setAttribute("aria-label",t("mic_stop"))}const st=$("say-status");if(st){st.textContent=t("v_listening");st.classList.remove("bad")}}catch(e){setStatus("v_err",true)}
+}
+
+/* ---- review ---- */
+function reviewBox(){
+  const row=(label,val,stepId)=>el("div",null,el("dt",null,label),el("dd",null,val),el("button",{type:"button",class:"linkbtn",onclick:()=>jump(stepId)},t("rv_edit")));
+  const rows=[row(t("rv_name"),S.name.trim()||"–","name"),row(t("rv_city"),S.loc?locText(S.loc):"–","city"),
+    row(t("rv_free"),S.free.map(s=>t("free_"+s)).join(", ")||"–","free"),
+    row(t("rv_offers"),S.offers.length?S.offers.map(sk).join(", "):t("rv_none"),"offers")];
+  if(S.role==="seek"){
+    const help=el("div",null,S.photo?el("img",{src:S.photo.dataUrl,alt:t("photo_alt")}):null,S.text.trim()?el("div",null,S.text.trim()):(S.photo?el("div",{class:"muted"},t("rv_photo_only")):null));
+    rows.push(el("div",null,el("dt",null,t("rv_problem")),el("dd",null,help),el("button",{type:"button",class:"linkbtn",onclick:()=>jump(S.photo&&!S.text.trim()?"photo":"say")},t("rv_edit"))));
+  }
+  return el("dl",{class:"rv"},rows);
+}
+
+/* ================= actions ================= */
+const me=()=>({offers:S.offers.slice(),free:S.free.slice(),lang:S.lang,loc:S.loc});
+function showMode(m){S.mode=m;$("wizard").hidden=m!=="wizard";$("results").hidden=m!=="results";$("done").hidden=m!=="done";$("chart-card").hidden=m==="wizard"}
+function startSearch(){
+  showMode("results");S.analysis=S.token=S.matches=S.plan=S.blocked=S.pros=S.skillOverride=null;S.answer="";S.repairedDone=false;
+  window.scrollTo({top:0,behavior:"smooth"});
+  runAnalysis(S.text.trim(),false);
+}
+function editDetails(){S.step=Math.max(0,stepsFor(S.role).length-1);showMode("wizard");renderAll();window.scrollTo({top:0,behavior:"smooth"})}
+function resetAll(){
+  if(listening&&recog)try{recog.stop()}catch(e){}
+  Object.assign(S,{role:"",offers:[],name:"",free:[],loc:null,photo:null,text:"",step:0,aText:"",analysis:null,token:null,matches:null,plan:null,blocked:null,pros:null,
+    skillOverride:null,answer:"",repairedDone:false,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,busy:false,loading:"",planLoading:false,errMsg:""});
+  showMode("wizard");renderAll();window.scrollTo({top:0,behavior:"smooth"});
+}
 async function runAnalysis(text,keep){
-  if(S.busy)return;S.busy="analyze";$("analyze").disabled=true;
+  if(S.busy)return;S.busy="analyze";
   const keepAnswer=keep?S.answer:"",keepSkill=keep?S.skillOverride:null;
-  S.analysis=S.token=S.matches=S.plan=S.blocked=S.pros=S.skillOverride=null;S.answer=keepAnswer;S.repairedDone=false;
+  S.analysis=S.token=S.matches=S.plan=S.blocked=S.pros=S.skillOverride=null;S.answer=keepAnswer;S.repairedDone=false;S.errMsg="";
   S.loading=S.photo&&!STATIC?t("load_an_photo"):t("load_an");renderAll();
-  $("result").scrollIntoView({behavior:"smooth",block:"start"});
   try{
     const body={text,lang:S.lang};if(S.photo&&!STATIC)body.image={mime:S.photo.mime,data:S.photo.b64};
     const d=await api("api/analyze",body,110000);
-    if(d.blocked){setBlocked(d)}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.model=d.model||"";S.provider=d.provider||"";S.cached=!!d.cached;S.photoUsed=d.photo||"none";S.nlp=d.nlp||null;S.skillBy=d.skill_by||"";S.agrees=!!d.nlp_agrees;
-      S.text=text.slice(0,600).replace(/\s+/g," ");S.aLang=S.lang}
+    if(d.blocked){setBlocked(d)}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.model=d.model||"";S.provider=d.provider||"";S.cached=!!d.cached;S.photoUsed=d.photo||"none";
+      S.nlp=d.nlp||null;S.skillBy=d.skill_by||"";S.agrees=!!d.nlp_agrees;S.aText=text.replace(/\s+/g," ").trim().slice(0,600);S.aLang=S.lang}
   }catch(e){S.analysis=null;S.errMsg=e.name==="AbortError"?t("err_slow"):t("err_net")}
-  S.loading="";S.busy=false;$("analyze").disabled=false;
+  S.loading="";S.busy=false;
   if(S.analysis&&S.analysis.skill_needed==="unknown")S.skillOverride=keepSkill;
   if(S.analysis&&(S.analysis.skill_needed!=="unknown"||S.skillOverride))await doMatch();
   renderAll();
-  if(!S.analysis&&!S.blocked&&S.errMsg){$("result").replaceChildren(el("section",{class:"panel"},el("b",{style:"color:var(--red)"},S.errMsg)));S.errMsg=""}
 }
+const retryAnalysis=()=>runAnalysis(S.text.trim(),true);
 async function doMatch(){
   if(!S.analysis||!S.token)return;
   try{
-    const d=await api("api/match",{analysis:S.analysis,token:S.token,text:S.text,lang:S.aLang,me:me(),skill:S.skillOverride});
+    const d=await api("api/match",{analysis:S.analysis,token:S.token,text:S.aText,lang:S.aLang,me:me(),skill:S.skillOverride});
     if(d.blocked){setBlocked(d);S.matches=null}else{S.matches=d.matches;S.matchSkill=d.skill}
   }catch(e){S.matches=null}
   renderAll();
@@ -643,64 +699,192 @@ async function doPlan(id){
   if(S.busy)return;S.busy="plan";S.planFor=id;S.plan=null;S.planLoading=true;S.planErr="";renderAll();
   $("plan").scrollIntoView({behavior:"smooth",block:"start"});
   try{
-    const d=await api("api/plan",{analysis:S.analysis,token:S.token,text:S.text,lang:S.aLang,me:me(),skill:S.skillOverride||S.matchSkill,helper_id:id,answer:S.answer.trim()},110000);
+    const d=await api("api/plan",{analysis:S.analysis,token:S.token,text:S.aText,lang:S.aLang,me:me(),skill:S.skillOverride||S.matchSkill,helper_id:id,answer:S.answer.trim()},110000);
     if(d.blocked){setBlocked(d)}else{S.plan=d;S.planLang=S.lang;S.repairedDone=false}
   }catch(e){S.planErr=e.name==="AbortError"?t("err_slow"):t("err_net")}
   S.planLoading=false;S.busy=false;renderAll();
   if(S.planErr)$("plan").replaceChildren(el("section",{class:"panel"},el("b",{style:"color:var(--red)"},S.planErr)));
-  else if(S.plan)$("plan-card").scrollIntoView({behavior:"smooth",block:"start"});
+  else if(S.plan&&$("plan-card"))$("plan-card").scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function doRepaired(){
   try{const d=await api("api/repaired",{});S.repaired=d.repaired;S.repairedDone=true}catch(e){}
   renderAll();
+}
+async function loadPros(){
+  if(!S.blocked){S.pros=null;return}
+  S.prosLoading=true;renderPros();
+  const mine=S.blocked;
+  try{const d=await api("api/pros",{categories:S.blocked.categories,me:me()});if(S.blocked===mine)S.pros=d}catch(e){if(S.blocked===mine)S.pros={pros:[],trades:[]}}
+  S.prosLoading=false;renderPros();
+}
+function setBlocked(b){S.blocked=b;S.pros=null;loadPros()}
+async function startJoin(){
+  if(S.busy)return;S.busy="join";$("btn-next").disabled=true;
+  try{
+    const d=await api("api/join",{name:S.name.trim(),offers:S.offers,free:S.free,lang:S.lang,loc:S.loc});
+    S.profiles=d.profiles;S.stats=d.stats;
+    const n=await api("api/needy",{offers:S.offers,free:S.free,lang:S.lang,loc:S.loc});S.needy=n;S.done=d.profile;
+    showMode("done");window.scrollTo({top:0,behavior:"smooth"});
+  }catch(e){S.stepErr=t("join_err");const er=$("step-err");if(er)er.textContent=S.stepErr}
+  S.busy=false;$("btn-next").disabled=false;renderAll();
 }
 async function loadProfiles(){
   let d=null;
   try{d=await api("api/profiles");if(!d||!Array.isArray(d.profiles))d=null}catch(e){d=null}
   if(!d){try{await enableStatic();d=await api("api/profiles")}catch(e){d=null}}
   if(d){S.profiles=d.profiles;S.stats=d.stats;S.repaired=d.repaired;S.aiOn=!!d.ai_configured;S.aiProv=d.provider||"";S.models=d.models||[];S.proTotal=d.pro_count||36}
+  if(!ENG){try{const rules=await fetch("data/rules.json").then(r=>r.json());ENG=makeEngine(rules)}catch(e){}}
   renderAll();
 }
 async function setLang(l){
   if(l===S.lang)return;S.lang=l;renderAll();
-  if(S.blocked){loadPros();return}
-  // re-run the analysis (and plan) so the AI / rule text also switches language
-  if(S.busy||!S.analysis||!S.text)return;
-  const planId=S.plan?S.planFor:null;
-  await runAnalysis(S.text,true);
-  if(planId&&S.matches&&S.matches.some(m=>m.profile.id===planId))await doPlan(planId);
+  if(S.mode==="results"){
+    if(S.blocked){loadPros();return}
+    if(S.busy||!S.analysis||(!S.aText&&!S.photo))return;
+    const planId=S.plan?S.planFor:null;
+    await runAnalysis(S.text.trim(),true);
+    if(planId&&S.matches&&S.matches.some(m=>m.profile.id===planId))await doPlan(planId);
+  }
 }
 
-/* ---------- voice (Web Speech API) ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let recog=null,listening=false;
-function toggleMic(){
-  if(!SR){setStatus("v_na",true);return}
-  if(listening){recog.stop();return}
-  setStatus("");
-  recog=new SR();recog.lang=S.lang==="hi"?"hi-IN":"en-IN";recog.interimResults=true;recog.continuous=false;
-  const base=$("problem").value.trim();
-  recog.onresult=ev=>{let s="";for(const r of ev.results)s+=r[0].transcript;$("problem").value=(base?base+" ":"")+s};
-  recog.onerror=()=>setStatus("v_err",true);
-  recog.onend=()=>{listening=false;if(S.statusKey==="v_listening")setStatus("");$("mic").textContent=t("mic");$("mic").classList.remove("rec")};
-  try{recog.start();listening=true;setStatus("v_listening");$("mic").textContent=t("mic_stop");$("mic").classList.add("rec")}catch(e){setStatus("v_err",true)}
-}
+/* ================= results rendering ================= */
+const stale=()=>S.analysis&&S.aLang!==S.lang;
+function srcBadge(src,model,cached,prov){return src==="ai"?chip("✦ "+t(cached?"src_ai_cached":"src_ai")+(prov?" · "+(PROV[prov]||prov):"")+(model?" · "+shortModel(model):""),"gold"):chip(t("src_rules"),"soft")}
+function noteText(n){return n==="static"?t("note_static"):n==="no_key"?t("note_no_key"):t("note_fail")}
+function retryBtn(fn){return !STATIC&&S.aiOn?el("button",{class:"btn alt small",type:"button",disabled:!!S.busy,onclick:fn},t("retry_ai")):null}
 
-/* ---------- join form ---------- */
-async function doJoin(ev){
-  ev.preventDefault();
-  const vals=n=>[...document.querySelectorAll(`#join input[name=${n}]:checked`)].map(i=>i.value);
-  const body={name:$("j-name").value,level:$("j-level").value,area:$("j-area").value,offers:vals("offers"),needs:vals("needs"),languages:vals("langs"),available:vals("slots")};
-  const msg=$("join-msg");
-  const nm=body.name.trim();
-  if(nm.length<2||/\d{5,}|@|https?:|www\./i.test(nm)||!body.offers.length||!body.languages.length||!body.available.length){msg.textContent=t("j_err");return}
-  try{const d=await api("api/join",body);S.profiles=d.profiles;S.stats=d.stats;msg.textContent=t("j_ok");$("join").reset();await doMatch();}
-  catch(e){msg.textContent=t("j_err")}
-  renderAll();
+function renderSumbar(){
+  $("sumbar").replaceChildren(
+    el("span",{class:"who"},"👤 "+(S.name.trim()||t("sum_you"))),
+    S.loc?chip("📍 "+locText(S.loc),"plain"):null,
+    S.free.length?chip("🕒 "+S.free.map(s=>t("free_"+s)).join(", "),"plain"):null,
+    el("button",{class:"btn alt small",type:"button",onclick:editDetails},t("edit_details")),
+    el("button",{class:"btn alt small",type:"button",onclick:resetAll},t("new_search")));
+}
+function renderResult(){
+  const box=$("result");
+  if(S.loading){box.replaceChildren(el("section",{class:"panel"},el("div",{class:"loading"},el("div",{class:"spin"}),el("b",null,S.loading))));return}
+  box.replaceChildren();
+  if(S.blocked){box.append(blockCard(S.blocked));return}
+  if(S.errMsg&&!S.analysis){box.append(el("section",{class:"panel"},el("b",{style:"color:var(--red)"},S.errMsg),el("div",{class:"row"},el("button",{class:"btn small",type:"button",onclick:retryAnalysis},t("retry_ai")))));return}
+  const a=S.analysis;if(!a)return;const nlp=S.nlp;
+  box.append(el("section",{class:"panel"},
+    el("h2",null,el("span",{class:"num"},"✓"),t("s3"),srcBadge(S.source,S.model,S.cached,S.provider),S.source==="rules"?retryBtn(retryAnalysis):null),
+    S.source==="rules"?el("p",{class:"sub2"},noteText(S.note)):null,
+    S.photoUsed==="not_analysed"?el("p",{class:"sub2"},"📷 "+t("photo_not")):null,
+    stale()?el("p",{class:"sub2"},"⚠ "+t("stale")):null,
+    el("div",{class:"headline"},a.item),el("p",{style:"margin:0 0 6px"},a.problem),
+    a.visible_in_photo?el("div",{class:"box"},el("b",null,"📷 "+t("photo_seen")+": "),a.visible_in_photo):null,
+    el("div",{class:"chips"},chip("🛠 "+(a.skill_needed==="unknown"?t("unknown_skill"):sk(a.skill_needed)),"gold"),chip("✓ "+(a.ai_risk==="none"?t("risk_none"):t("risk_low")),"")),
+    nlp?el("div",{class:"box nlp"},el("b",null,"🧠 "+t("nlp_title")),
+      el("div",{class:"muted",style:"margin-top:4px"},`${t("nlp_lang")}: `,el("b",null,t("lang_"+nlp.language))),
+      el("div",{class:"muted"},t("nlp_words")+": ",nlp.keywords.length?"":t("nlp_none")),
+      nlp.keywords.length?el("div",{class:"chips"},nlp.keywords.map(k=>chip(k.word+" → "+sk(k.skill),"plain"))):null,
+      S.agrees?el("div",{style:"margin-top:6px;font-weight:600;color:var(--g7)"},"✓ "+t("nlp_agree")):null,
+      S.skillBy==="nlp"?el("div",{style:"margin-top:6px;font-weight:600;color:var(--g7)"},"✓ "+t("nlp_filled")):null):null,
+    el("h3",null,t("causes")),
+    el("div",null,a.causes.map(x=>el("div",{class:"cause"},el("span",{class:"meter l"+({low:1,medium:2,high:3})[x.confidence],title:t("conf_"+x.confidence)},el("i"),el("i"),el("i")),el("span",null,x.text),chip(t("conf_"+x.confidence),"plain")))),
+    el("h3",null,t("followup")),el("p",{style:"margin:0 0 8px"},a.follow_up),
+    el("label",{class:"lbl",for:"answer"},t("answer")),el("input",{type:"text",id:"answer",maxlength:"300",value:S.answer,oninput:e=>{S.answer=e.target.value}}),
+    el("h3",null,"🛡 "+t("s4")),el("div",{class:"okbox"},el("span",{"aria-hidden":"true"},"✅"),el("span",null,t("safe")))));
+}
+function blockCard(b){
+  return el("section",{class:"block",role:"alert"},el("h2",null,"⚠ "+t("blocked_title")),
+    el("ul",{style:"margin:6px 0;padding-left:20px"},b.categories.map(x=>el("li",null,t("c_"+x)))),
+    el("p",{style:"margin:8px 0 0"},el("b",null,t("blocked_advice"))),
+    b.emergency?el("div",{class:"em"},"☎ "+t("emergency")):null)}
+function personCard(m,i,kind){
+  const p=m.profile,nm=nameOf(p),isPro=kind==="pro",dist=distText(p.loc);
+  const pts=isPro?{trade:40,city:25,state:12,language:15,time:10,experience:10}:{skill:40,needs_mine:25,city:15,state:8,language:10,time:10};
+  const label=r=>isPro?t("pr_"+r):(kind==="needy"&&r==="skill"?t("rn_skill"):t("r_"+r));
+  return el("article",{class:"helper"+(i===0&&kind!=="needy"?" top":"")},
+    i===0&&kind!=="needy"?el("span",{class:"ribbon"},t("best")):null,
+    el("div",{class:"who-row"},el("div",{class:"av","aria-hidden":"true"},Array.from(nm)[0]||"?"),
+      el("div",null,el("h4",null,`${i+1}. ${nm}`),el("div",{class:"chips",style:"margin-top:3px"},
+        isPro?chip("🔧 "+LBL.trade[S.lang][p.trade],"gold"):null,isPro?chip(t("yrs",p.years),"plain"):(p.level?chip(t("lvl_"+p.level),"plain"):null),p.joined?chip(t("new_badge"),"gold"):null))),
+    el("div",{class:"scorebar","aria-label":`${t("score")} ${m.score}/100`},el("span",{class:"n"},m.score),el("div",{class:"track"},el("i",{style:`width:${m.score}%`})),el("span",{class:"muted"},"/100")),
+    kind==="peer"?el("div",null,chip(m.type==="two_way"?"⇄ "+t("two_way"):"→ "+t("one_way"),m.type==="two_way"?"gold":"")):null,
+    el("div",{class:"facts"},
+      el("div",null,el("b",null,"📍 "),locText(p.loc),dist?" · "+dist:""),
+      el("div",null,el("b",null,t("langs")+": "),p.languages.map(l=>t("l_"+l)).join(", ")),
+      kind==="peer"?el("div",null,el("b",null,t("offers")+": "),p.offers.map(sk).join(", ")):null,
+      kind==="peer"?el("div",null,el("b",null,t("needs")+": "),p.needs.length?p.needs.map(sk).join(", "):"–"):null,
+      kind==="needy"?el("div",null,el("b",null,t("wants")+": "),m.wants.map(sk).join(", ")):null,
+      el("div",null,el("b",null,t("avail")+": "),p.available.map(s=>t("free_"+s)).join(", "))),
+    el("div",{class:"muted"},t("why")),
+    el("ul",{class:"reasons"},m.reasons.map(r=>el("li",null,chip(`+${pts[r]} ${label(r)}`,"soft")))),
+    kind==="peer"?el("button",{class:"btn",type:"button",disabled:!!S.busy,onclick:()=>doPlan(p.id),style:"margin-top:auto"},S.busy==="plan"&&S.planFor===p.id?t("planning"):t("make_plan")):null);
+}
+function renderPros(){
+  const box=$("pros");box.replaceChildren();if(!S.blocked||S.mode!=="results")return;
+  const card=el("section",{class:"panel"},el("h2",null,el("span",{class:"num"},"🧰"),t("pros_title")));box.append(card);
+  if(S.prosLoading&&!S.pros){card.append(el("div",{class:"loading"},el("div",{class:"spin"}),el("b",null,t("pros_loading"))));return}
+  if(!S.pros||!S.pros.pros.length){card.append(el("p",null,t("pros_none")));return}
+  card.append(el("p",{class:"sub2"},t("pros_sub",S.proTotal||36)));
+  const g=el("div",{class:"hgrid"});card.append(g);S.pros.pros.forEach((m,i)=>g.append(personCard(m,i,"pro")));
+  card.append(el("p",{class:"muted",style:"margin:12px 0 0"},"ℹ️ "+t("pros_note")));
+}
+function renderHelpers(){
+  const box=$("helpers");box.replaceChildren();if(!S.analysis||S.blocked)return;
+  const skill=S.analysis.skill_needed!=="unknown"?S.analysis.skill_needed:S.skillOverride;
+  const offerN=skill?S.profiles.filter(p=>p.offers.includes(skill)).length:0;
+  const card=el("section",{class:"panel"},el("h2",null,el("span",{class:"num"},"4"),t("s5")),skill?el("p",{class:"sub2"},t("helpers_sub",S.profiles.length,offerN,sk(skill))):null);box.append(card);
+  if(S.analysis.skill_needed==="unknown"){
+    const sel=el("select",{id:"skill-pick","aria-label":t("choose_skill"),style:"max-width:320px"},OFFER_SKILLS.map(s=>el("option",{value:s},sk(s))));
+    if(S.skillOverride)sel.value=S.skillOverride;
+    card.append(el("p",null,t("choose_skill")),sel,el("div",{class:"row"},el("button",{class:"btn",type:"button",onclick:()=>{S.skillOverride=sel.value;S.plan=null;doMatch()}},t("find"))));
+  }
+  if(!S.matches)return;
+  if(!S.matches.length){card.append(el("p",null,t("no_match")));return}
+  const g=el("div",{class:"hgrid"});card.append(g);S.matches.forEach((m,i)=>g.append(personCard(m,i,"peer")));
+}
+function renderPlan(){
+  const box=$("plan");box.replaceChildren();if(S.blocked)return;
+  if(S.planLoading){box.append(el("section",{class:"panel"},el("div",{class:"loading"},el("div",{class:"spin"}),el("b",null,t("load_plan")))));return}
+  if(!S.plan)return;
+  const who={me:t("who_me"),helper:t("who_helper"),both:t("who_both")},cls={me:"",helper:"gold",both:"soft"};
+  const hp=S.matches&&S.matches.find(m=>m.profile.id===S.planFor);
+  box.append(el("section",{class:"panel",id:"plan-card"},
+    el("h2",null,el("span",{class:"num"},"5"),t("s6")+(hp?` · ${t("plan_with")} ${nameOf(hp.profile)}`:""),srcBadge(S.plan.source,S.plan.model,S.plan.cached,S.plan.provider),S.plan.source==="rules"?retryBtn(()=>doPlan(S.planFor)):null),
+    S.plan.source==="rules"?el("p",{class:"sub2"},noteText(S.plan.note)):null,
+    S.planLang!==S.lang?el("p",{class:"sub2"},"⚠ "+t("stale")):null,
+    el("ol",{class:"steps"},S.plan.plan.steps.map((s,i)=>el("li",null,el("div",{class:"n"},i+1),el("div",{class:"t"},chip(who[s.who],cls[s.who]),el("div",null,s.action))))),
+    el("div",{class:"gains"},el("div",{class:"gain me"},el("h4",null,"🌱 "+t("gain_me")),el("div",null,S.plan.plan.gain_me)),el("div",{class:"gain he"},el("h4",null,"🤝 "+t("gain_helper")),el("div",null,S.plan.plan.gain_helper))),
+    el("div",{class:"row",style:"margin-top:16px"},el("button",{class:"btn big",type:"button",disabled:S.repairedDone,onclick:doRepaired},S.repairedDone?"🎉 "+t("repaired_thanks"):t("repaired")))));
+}
+function renderDone(){
+  const box=$("done");box.replaceChildren();if(S.mode!=="done"||!S.done)return;
+  const nd=S.needy||{people:[],total:0};
+  box.append(el("section",{class:"card",style:"max-width:1000px"},
+    el("div",{class:"done-hero"},el("div",{class:"big","aria-hidden":"true"},"🎉"),el("h2",{style:"margin:6px 0;color:var(--g8)"},t("done_title",S.name.trim())),el("p",{class:"muted"},t("done_sub")),
+      el("div",{class:"chips",style:"justify-content:center"},chip("📍 "+locText(S.loc),"plain"),chip("🛠 "+S.offers.map(sk).join(", "),"gold"),chip("🕒 "+S.free.map(s=>t("free_"+s)).join(", "),"plain"))),
+    el("h3",{style:"font-size:1.15rem"},t("needy_title")),
+    nd.people.length?[el("p",{class:"sub2"},t("needy_sub",nd.total)),el("div",{class:"hgrid"},nd.people.map((m,i)=>personCard(m,i,"needy")))]:el("p",null,t("needy_none")),
+    el("div",{class:"row",style:"margin-top:18px"},el("button",{class:"btn",type:"button",onclick:resetAll},t("new_search")))));
+}
+function renderChart(){
+  const st=S.stats;const box=$("chart");box.replaceChildren();if(!st)return;
+  $("chart-sub").textContent=t("chart_sub",S.profiles.length);
+  const max=Math.max(1,...SKILLS.map(s=>Math.max(st.offering[s],st.needing[s])));
+  SKILLS.forEach(s=>{const o=st.offering[s],n=st.needing[s];
+    box.append(el("div",{class:"crow",role:"img","aria-label":`${sk(s)}: ${t("legend_off")} ${o}, ${t("legend_need")} ${n}`},el("div",{class:"nm"},SKILL_ICON[s]+" "+sk(s)),
+      el("div",null,el("div",{class:"bl"},el("span",{class:"cbar o",style:`width:${Math.round(o/max*78)}%`}),el("span",null,o)),
+      el("div",{class:"bl"},el("span",{class:"cbar n",style:`width:${Math.round(n/max*78)}%`}),el("span",null,n)))))});
+  let best=null,gap=0;SKILLS.forEach(s=>{const g=st.needing[s]-st.offering[s];if(g>gap){gap=g;best=s}});
+  $("gap").textContent="📊 "+(best?t("gap",sk(best),st.needing[best],st.offering[best]):t("gap_none"));
+}
+function renderAll(){
+  renderHeader();
+  if(S.mode==="wizard")renderStep(false);
+  if(S.mode==="results"){renderSumbar();renderResult();renderPros();renderHelpers();renderPlan()}
+  if(S.mode==="done")renderDone();
+  renderChart();
 }
 
 /*ENGINE-START*/
-/* Static demo engine: a port of the safety rules, NLP, matching and template plan in server.py.
-   All rule data comes from data/rules.json, the same file the Python server uses. No AI here. */
+/* Browser engine: a port of the safety rules, NLP, matching and template plan in server.py.
+   All rule data comes from data/rules.json, the same file the Python server uses. Used for the live NLP preview
+   in the speak/type step, and for the whole app in the static demo (GitHub Pages). */
 function makeEngine(DATA){
   const DEVA="\\u0900-\\u097F";
   const norm=s=>(s||"").normalize("NFC").replace(/[​-‍﻿]/g,"").replace(/़/g,"").replace(/ँ/g,"ं").toLowerCase();
@@ -716,7 +900,7 @@ function makeEngine(DATA){
   const KW_RE=Object.fromEntries(Object.entries(DATA.kw).map(([k,ws])=>[k,new RegExp(ws.map(w=>{w=norm(w);
       return hasDeva(w)?`(?<![${DEVA}])${w}[a-z0-9${DEVA}]*`:`(?<![a-z0-9])(?:${w})[a-z0-9${DEVA}]*`}).join("|"),"g")]));
   const SK=["tailoring","carpentry","cycle repair","phone basics","composting","gardening","plumbing","electrical"];
-  const AREAS=["a1","a2","a3","a4","a5"],SLOTS=["weekday_eve","weekend_morn","weekend_eve"],LEVELS=["beginner","intermediate","expert"],LG=["hi","en"];
+  const SLOTS=["weekday_eve","weekend_morn","weekend_eve"],LG=["hi","en"];
   const emergency=new Set(DATA.emergency);
   const safetyCheck=text=>{const t=norm(text);return Object.keys(RULE_RE).filter(k=>RULE_RE[k].test(t)).sort()};
   const planDanger=text=>PLAN_RE.test(norm(text));
@@ -751,33 +935,58 @@ function makeEngine(DATA){
     text=cleanText(text,600);
     const cats=safetyCheck(text);if(cats.length)return blockInfo(cats);
     const a=ruleAnalysis(text,lang),nl=nlp(text);const c=analysisBlock(a);if(c.size)return blockInfo([...c]);
-    return{blocked:false,analysis:a,source:"rules",note:"static",model:"",photo:"none",nlp:nl,skill_by:"keywords",nlp_agrees:false,token:"static"};
+    return{blocked:false,analysis:a,source:"rules",note:"static",model:"",provider:"",photo:"none",cached:false,nlp:nl,skill_by:"keywords",nlp_agrees:false,token:"static"};
+  }
+  function locMatch(a,b){
+    if(a.geo&&a.geo===b.geo)return"city";
+    if(a.state&&a.state===b.state&&a.country===b.country)return"state";
+    return null;
   }
   function score(p,skill,me){
     if(!p.offers.includes(skill))return null;
-    let s=40;const reasons=["skill"];const two=me.teach!=="none"&&p.needs.includes(me.teach);
-    if(two){s+=25;reasons.push("needs_mine")}
-    if(p.area===me.area){s+=15;reasons.push("area")}
+    let s=40;const reasons=["skill"];const swap=me.offers.filter(o=>p.needs.includes(o));
+    if(swap.length){s+=25;reasons.push("needs_mine")}
+    const w=locMatch(me.loc,p.loc);if(w){s+=w==="city"?15:8;reasons.push(w)}
     if(p.languages.includes(me.lang)){s+=10;reasons.push("language")}
-    if(p.available.includes(me.free)){s+=10;reasons.push("time")}
-    return{score:s,reasons,type:two?"two_way":"one_way"};
+    if(me.free.some(f=>p.available.includes(f))){s+=10;reasons.push("time")}
+    return{score:s,reasons,type:swap.length?"two_way":"one_way",swap};
   }
   function topMatches(skill,me,profiles,n=3){
     const rows=[];for(const p of profiles){const r=score(p,skill,me);if(r)rows.push({p,r,seq:p.seq||0})}
     rows.sort((a,b)=>b.r.score-a.r.score||b.seq-a.seq);
     return rows.slice(0,n).map(x=>({...x.r,profile:x.p}));
   }
+  function validateLoc(l){
+    if(!l||typeof l!=="object")throw new Error("loc");
+    const city=cleanText(l.city,80),country=cleanText(l.country,80);
+    const opt=v=>typeof v==="string"&&v.trim()?cleanText(v,80):"";
+    if(!Number.isInteger(l.geo)||l.geo<=0||l.geo>=1e8)throw new Error("geo");
+    const num=(v,lim)=>{v=v===undefined?0:v;if(typeof v!=="number"||Math.abs(v)>lim)throw new Error("coord");return Math.round(v*100)/100};
+    return{city,country,city_hi:opt(l.city_hi),state:opt(l.state),geo:l.geo,lat:num(l.lat,90),lon:num(l.lon,180)};
+  }
+  const pickList=(d,key,allowed,min)=>{const v=d[key];if(!Array.isArray(v)||v.some(x=>!allowed.includes(x))||new Set(v).size<min)throw new Error(key);return allowed.filter(x=>v.includes(x))};
   function validateMe(me){
-    if(!me||![...SK,"none"].includes(me.teach)||!AREAS.includes(me.area)||!SLOTS.includes(me.free)||!LG.includes(me.lang))throw new Error("me");
-    return me;
+    if(!me||typeof me!=="object"||!LG.includes(me.lang))throw new Error("me");
+    return{offers:pickList(me,"offers",SK,0),free:pickList(me,"free",SLOTS,1),lang:me.lang,loc:validateLoc(me.loc)};
   }
   function validateJoin(d){
     const name=cleanText(d.name,30);
-    if(name.length<2||/\d{5,}|@|https?:|www\./.test(name))throw new Error("name");
-    const pick=(key,allowed,min)=>{const v=d[key];if(!Array.isArray(v)||new Set(v).size<min||v.some(x=>!allowed.includes(x)))throw new Error(key);return allowed.filter(x=>v.includes(x))};
-    const offers=pick("offers",SK,1),needs=pick("needs",SK,0);
-    if(!LEVELS.includes(d.level)||!AREAS.includes(d.area))throw new Error("level/area");
-    return{name,name_hi:name,offers,needs,level:d.level,area:d.area,languages:pick("languages",LG,1),available:pick("available",SLOTS,1),joined:true};
+    if(name.length<2||/\d{5,}|@|https?:|www\./i.test(name))throw new Error("name");
+    if(!LG.includes(d.lang))throw new Error("lang");
+    return{name,name_hi:name,offers:pickList(d,"offers",SK.filter(s=>s!=="electrical"),1),needs:[],level:"",languages:[d.lang],available:pickList(d,"free",SLOTS,1),loc:validateLoc(d.loc),joined:true};
+  }
+  function needy(d,profiles){
+    const mine=pickList(d,"offers",SK.filter(s=>s!=="electrical"),1);
+    const me=validateMe({offers:mine,free:d.free,lang:d.lang,loc:d.loc});const rows=[];
+    for(const p of profiles){
+      const want=mine.filter(o=>p.needs.includes(o));if(!want.length)continue;
+      let s=40;const reasons=["skill"];const w=locMatch(me.loc,p.loc);if(w){s+=w==="city"?15:8;reasons.push(w)}
+      if(p.languages.includes(me.lang)){s+=10;reasons.push("language")}
+      if(me.free.some(f=>p.available.includes(f))){s+=10;reasons.push("time")}
+      rows.push({s,seq:p.seq||0,id:p.id,p,r:{score:s,reasons,wants:want}});
+    }
+    rows.sort((a,b)=>b.s-a.s||b.seq-a.seq||(a.id<b.id?-1:a.id>b.id?1:0));
+    return{people:rows.slice(0,3).map(x=>({...x.r,profile:x.p})),total:rows.length};
   }
   function templatePlan(a,skill,two,teach,lang){
     const i=lang==="en"?0:1,tpl=DATA.plan_tpl[lang];
@@ -791,9 +1000,9 @@ function makeEngine(DATA){
   function scorePro(p,trades,me){
     if(!trades.includes(p.trade))return null;
     let s=40;const reasons=["trade"];
-    if(p.area===me.area){s+=25;reasons.push("area")}
+    const w=locMatch(me.loc,p.loc);if(w){s+=w==="city"?25:12;reasons.push(w)}
     if(p.languages.includes(me.lang)){s+=15;reasons.push("language")}
-    if(p.available.includes(me.free)){s+=10;reasons.push("time")}
+    if(me.free.some(f=>p.available.includes(f))){s+=10;reasons.push("time")}
     if(p.years>=10){s+=10;reasons.push("experience")}
     return{score:s,reasons};
   }
@@ -807,7 +1016,7 @@ function makeEngine(DATA){
     picked.sort(cmp);return picked.slice(0,n).map(x=>({...x.r,profile:x.p}));
   }
   function stats(ps){const o={},n={};SK.forEach(s=>{o[s]=0;n[s]=0});ps.forEach(p=>{p.offers.forEach(s=>o[s]++);p.needs.forEach(s=>n[s]++)});return{offering:o,needing:n}}
-  return{norm,safetyCheck,planDanger,blockInfo,ruleAnalysis,nlp,analysisBlock,analyze,score,topMatches,validateMe,validateJoin,templatePlan,stats,cleanText,tradesFor,topPros,tradeCats:Object.keys(DATA.trade_map),SK};
+  return{norm,safetyCheck,planDanger,blockInfo,ruleAnalysis,nlp,analysisBlock,analyze,score,topMatches,validateMe,validateJoin,validateLoc,needy,templatePlan,stats,cleanText,tradesFor,topPros,tradeCats:Object.keys(DATA.trade_map),SK};
 }
 /*ENGINE-END*/
 
@@ -819,12 +1028,13 @@ function staticApi(path,d){
   const verified=()=>{
     const cats=new Set(E.safetyCheck(d.text||""));E.analysisBlock(d.analysis).forEach(c=>cats.add(c));
     return cats.size?E.blockInfo([...cats]):null};
-  if(path==="api/profiles"){const ps=allProfiles();return{profiles:ps,stats:E.stats(ps),repaired:REPAIRED,ai_configured:false,models:[],pro_count:PROS.length}}
+  if(path==="api/profiles"){const ps=allProfiles();return{profiles:ps,stats:E.stats(ps),repaired:REPAIRED,ai_configured:false,provider:"",models:[],pro_count:PROS.length}}
   if(path==="api/analyze"){if(!LANGS.includes(d.lang))throw new Error("lang");return E.analyze(d.text,d.lang)}
   if(path==="api/repaired"){REPAIRED++;return{repaired:REPAIRED}}
   if(path==="api/pros"){const c=d.categories;if(!Array.isArray(c)||!c.length||c.length>12||c.some(x=>!E.tradeCats.includes(x)))throw new Error("categories");
     const me=E.validateMe(d.me);return{trades:E.tradesFor(c),pros:E.topPros(c,me,PROS)}}
   if(path==="api/join"){if(JOINED.length>=50)throw new Error("limit");const p=E.validateJoin(d);p.id="j"+String(JOINED.length+1).padStart(2,"0");p.seq=JOINED.length+1;JOINED.push(p);const ps=allProfiles();return{profile:p,profiles:ps,stats:E.stats(ps)}}
+  if(path==="api/needy")return E.needy(d,allProfiles());
   if(path==="api/match"||path==="api/plan"){
     const b=verified();if(b)return b;
     const me=E.validateMe(d.me);let skill=d.analysis.skill_needed;
@@ -833,27 +1043,21 @@ function staticApi(path,d){
     let answer=d.answer||"";if(answer){answer=E.cleanText(answer,600);const c=E.safetyCheck(answer);if(c.length)return E.blockInfo(c)}
     const h=allProfiles().find(p=>p.id===d.helper_id);if(!h)throw new Error("helper");
     const r=E.score(h,skill,me);if(!r)throw new Error("helper_skill");
-    return{blocked:false,plan:E.templatePlan(d.analysis,skill,r.type==="two_way",me.teach,me.lang),source:"rules",note:"static",model:"",type:r.type};
+    return{blocked:false,plan:E.templatePlan(d.analysis,skill,r.type==="two_way",r.swap[0]||"none",me.lang),source:"rules",note:"static",model:"",provider:"",cached:false,type:r.type};
   }
   throw new Error("not_found");
 }
 async function enableStatic(){
   const [rules,prof,pro]=await Promise.all([fetch("data/rules.json").then(r=>r.json()),fetch("data/profiles.json").then(r=>r.json()),fetch("data/professionals.json").then(r=>r.json())]);
   ENG=makeEngine(rules);DEMO=prof.profiles;PROS=pro.professionals;STATIC=true;
-  $("static-note").hidden=false;$("privacy").hidden=true;
+  $("static-note").hidden=false;
 }
 
 /* ---------- wire up ---------- */
 $("btn-en").onclick=()=>setLang("en");$("btn-hi").onclick=()=>setLang("hi");
-$("analyze").onclick=doAnalyze;$("mic").onclick=toggleMic;$("join").addEventListener("submit",doJoin);
-$("photo").addEventListener("change",e=>onPhoto(e.target.files[0]));$("photo-remove").onclick=clearPhoto;
-const drop=$("drop");
-["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
-["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
-drop.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)onPhoto(f)});
-["teach","area","free"].forEach(id=>$(id).addEventListener("change",()=>{S.plan=null;if(S.blocked)loadPros();else if(S.analysis)doMatch()}));
-if(!SR){$("mic").disabled=true;setStatus("v_na",true)}
-applyStatic();renderProgress();loadProfiles();
+$("btn-back").onclick=()=>go(-1);$("btn-next").onclick=next;
+$("btn-skip").onclick=()=>{if(curStep()==="photo")S.photo=null;go(1)};
+showMode("wizard");renderAll();loadProfiles();
 </script>
 </body>
 </html>

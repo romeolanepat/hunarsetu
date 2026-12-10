@@ -32,7 +32,6 @@ MAX_TEXT = 600
 
 SKILLS = ["tailoring", "carpentry", "cycle repair", "phone basics",
           "composting", "gardening", "plumbing", "electrical"]
-AREAS = ["a1", "a2", "a3", "a4", "a5"]
 SLOTS = ["weekday_eve", "weekend_morn", "weekend_eve"]
 LEVELS = ["beginner", "intermediate", "expert"]
 LANGS = ["hi", "en"]
@@ -572,7 +571,7 @@ def _ask_analysis(text, lang, image):
     for attempt in range(2):
         try:
             raw = call_ai(ANALYZE_SYSTEM + "Write item, problem, causes[].text, follow_up and visible_in_photo in %s." % lang_name(lang),
-                          wrap_user(text), 2048, image=image)
+                          wrap_user(text or "(no written description: describe and analyse the attached photo only)"), 2048, image=image)
             model = raw.pop("_model", "") if isinstance(raw, dict) else ""
             provider = raw.pop("_provider", "") if isinstance(raw, dict) else ""
             return validate_analysis(raw), model, provider
@@ -582,8 +581,13 @@ def _ask_analysis(text, lang, image):
 
 
 def analyze(text, lang, image=None):
-    text = clean_input_text(text)
     image = validate_image(image)
+    if isinstance(text, str) and text.strip():
+        text = clean_input_text(text)
+    elif image and text in (None, ""):
+        text = ""  # photo only: the AI works from the picture; the safety rules still check everything it reports
+    else:
+        raise ValueError("empty")
     cats = safety_check(text)
     if cats:  # fixed rules run first; the AI is never asked about a blocked item
         return block_info(cats)
@@ -610,10 +614,10 @@ def analyze(text, lang, image=None):
                 (a, model, provider), cached = hit, True
                 photo = "used" if image else "none"
             else:
-                a, source = rule_analysis(text, lang), "rules"
+                a, source = rule_analysis(text or ("(photo only)" if lang == "en" else "(सिर्फ़ फोटो)"), lang), "rules"
                 photo = "not_analysed" if image else "none"
     except ValueError:
-        a, source, note = rule_analysis(text, lang), "rules", "invalid_ai_response"
+        a, source, note = rule_analysis(text or ("(photo only)" if lang == "en" else "(सिर्फ़ फोटो)"), lang), "rules", "invalid_ai_response"
         photo = "not_analysed" if image else "none"
     skill_by = "ai" if source == "ai" else "keywords"
     if a["skill_needed"] == "unknown" and nlp["skill"] != "unknown":
@@ -655,24 +659,46 @@ def stats(profiles):
     return {"offering": off, "needing": need}
 
 
+def validate_loc(loc):
+    """A place picked from the city list: {"city","city_hi","state","country","geo","lat","lon"}. Cities only, never a locality."""
+    if not isinstance(loc, dict):
+        raise ValueError("loc")
+    out = {"city": clean(loc.get("city"), 80), "country": clean(loc.get("country"), 80)}
+    for k in ("city_hi", "state"):
+        v = loc.get(k, "")
+        out[k] = clean(v, 80) if isinstance(v, str) and v.strip() else ""
+    geo = loc.get("geo")
+    if not isinstance(geo, int) or isinstance(geo, bool) or not (0 < geo < 100_000_000):
+        raise ValueError("geo")
+    out["geo"] = geo
+    for k, lim in (("lat", 90), ("lon", 180)):
+        v = loc.get(k, 0)
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or abs(v) > lim:
+            raise ValueError(k)
+        out[k] = round(float(v), 2)
+    return out
+
+
+def _pick(d, key, allowed, minimum):
+    v = d.get(key)
+    if not isinstance(v, list) or any(x not in allowed for x in v) or len(set(v)) < minimum:
+        raise ValueError(key)
+    return [x for x in allowed if x in v]
+
+
 def validate_join(d):
+    """A new helper from the onboarding flow: name, the work they can help with, free time, city. Language = the page language."""
     if not isinstance(d, dict):
         raise ValueError("body")
     name = clean(d.get("name"), 30)
     if len(name) < 2 or re.search(r"\d{5,}|@|https?:|www\.", name):
         raise ValueError("name")
-
-    def pick(key, allowed, minimum):
-        v = d.get(key)
-        if not isinstance(v, list) or not (minimum <= len(set(v)) <= len(allowed)) or any(x not in allowed for x in v):
-            raise ValueError(key)
-        return [x for x in allowed if x in v]
-    offers = pick("offers", SKILLS, 1)
-    needs = pick("needs", SKILLS, 0)
-    if d.get("level") not in LEVELS or d.get("area") not in AREAS:
-        raise ValueError("level/area")
-    return {"name": name, "name_hi": name, "offers": offers, "needs": needs, "level": d["level"], "area": d["area"],
-            "languages": pick("languages", LANGS, 1), "available": pick("available", SLOTS, 1), "joined": True}
+    offers = _pick(d, "offers", [x for x in SKILLS if x != "electrical"], 1)  # nobody joins as a DIY electrician here
+    lang = d.get("lang")
+    if lang not in LANGS:
+        raise ValueError("lang")
+    return {"name": name, "name_hi": name, "offers": offers, "needs": [], "level": "", "languages": [lang],
+            "available": _pick(d, "free", SLOTS, 1), "loc": validate_loc(d.get("loc")), "joined": True}
 
 
 def add_profile(d):
@@ -687,33 +713,42 @@ def add_profile(d):
 
 
 def validate_me(me):
-    if not isinstance(me, dict):
+    """Who is asking: the work they can offer in return (may be empty), free-time slots, language, city."""
+    if not isinstance(me, dict) or me.get("lang") not in LANGS:
         raise ValueError("me")
-    out = {"teach": me.get("teach"), "area": me.get("area"), "free": me.get("free"), "lang": me.get("lang")}
-    if out["teach"] not in SKILLS + ["none"] or out["area"] not in AREAS or out["free"] not in SLOTS or out["lang"] not in LANGS:
-        raise ValueError("me")
-    return out
+    return {"offers": _pick(me, "offers", SKILLS, 0), "free": _pick(me, "free", SLOTS, 1), "lang": me["lang"],
+            "loc": validate_loc(me.get("loc"))}
+
+
+def loc_match(a, b):
+    """'city' if it is the same city, 'state' if the same state (and country), else None."""
+    if a.get("geo") and a.get("geo") == b.get("geo"):
+        return "city"
+    if a.get("state") and a.get("state") == b.get("state") and a.get("country") == b.get("country"):
+        return "state"
+    return None
 
 
 def score_profile(p, skill, me):
-    """40 skill + 25 they need what I teach + 15 same area + 10 shared language + 10 same free time."""
+    """40 skill + 25 they need something I can offer + 15 same city (8 same state) + 10 shared language + 10 shared free time."""
     if skill not in p["offers"]:
         return None
     s, reasons = 40, ["skill"]
-    two_way = me["teach"] != "none" and me["teach"] in p["needs"]
-    if two_way:
+    swap = [o for o in me["offers"] if o in p["needs"]]
+    if swap:
         s += 25
         reasons.append("needs_mine")
-    if p["area"] == me["area"]:
-        s += 15
-        reasons.append("area")
+    where = loc_match(me["loc"], p["loc"])
+    if where:
+        s += 15 if where == "city" else 8
+        reasons.append(where)
     if me["lang"] in p["languages"]:
         s += 10
         reasons.append("language")
-    if me["free"] in p["available"]:
+    if set(me["free"]) & set(p["available"]):
         s += 10
         reasons.append("time")
-    return {"score": s, "reasons": reasons, "type": "two_way" if two_way else "one_way"}
+    return {"score": s, "reasons": reasons, "type": "two_way" if swap else "one_way", "swap": swap}
 
 
 def top_matches(skill, me, profiles=None, n=3):
@@ -724,6 +759,33 @@ def top_matches(skill, me, profiles=None, n=3):
             rows.append((r["score"], p.get("seq", 0), p, r))
     rows.sort(key=lambda x: (-x[0], -x[1]))  # newest joined profile wins ties
     return [dict(r, profile=p) for _, _, p, r in rows[:n]]
+
+
+def do_needy(d):
+    """For a new helper: nearby people whose needs match the work this helper offers (code, not AI)."""
+    if not isinstance(d, dict):
+        raise ValueError("body")
+    mine = _pick(d, "offers", [x for x in SKILLS if x != "electrical"], 1)
+    me = validate_me({"offers": mine, "free": d.get("free"), "lang": d.get("lang"), "loc": d.get("loc")})
+    rows = []
+    for p in all_profiles():
+        want = [o for o in mine if o in p["needs"]]
+        if not want:
+            continue
+        s, reasons = 40, ["skill"]
+        where = loc_match(me["loc"], p["loc"])
+        if where:
+            s += 15 if where == "city" else 8
+            reasons.append(where)
+        if me["lang"] in p["languages"]:
+            s += 10
+            reasons.append("language")
+        if set(me["free"]) & set(p["available"]):
+            s += 10
+            reasons.append("time")
+        rows.append((s, p.get("seq", 0), p["id"], p, {"score": s, "reasons": reasons, "wants": want}))
+    rows.sort(key=lambda x: (-x[0], -x[1], x[2]))
+    return {"people": [dict(r, profile=p) for _, _, _, p, r in rows[:3]], "total": len(rows)}
 
 
 def verified_analysis(d):
@@ -774,17 +836,18 @@ def trades_for(categories):
 
 
 def score_pro(p, trades, me):
-    """40 right trade + 25 same area + 15 shared language + 10 same free time + 10 ten or more years of experience."""
+    """40 right trade + 25 same city (12 same state) + 15 shared language + 10 shared free time + 10 ten or more years of experience."""
     if p["trade"] not in trades:
         return None
     s, reasons = 40, ["trade"]
-    if p["area"] == me["area"]:
-        s += 25
-        reasons.append("area")
+    where = loc_match(me["loc"], p["loc"])
+    if where:
+        s += 25 if where == "city" else 12
+        reasons.append(where)
     if me["lang"] in p["languages"]:
         s += 15
         reasons.append("language")
-    if me["free"] in p["available"]:
+    if set(me["free"]) & set(p["available"]):
         s += 10
         reasons.append("time")
     if p["years"] >= 10:
@@ -892,10 +955,10 @@ def do_plan(d):
     if not r:
         raise ValueError("helper_skill")
     two_way = r["type"] == "two_way"
-    teach = me["teach"]
+    teach = r["swap"][0] if r["swap"] else "none"
     payload = {
         "item": a["item"], "problem": a["problem"], "skill_needed": skill, "likely_causes": [c["text"] for c in a["causes"]],
-        "my_answer_to_follow_up": answer, "i_can_teach": teach if teach != "none" else "nothing in particular",
+        "my_answer_to_follow_up": answer, "i_can_teach": r["swap"] or "nothing in particular",
         "helper_offers": helper["offers"], "helper_needs": helper["needs"], "helper_level": helper["level"],
         "two_way_swap": two_way,
     }
@@ -938,13 +1001,13 @@ class Handler(BaseHTTPRequestHandler):
         host = (self.headers.get("Host") or "").lower()
         return host.split(":")[0] in ("127.0.0.1", "localhost")
 
-    def _send(self, code, body, ctype="application/json; charset=utf-8"):
+    def _send(self, code, body, ctype="application/json; charset=utf-8", cache="no-store"):
         if isinstance(body, (dict, list)):
             body = json.dumps(body, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Content-Security-Policy",
@@ -962,6 +1025,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, (BASE / "index.html").read_bytes(), "text/html; charset=utf-8")
             except OSError:
                 return self._send(404, {"error": "index.html missing"})
+        if path in ("/data/rules.json", "/data/cities.json"):  # the only data files the page may read directly
+            try:
+                big = path.endswith("cities.json")
+                return self._send(200, (BASE / path.lstrip("/")).read_bytes(), "application/json; charset=utf-8",
+                                  "public, max-age=3600" if big else "no-store")
+            except OSError:
+                return self._send(404, {"error": "missing"})
         if path == "/api/profiles":
             ps = all_profiles()
             return self._send(200, {"profiles": ps, "stats": stats(ps), "repaired": _repaired,
@@ -995,6 +1065,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, do_plan(d))
             if path == "/api/pros":
                 return self._send(200, do_pros(d))
+            if path == "/api/needy":
+                return self._send(200, do_needy(d))
             if path == "/api/join":
                 p = add_profile(d)
                 ps = all_profiles()
