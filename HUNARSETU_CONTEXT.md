@@ -1,6 +1,6 @@
 # HunarSetu: complete project context (handoff file)
 
-Read this first when starting a new chat. It records what the project is, what the owner asked for (verbatim where it matters), every decision taken, how the code works, how it was tested, the live state of GitHub/Pages/keys, what is unfinished, and the traps already hit. Last updated: 2026-12-10. Merged to `main` (PR #2), 116 tests passing. Newest change: the skill-gap chart moved to a page of its own (section 11a).
+Read this first when starting a new chat. It records what the project is, what the owner asked for (verbatim where it matters), every decision taken, how the code works, how it was tested, the live state of GitHub/Pages/keys, what is unfinished, and the traps already hit. Last updated: 2026-12-10. Merged to `main` (PR #2), 117 tests passing. Newest change: the skill-gap chart moved to a page of its own (section 11a).
 
 ---
 
@@ -321,7 +321,7 @@ The owner asked (2026-12-10) for the skill-gap chart to be **its own page, not o
 
 ## 13. Testing
 
-**Unit/integration:** `python test_app.py` (no key, no internet needed; 116 tests, about 2 s). Classes: Safety, Analysis, Matching, Join, Plan, HTTP, StaticDemoParity (Node-based parity of safety/NLP/professionals/i18n keys; skipped if Node missing), Photo, ModelFallback, NLP, DemoCoverage (every skill always yields 3 matches for every combination of city/time/language; Patna has a local helper for every skill), AiCache, ForeignScript, Professionals, OpenRouter (mocked HTTP; includes the free-variant and photo-routing checks), CityData, HelperJourney, RunBat (static checks on the batch file, which cannot be executed on Linux). The tests never read `.env` (they clear AI env vars and mock `call_gemini` / `_post_openrouter`).
+**Unit/integration:** `python test_app.py` (no key, no internet needed; 117 tests, about 2 s). Classes: Safety, Analysis, Matching, Join, Plan, HTTP, StaticDemoParity (Node-based parity of safety/NLP/professionals/i18n keys; skipped if Node missing), Photo, ModelFallback, NLP, DemoCoverage (every skill always yields 3 matches for every combination of city/time/language; Patna has a local helper for every skill), AiCache, ForeignScript, Professionals, OpenRouter (mocked HTTP; includes the free-variant and photo-routing checks), CityData, HelperJourney, RunBat (static checks on the batch file, which cannot be executed on Linux). The tests never read `.env` (they clear AI env vars and mock `call_gemini` / `_post_openrouter`).
 
 **Browser audits (need Node + Playwright; run from `tools/e2e`; servers on 8123 (real server) and 8124 (`python -m http.server 8124` in the repo root = static mode)):**
 - `node audit_onboarding.js <server|static|live> <desk|mob>`: about 100 checks of the full flow in both roles: step order, validation messages, city search (Patna, Pune, Sydney, New York, London, Tokyo, Dhaka, Nairobi, Sao Paulo, Mumbai, Hindi names, locality exclusion, "No city found", typed-in place), photo add/remove/skip, simulated voice (mocks `SpeechRecognition`), live NLP, review card (image instead of words), results, plan, Hindi switch with no English leftovers, start over, blocked flow with professionals, helper journey and optional work update, stray "null/undefined" check, horizontal overflow, console errors. `live` targets the real GitHub Pages URL.
@@ -367,6 +367,7 @@ The owner asked (2026-12-10) for the skill-gap chart to be **its own page, not o
 - **GeoNames `name` has diacritics** ("Bhagalpur" stored as a native spelling): display uses the ASCII name when present. `cities1000` also contains tiny admin-seat villages (population under 1,000).
 - **Gemini 3.8 flash overload (503)** is frequent: the fallback model chain, retries and cooldown exist for this. A 400 "API key not valid" means a bad key, not a bad model name.
 - **Tooling quirks in the cloud assistant:** the Write tool refuses to overwrite a file not Read in the same session; `pkill -f server.py` also kills your own test servers; long `sleep`s are blocked (use a polling loop or Monitor); Python heredoc patching with exact-match `replace` + `assert count == 1` was the safest edit method.
+- **`run.bat` must be CRLF.** It was stored with Unix LF endings, which cmd.exe can mis-parse; `.gitattributes` (`run.bat text eol=crlf`) and a test now pin it. Open item 3 (never run on Windows) is why this hid for so long.
 - **`run.bat` is parsed as whole blocks by cmd.exe.** An unescaped `)` inside an `if ... (` block -- even in the middle of an echo message, e.g. `echo ... (or GEMINI_API_KEY= for Gemini).` -- closes the block early and the file dies with `. was unexpected at this time.` before a single line runs. This was shipped once and broke the owner's run. There is no cmd.exe in the sandbox, so the `RunBat` test class checks the file statically instead; keep parentheses out of echo lines.
 - **Never trust a model's Hindi without a human check**; Hindi UI strings were written by the assistant and have not been reviewed.
 
@@ -376,12 +377,13 @@ The owner asked (2026-12-10) for the skill-gap chart to be **its own page, not o
 
 Must-do for the owner / next chat:
 1. **Switch GitHub Pages to `main`** (Settings -> Pages -> Source: branch `main`, folder `/ (root)`), then delete `claude/clever-clarke-62n6cp`. Not urgent: both branches currently point at the same commit, so the live site is correct. It matters because every future merge to `main` otherwise needs a second push to the Pages branch to go live.
-2. **Real microphone check on a PC** (Chrome, allow mic): say "my kitchen tap is dripping" and "मेरी साइकिल का टायर पंक्चर हो गया है" at "Tell us what is wrong"; the words must appear in the box.
-3. **Run `run.bat` on the owner's Windows PC** with a real key; confirm "AI ready" chip and "Written by AI".
-4. **OpenRouter real test** with the owner's free key (model names may have changed; update `OPENROUTER_MODEL`/fallbacks from https://openrouter.ai/models?max_price=0).
-5. **Hindi review** by a Hindi speaker (all `hi` strings in `T`, `HI_PLACE`, template plans in `rules.json`).
-6. **Fill `COLLABORATION_STATEMENT.md`** truthfully (placeholders), as the original brief requires.
-7. **Rotate the leaked Gemini keys.**
+2. **The shared link has no AI, by design.** https://romeolanepat.github.io/hunarsetu/ is the static demo: Pages serves files only, so there is no server and no key, and every answer is keyword rules labelled "not AI". Anyone the owner shares it with sees the full flow -- onboarding, city search, matching, safety blocks, professionals, skill-gap page, Hindi -- but not the AI. The AI runs only locally via `run.bat` with a key, or on a host that can keep a key secret (section 14, never done).
+3. **Real microphone check on a PC** (Chrome, allow mic): say "my kitchen tap is dripping" and "मेरी साइकिल का टायर पंक्चर हो गया है" at "Tell us what is wrong"; the words must appear in the box.
+4. **Run `run.bat` on the owner's Windows PC** with a real key; confirm "AI ready" chip and "Written by AI".
+5. **OpenRouter real test** with the owner's free key (model names may have changed; update `OPENROUTER_MODEL`/fallbacks from https://openrouter.ai/models?max_price=0).
+6. **Hindi review** by a Hindi speaker (all `hi` strings in `T`, `HI_PLACE`, template plans in `rules.json`).
+7. **Fill `COLLABORATION_STATEMENT.md`** truthfully (placeholders), as the original brief requires.
+8. **Rotate the leaked Gemini keys.**
 
 Done since this file was first written:
 - **Skill gap moved to its own page** (`#skills`, header link, Back button, hash routing) and taken off the home/onboarding and results views -- section 11a. Verified: 109 unit tests, plus `audit_onboarding.js` green on `static desk`, `server desk`, `static mob` **and `live`** (the real GitHub Pages site). Merged to `main` and deployed on 2026-12-10; the live home page now shows no chart at all, and https://romeolanepat.github.io/hunarsetu/#skills opens the page directly.
