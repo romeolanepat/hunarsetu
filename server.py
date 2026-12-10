@@ -61,8 +61,12 @@ def cfg():
     return os.environ.get("GEMINI_API_KEY", "").strip(), os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
 
 
-OR_DEFAULT_MODEL = "google/gemma-4-31b-it:free"
-OR_DEFAULT_FALLBACKS = "google/gemma-4-26b-a4b-it:free,openrouter/free,nvidia/nemotron-3.5-super-vl:free"
+OR_DEFAULT_MODEL = "nvidia/nemotron-3.5-lightning:free"
+OR_DEFAULT_FALLBACKS = ("google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free,"
+                        "openrouter/free,nvidia/nemotron-3.5-super-vl:free")
+# Models that take text only. A photo sent to one of these is refused (HTTP 400), which would also put the
+# model in the 60 s cooldown and so slow down the next text request, so a request carrying a photo skips them.
+OR_TEXT_ONLY_DEFAULT = "nvidia/nemotron-3.5-lightning:free,nvidia/nemotron-3.5-lightning"
 OR_URL = "https://openrouter.ai/api/v1/chat/completions"
 _OR_MODEL_RE = re.compile(r"[A-Za-z0-9._:/~-]+")
 
@@ -71,14 +75,26 @@ def or_cfg():
     return os.environ.get("OPENROUTER_API_KEY", "").strip(), os.environ.get("OPENROUTER_MODEL", "").strip() or OR_DEFAULT_MODEL
 
 
-def or_model_chain():
+def or_model_chain(image=False):
+    """Primary model first, then the fallbacks. With a photo, text-only models are left out so the picture
+    goes straight to a model that can actually see it."""
     _, primary = or_cfg()
     extra = os.environ.get("OPENROUTER_FALLBACK_MODELS", OR_DEFAULT_FALLBACKS)
     out = []
     for m in [primary] + [x.strip() for x in extra.split(",")]:
         if m and _OR_MODEL_RE.fullmatch(m) and m not in out:
             out.append(m)
+    if image:
+        blind = or_text_only()
+        seeing = [m for m in out if m not in blind]
+        if seeing:  # if every model in the chain is text-only, keep the chain as it is and let it fall back
+            return seeing
     return out
+
+
+def or_text_only():
+    raw = os.environ.get("OPENROUTER_TEXT_ONLY_MODELS", OR_TEXT_ONLY_DEFAULT)
+    return {x.strip() for x in raw.split(",") if x.strip()}
 
 
 def active_providers():
@@ -308,7 +324,7 @@ def call_openrouter(system, user, max_tokens=2048, image=None):
     timeout = 60 if image else 40
     deadline = time.time() + 90
     last, data, used = "unknown", None, None
-    for model in ordered_models(or_model_chain(), "or:"):
+    for model in ordered_models(or_model_chain(bool(image)), "or:"):
         for attempt in range(2):
             if time.time() > deadline:
                 break

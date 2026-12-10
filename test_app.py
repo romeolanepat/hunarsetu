@@ -897,6 +897,48 @@ class OpenRouter(unittest.TestCase):
         import urllib.error
         return urllib.error.HTTPError("http://x", code, "err", {}, None)
 
+    def test_default_model_is_the_free_variant(self):
+        """The paid slug and the free slug differ only by ":free"; the project runs on free models."""
+        self.assertTrue(server.OR_DEFAULT_MODEL.endswith(":free"), server.OR_DEFAULT_MODEL)
+        self.assertEqual(server.OR_DEFAULT_MODEL, "nvidia/nemotron-3.5-lightning:free")
+        for m in server.OR_DEFAULT_FALLBACKS.split(","):
+            self.assertTrue(m.strip().endswith(":free") or m.strip() == "openrouter/free", m)
+
+    def test_a_photo_skips_text_only_models(self):
+        os.environ["OPENROUTER_MODEL"] = "nvidia/nemotron-3.5-lightning:free"
+        os.environ["OPENROUTER_FALLBACK_MODELS"] = "sees-a:free, sees-b:free"
+        self.assertEqual(server.or_model_chain(), ["nvidia/nemotron-3.5-lightning:free", "sees-a:free", "sees-b:free"])
+        self.assertEqual(server.or_model_chain(image=True), ["sees-a:free", "sees-b:free"])
+        tried = []
+
+        def fake(model, key, body, timeout):
+            tried.append(model)
+            return self._ok()
+
+        server._post_openrouter = fake
+        server.call_openrouter("sys", "user", image={"mime": "image/jpeg", "data": "AAAA"})
+        self.assertEqual(tried, ["sees-a:free"])  # the text-only model was never asked to look at the photo
+
+    def test_text_request_still_uses_the_text_only_model_first(self):
+        os.environ["OPENROUTER_MODEL"] = "nvidia/nemotron-3.5-lightning:free"
+        os.environ["OPENROUTER_FALLBACK_MODELS"] = "sees-a:free"
+        tried = []
+
+        def fake(model, key, body, timeout):
+            tried.append(model)
+            return self._ok()
+
+        server._post_openrouter = fake
+        server.call_openrouter("sys", "user")
+        self.assertEqual(tried, ["nvidia/nemotron-3.5-lightning:free"])
+
+    def test_photo_keeps_the_chain_when_every_model_is_text_only(self):
+        """Never end up with an empty chain: fall back to trying them, and the text-only retry handles it."""
+        os.environ["OPENROUTER_MODEL"] = "nvidia/nemotron-3.5-lightning:free"
+        os.environ["OPENROUTER_FALLBACK_MODELS"] = "nvidia/nemotron-3.5-lightning"
+        self.assertEqual(server.or_model_chain(image=True),
+                         ["nvidia/nemotron-3.5-lightning:free", "nvidia/nemotron-3.5-lightning"])
+
     def test_chain_and_provider_order(self):
         self.assertEqual(server.or_model_chain(), ["m-a:free", "m-b:free", "m-c:free"])
         self.assertEqual(server.active_providers(), ["openrouter"])
@@ -1197,6 +1239,57 @@ class HelperJourney(unittest.TestCase):
             self.assertEqual((st, len(n["people"])), (200, 3))
         finally:
             srv.shutdown()
+
+
+class RunBat(unittest.TestCase):
+    """run.bat cannot be executed here (no cmd.exe), so check the one thing that silently breaks it.
+
+    cmd.exe parses a whole `if ... (` block in one go, so an unescaped ")" inside the block -- in the middle
+    of an echo message, say -- closes the block early and the file dies with "was unexpected at this time."
+    before anything runs. This happened once; the test is here so it cannot happen again.
+    """
+
+    def lines(self):
+        base = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(base, "run.bat"), encoding="utf-8") as fh:
+            return [ln.rstrip("\r\n") for ln in fh]
+
+    def test_no_unescaped_parentheses_outside_block_delimiters(self):
+        bad = []
+        for i, raw in enumerate(self.lines(), 1):
+            line = raw.strip()
+            if line == ")" or line.endswith("("):  # opening and closing a block is what parentheses are for
+                continue
+            cleaned = line.replace("^(", "").replace("^)", "")  # escaped ones are fine
+            if "(" in cleaned or ")" in cleaned:
+                bad.append("line %d: %s" % (i, line))
+        self.assertEqual(bad, [], "unescaped parentheses would break the batch block:\n" + "\n".join(bad))
+
+    def test_blocks_are_balanced(self):
+        depth = 0
+        for raw in self.lines():
+            line = raw.strip()
+            if line.endswith("("):
+                depth += 1
+            elif line == ")":
+                depth -= 1
+            self.assertGreaterEqual(depth, 0, "a block closes before it opens")
+        self.assertEqual(depth, 0, "a block is left open")
+
+    def test_windows_line_endings(self):
+        """A .bat file is read by cmd.exe, which expects CRLF; LF-only files misbehave in block constructs."""
+        base = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(base, "run.bat"), "rb") as fh:
+            raw = fh.read()
+        self.assertNotIn(b"\n", raw.replace(b"\r\n", b""), "run.bat has lone LF line endings; it must be CRLF")
+        self.assertIn(b"\r\n", raw)
+
+    def test_it_still_does_its_job(self):
+        text = "\n".join(self.lines())
+        self.assertIn("copy .env.example .env", text)       # makes the .env if there is none
+        self.assertIn("OPENROUTER_API_KEY", text)           # tells the user which key to paste
+        self.assertIn("server.py --open", text)             # the server opens the browser once listening
+        self.assertIn('cd /d "%~dp0"', text)                # works from any folder, spaces in the path included
 
 
 if __name__ == "__main__":
