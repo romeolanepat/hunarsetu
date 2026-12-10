@@ -286,6 +286,10 @@ src_ai:"Written by AI",src_ai_cached:"AI answer saved from earlier",src_rules:"N
 note_no_key:"No API key is set, so the AI was not used.",note_fail:"The AI did not answer in time or gave an unusable answer, so keyword rules were used.",note_static:"Demo mode: no AI is used here.",
 photo_not:"Your photo could not be analysed this time.",retry_ai:"↻ Try AI again",stale:"This text was written in the language you used earlier. Press “Try AI again” to get it in this language.",
 nlp_agree:"The AI and the keyword check agree on the skill.",nlp_filled:"The AI was unsure, so the keyword check chose the skill.",nlp_title:"Language and keyword check (runs on this computer, no AI)",
+scope_none:"We could not match this to the kinds of repair HunarSetu covers",
+scope_body:"HunarSetu helps neighbours mend and save things instead of throwing them away: clothes and bags, furniture, cycles, phones, plants, compost and taps. If your problem is one of those, please say what is broken and since when. If it is something else, HunarSetu cannot help with it yet.",
+scope_hint:"HunarSetu is for mending things: clothes and bags, furniture, cycles, phones, plants, compost and taps.",
+safe_unmatched:"Safety check passed: none of the dangerous words were found in what you wrote. We did not recognise the item, so stop and ask a qualified repairer if anything feels unsafe.",
 unknown_skill:"unknown",s4:"Safety check",safe:"Safety check passed: this looks like an ordinary hand-tool repair. Stop and ask a qualified repairer if anything feels unsafe.",
 blocked_title:"Not safe to repair yourself",blocked_advice:"Please do not try to repair this yourself. Contact a qualified professional (listed below). No DIY steps or peer helpers are shown for this item.",
 emergency:"Fire or gas leak: move away from it and call 112 now.",
@@ -349,6 +353,10 @@ src_ai:"AI ने लिखा",src_ai_cached:"पहले का सहेज�
 note_no_key:"API कुंजी सेट नहीं है, इसलिए AI इस्तेमाल नहीं हुआ।",note_fail:"AI ने समय पर जवाब नहीं दिया या जवाब काम का नहीं था, इसलिए कीवर्ड नियम चले।",note_static:"डेमो मोड: यहाँ AI इस्तेमाल नहीं होता।",
 photo_not:"इस बार आपकी फोटो का विश्लेषण नहीं हो सका।",retry_ai:"↻ AI से फिर कोशिश कीजिए",stale:"यह पाठ आपकी पिछली भाषा में लिखा गया था। इस भाषा में पाने के लिए “AI से फिर कोशिश कीजिए” दबाइए।",
 nlp_agree:"हुनर के बारे में AI और कीवर्ड जाँच एकमत हैं।",nlp_filled:"AI को पक्का नहीं था, इसलिए कीवर्ड जाँच ने हुनर चुना।",nlp_title:"भाषा और कीवर्ड जाँच (इसी कंप्यूटर पर चलती है, AI नहीं)",
+scope_none:"हम इसे हुनरसेतु की मरम्मत श्रेणियों से नहीं जोड़ पाए",
+scope_body:"हुनरसेतु चीज़ों को फेंकने के बजाय पड़ोसियों की मदद से ठीक करने के लिए है: कपड़े और बैग, फ़र्नीचर, साइकिल, फ़ोन, पौधे, खाद और नल। अगर आपकी समस्या इनमें से है, तो बताइए क्या टूटा है और कब से। अगर कुछ और है, तो हुनरसेतु अभी उसमें मदद नहीं कर सकता।",
+scope_hint:"हुनरसेतु इनकी मरम्मत में मदद करता है: कपड़े और बैग, फ़र्नीचर, साइकिल, फ़ोन, पौधे, खाद और नल।",
+safe_unmatched:"सुरक्षा जाँच पास: आपके लिखे में खतरे वाला कोई शब्द नहीं मिला। हम चीज़ पहचान नहीं पाए, इसलिए कुछ भी असुरक्षित लगे तो रुकिए और योग्य मिस्त्री से पूछिए।",
 unknown_skill:"अज्ञात",s4:"सुरक्षा जाँच",safe:"सुरक्षा जाँच पास: यह साधारण हाथ के औज़ारों की मरम्मत लगती है। कुछ भी असुरक्षित लगे तो रुकिए और योग्य मिस्त्री से पूछिए।",
 blocked_title:"खुद ठीक करना सुरक्षित नहीं",blocked_advice:"कृपया इसे खुद ठीक करने की कोशिश न करें। नीचे दिए किसी योग्य पेशेवर से संपर्क कीजिए। इस चीज़ के लिए खुद करने के तरीके या साथी मददगार नहीं दिखाए जाएँगे।",
 emergency:"आग या गैस रिसाव: वहाँ से दूर हटिए और अभी 112 पर कॉल कीजिए।",
@@ -470,7 +478,7 @@ function stepContent(id){
   }
   if(id==="city")return [h("q_city","city_sub"),cityBox()];
   if(id==="photo")return [h("q_photo","photo_sub"),photoBox()];
-  if(id==="say")return [h("q_say","say_sub"),sayBox()];
+  if(id==="say")return [h("q_say","say_sub"),el("p",{class:"notice",style:"margin:0 0 14px"},el("span",{"aria-hidden":"true"},"🛠"),el("span",null,t("scope_hint"))),sayBox()];
   if(id==="review")return [h("q_review","review_sub"),reviewBox(),el("div",{class:"err",id:"step-err",role:"alert"},S.stepErr)];
   return [];
 }
@@ -823,6 +831,9 @@ function renderResult(){
   if(S.blocked){box.append(blockCard(S.blocked));return}
   if(S.errMsg&&!S.analysis){box.append(el("section",{class:"panel"},el("b",{style:"color:var(--red)"},S.errMsg),el("div",{class:"row"},el("button",{class:"btn small",type:"button",onclick:retryAnalysis},t("retry_ai")))));return}
   const a=S.analysis;if(!a)return;const nlp=S.nlp;
+  // Nothing recognised and no AI: the template causes ("could be wear and tear") would be guesswork
+  // about a problem we did not understand, so say what the app covers instead of inventing causes.
+  const unmatched=a.skill_needed==="unknown"&&S.source==="rules";
   box.append(el("section",{class:"panel"},
     el("h2",null,el("span",{class:"num"},"✓"),t("s3"),srcBadge(S.source,S.model,S.cached,S.provider),S.source==="rules"?retryBtn(retryAnalysis):null),
     S.source==="rules"?el("p",{class:"sub2"},noteText(S.note)):null,
@@ -837,11 +848,12 @@ function renderResult(){
       nlp.keywords.length?el("div",{class:"chips"},nlp.keywords.map(k=>chip(k.word+" → "+sk(k.skill),"plain"))):null,
       S.agrees?el("div",{style:"margin-top:6px;font-weight:600;color:var(--g7)"},"✓ "+t("nlp_agree")):null,
       S.skillBy==="nlp"?el("div",{style:"margin-top:6px;font-weight:600;color:var(--g7)"},"✓ "+t("nlp_filled")):null):null,
-    el("h3",null,t("causes")),
-    el("div",null,a.causes.map(x=>el("div",{class:"cause"},el("span",{class:"meter l"+({low:1,medium:2,high:3})[x.confidence],title:t("conf_"+x.confidence)},el("i"),el("i"),el("i")),el("span",null,x.text),chip(t("conf_"+x.confidence),"plain")))),
+    unmatched?el("div",{class:"notice",style:"margin:14px 0 0"},el("span",{"aria-hidden":"true"},"ℹ️"),
+      el("span",null,el("b",null,t("scope_none")),el("div",{style:"margin-top:4px;font-weight:400"},t("scope_body")))):el("h3",null,t("causes")),
+    unmatched?null:el("div",null,a.causes.map(x=>el("div",{class:"cause"},el("span",{class:"meter l"+({low:1,medium:2,high:3})[x.confidence],title:t("conf_"+x.confidence)},el("i"),el("i"),el("i")),el("span",null,x.text),chip(t("conf_"+x.confidence),"plain")))),
     el("h3",null,t("followup")),el("p",{style:"margin:0 0 8px"},a.follow_up),
     el("label",{class:"lbl",for:"answer"},t("answer")),el("input",{type:"text",id:"answer",maxlength:"300",value:S.answer,oninput:e=>{S.answer=e.target.value}}),
-    el("h3",null,"🛡 "+t("s4")),el("div",{class:"okbox"},el("span",{"aria-hidden":"true"},"✅"),el("span",null,t("safe")))));
+    el("h3",null,"🛡 "+t("s4")),el("div",{class:"okbox"},el("span",{"aria-hidden":"true"},"✅"),el("span",null,t(unmatched?"safe_unmatched":"safe")))));
 }
 function blockCard(b){
   return el("section",{class:"block",role:"alert"},el("h2",null,"⚠ "+t("blocked_title")),

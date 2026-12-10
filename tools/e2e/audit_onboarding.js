@@ -125,6 +125,31 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  await p.screenshot({path:`a2_${MODE}_${VP}_skills.png`,fullPage:true});
  await p.click('#btn-skills-back');await p.waitForTimeout(400);
  ok(await p.locator('#results').isVisible(),'Back returns from the skill-gap page to the results');
+ // something the app does not cover: say so, do not invent causes
+ await p.click('text=Edit my details');await p.waitForTimeout(400);
+ await p.click('.rv >> text=Edit >> nth=4');await p.waitForTimeout(400);
+ // a photo was added earlier, so that Edit link lands on the photo step; drop it and move on to the words
+ if(await p.locator('#in-text').count()===0){await p.click('text=Remove photo').catch(()=>{});await p.waitForTimeout(200);
+   await p.click('#btn-skip',{force:true}).catch(()=>{});await p.waitForTimeout(400);}
+ await p.waitForSelector('#in-text',{timeout:15000});
+ await p.fill('#in-text','i need help making cake');await p.waitForTimeout(300);
+ await p.click('#btn-next',{force:true});await p.waitForTimeout(300);
+ await p.click('#btn-next',{force:true});await p.waitForSelector('#result .panel',{timeout:120000});await p.waitForTimeout(600);
+ const oos=await txt('#result');
+ ok(/could not match this|\u091c\u094b\u0921\u093c \u092a\u093e\u090f/.test(oos),'out of scope: says plainly it was not matched');
+ ok(/clothes and bags|\u0915\u092a\u0921\u093c\u0947 \u0914\u0930 \u092c\u0948\u0917/.test(oos),'out of scope: lists what the app covers');
+ ok(!/wear and tear/i.test(oos),'out of scope: no invented causes');
+ ok(!/ordinary hand-tool repair/i.test(oos),'out of scope: safety line does not claim it is an ordinary repair');
+ ok(/could not tell which skill/i.test(await txt('#helpers')),'out of scope: the skill chooser is still offered');
+ await junk('out-of-scope results');
+ // put a real problem back so the rest of the audit runs on a proper match
+ await p.click('text=Edit my details');await p.waitForTimeout(400);
+ await p.click('.rv >> text=Edit >> nth=4');await p.waitForTimeout(400);
+ await p.waitForSelector('#in-text',{timeout:15000});
+ await p.fill('#in-text','my cycle tyre has a puncture');await p.waitForTimeout(300);
+ await p.click('#btn-next',{force:true});await p.waitForTimeout(300);
+ await p.click('#btn-next',{force:true});await p.waitForSelector('#helpers .helper',{timeout:120000});await p.waitForTimeout(400);
+ ok(await cnt('#helpers .helper')===3,'a real repair still finds 3 helpers after the out-of-scope detour');
  await junk('results');
  await p.screenshot({path:`a2_${MODE}_${VP}_results.png`,fullPage:true});
  // plan
