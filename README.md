@@ -27,13 +27,15 @@ After **Search for help**: the AI reads text + photo and returns item, problem, 
 
 A local NLP step runs on every request, is shown to the user, cross-checks the AI's skill and fills it in when the AI is unsure.
 
+**Skill gap (its own page).** The chart of *people offering* vs *people needing* each skill, with the one-sentence "biggest gap", is **not** part of the onboarding or the results. It is a separate page of its own, opened with the **Skill gap** link in the header and closed with **Back**, which returns you to whatever you were doing. It has its own address (`.../#skills`), so it can be bookmarked, shared or opened directly, and the browser's Back and Forward buttons work on it.
+
 **Keeping the AI on:** the server retries busy/overloaded/rate-limited replies (429/5xx), then falls over to the next model in the chain (`OPENROUTER_FALLBACK_MODELS` or `GEMINI_FALLBACK_MODELS`), then to the other provider if it also has a key, within a ~90 s budget. A model that just failed is tried last for a minute. If a photo cannot be read by a model, the AI is asked again with the text only. If everything fails, the page says so, offers a **"Try AI again"** button and uses keyword rules labelled "not AI". The header chip shows whether a key is configured.
 
 No key at all? The app still works with simple keyword rules and a template plan, clearly labelled **"not AI"**. The key stays on the server and is never sent to the browser. `.env` is in `.gitignore`.
 
 ## Static demo mode (GitHub Pages)
 GitHub Pages serves files only, so there is no Python server there. When `index.html` cannot reach `api/profiles`, it switches itself to a **static demo mode** and answers everything inside the browser:
-- Same safety rules, NLP keyword check, matching, chart, join form and counter, and a visible banner saying so. Photos can be attached but are **not analysed** (nothing leaves the browser).
+- Same safety rules, NLP keyword check, matching, skill-gap page, join form and counter, and a visible banner saying so. Photos can be attached but are **not analysed** (nothing leaves the browser).
 - **No AI**: results come from keyword rules and the template plan, labelled "not AI". Nothing typed leaves the browser, and no API key is involved.
 - The rules and templates live once in `data/rules.json`, used by both `server.py` and the browser, and `test_app.py` checks (with Node, if installed) that the JavaScript gives the same safety answers as Python.
 - To publish: repo Settings → Pages → Deploy from a branch → choose the branch and `/ (root)` → Save. The site appears at `https://<user>.github.io/hunarsetu/`.
@@ -46,8 +48,8 @@ Before the demo: double-click `run.bat`, check the header chip says **"AI ready"
 2. **Normal flow with a photo:** choose "I need help", offer Gardening in return, enter a name, free time and your city (try `Patna`), add a photo of a broken item (any chair, bag or cycle photo), type or speak `meri kursi ka pair dheela ho gaya hai` (Hinglish). Show: what the AI saw in the photo, the **language and keyword check** box (NLP, runs locally), the likely causes with confidence, and the safety-check pass.
 3. **Matching (code, not AI):** the top 3 of 80 profiles with scores, reasons, city and distance, "two-way swap" vs "one-way help". Use "Edit my details" to change city or free time and watch the ranking change.
 4. **Joint plan:** press "Make a joint plan", show who does what and what each person gains, then "We repaired it!" and the counter.
-5. **Hindi:** press हिन्दी: every label, dropdown, reason and the chart switches, and the AI text is rewritten in Hindi.
-6. **Data and the helper side:** show the skill-gap chart and the one-sentence "biggest gap"; then press "Start over", choose "I want to help people", join, and show the people near you who need your work.
+5. **Hindi:** press हिन्दी: every label, dropdown, reason and the skill-gap page switches, and the AI text is rewritten in Hindi.
+6. **Data and the helper side:** press **Skill gap** in the header to open its page, show the chart and the one-sentence "biggest gap", then **Back**; then press "Start over", choose "I want to help people", join, and show the people near you who need your work.
 Good inputs that always find three helpers: `My bag zip is stuck`, `My cycle tyre has a puncture`, `The kitchen tap keeps dripping`, `My plant leaves are turning yellow`, `Phone screen is very slow`, `मेरे बैग की ज़िप अटक गई है`.
 **If the AI is slow or busy:** the server retries and switches to a backup model by itself. If it still fails, the page says so, uses clearly labelled keyword rules, and shows a **"Try AI again"** button; the demo can continue.
 
@@ -55,7 +57,7 @@ Good inputs that always find three helpers: `My bag zip is stuck`, `My cycle tyr
 | | Role |
 |---|---|
 | **AI (OpenRouter free models or Gemini)** | Reads the typed/spoken problem (Hindi, English, Hinglish) and returns item, problem, skill, up to 3 likely causes with confidence, one follow-up question and a risk flag. Later writes the joint plan (max 5 steps, who does what, what each gains). |
-| **Code** | Fixed safety rules the AI cannot override; helper matching and scoring; validation of every AI reply; signing the analysis so the plan step reuses exactly what the user saw; re-checking safety on the server; the skill-gap chart; the session counter. |
+| **Code** | Fixed safety rules the AI cannot override; helper matching and scoring; validation of every AI reply; signing the analysis so the plan step reuses exactly what the user saw; re-checking safety on the server; the skill-gap page and its "biggest gap" sentence; the session counter. |
 | **Humans** | Decide whether to repair at all, do the repair with hand tools, stop if unsafe, call a qualified repairer or 112 when told to. |
 
 ## Safety design
@@ -81,7 +83,7 @@ Only people who offer the needed skill are listed. Score: skill 40, they need so
 - Voice input needs Chrome with internet; it is not available everywhere.
 - The static demo has no AI at all, and the safety rules are the same keyword rules, so the limits above apply to it too.
 - Profiles, joined users and the repair counter live in memory and reset when the server restarts. Demo data only; no real people are matched or contacted.
-- `electrical` appears in the skill list and chart, but electrical repairs are always blocked.
+- `electrical` appears in the skill list and on the skill-gap page, but electrical repairs are always blocked.
 
 ## Expected impact (not measured)
 We expect, but have **not measured**, that matching a repair need with a nearby skill and a safe plan makes people somewhat more likely to try repairing instead of discarding, and that the swap model builds local skills. The "repairs reported" counter is a self-reported session count, not evidence of impact.
