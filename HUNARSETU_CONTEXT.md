@@ -1,12 +1,12 @@
 # HunarSetu: complete project context (handoff file)
 
-Read this first when starting a new chat. It records what the project is, what the owner asked for (verbatim where it matters), every decision taken, how the code works, how it was tested, the live state of GitHub/Pages/keys, what is unfinished, and the traps already hit. Last updated: 2026-12-10. Branch `claude/clever-clarke-62n6cp`, 109 tests passing.
+Read this first when starting a new chat. It records what the project is, what the owner asked for (verbatim where it matters), every decision taken, how the code works, how it was tested, the live state of GitHub/Pages/keys, what is unfinished, and the traps already hit. Last updated: 2026-12-10. Merged to `main` (PR #2), 109 tests passing.
 
 ---
 
 ## 0. Prompt to paste into the next chat
 
-> I am continuing the HunarSetu project. Read `HUNARSETU_CONTEXT.md` in the repo (branch `claude/clever-clarke-62n6cp`, repo `romeolanepat/hunarsetu`) fully before doing anything. Then run `python test_app.py` to confirm 109 tests pass. Do not delete or rebuild files unless I say so. Keep the safety rules, honesty labels ("not AI"), and the key-stays-on-the-server rule. Tell me honestly what you tested and what you did not.
+> I am continuing the HunarSetu project. Read `HUNARSETU_CONTEXT.md` in the repo (repo `romeolanepat/hunarsetu`, branch `main`) fully before doing anything. Then run `python test_app.py` to confirm 109 tests pass. Do not delete or rebuild files unless I say so. Keep the safety rules, honesty labels ("not AI"), and the key-stays-on-the-server rule. Tell me honestly what you tested and what you did not.
 
 ---
 
@@ -18,8 +18,8 @@ Read this first when starting a new chat. It records what the project is, what t
 - **Two ways it runs:**
   1. **Local, with AI:** `run.bat` -> `server.py` -> browser at `http://127.0.0.1:8000` (or next free port). Needs a free AI key in `.env` (OpenRouter and/or Gemini).
   2. **Static demo (no AI), GitHub Pages:** `index.html` detects there is no server and answers everything in the browser with keyword rules + template plan, labelled "not AI". Live at https://romeolanepat.github.io/hunarsetu/ (Pages source = branch `claude/clever-clarke-62n6cp`, folder `/`). **A Pages site can never have AI** (the key would be public); the owner asked once for "the original one with AI enabled": the answer is run locally, or host `server.py` elsewhere (not done).
-- **State of git:** PR #2 (`claude/clever-clarke-62n6cp` -> `main`) is **open, not merged**. `main` only has the first rebuild (PR #1). All work is on the branch. Pages builds from the branch.
-- **Biggest open items:** (a) real microphone round-trip never verified (no mic in the cloud sandbox); (b) `run.bat` never run on Windows; (c) Hindi wording never reviewed by a Hindi speaker; (d) OpenRouter never tested with a real key; (e) PR not merged / Pages source still the feature branch. See section 17.
+- **State of git:** PR #2 (`claude/clever-clarke-62n6cp` -> `main`) was **merged into `main` on 2026-12-10** (merge commit, history kept), so `main` now has everything described here. The branch `claude/clever-clarke-62n6cp` still exists because **GitHub Pages is still set to build from it**; after the owner switches Pages to `main` (Settings -> Pages) the branch can be deleted. New work should branch from `main`.
+- **Biggest open items:** (a) real microphone round-trip never verified (no mic in the cloud sandbox); (b) `run.bat` never run on Windows; (c) Hindi wording never reviewed by a Hindi speaker; (d) OpenRouter never tested with a real key; (e) Pages source is still the old feature branch (switch it to `main`). See section 17.
 
 ---
 
@@ -99,7 +99,7 @@ The very first instruction in the first chat was: *"delete every pre-existing fi
 
 ## 3. Later requests from the owner (chronological), and what became of them
 
-1. **Create PR / merge PR.** PR #1 ("Rebuild HunarSetu from scratch") was created and **merged (squash)** into `main`. Everything after is on the branch, PR #2, open.
+1. **Create PR / merge PR.** PR #1 ("Rebuild HunarSetu from scratch") was created and **merged (squash)** into `main`. Everything after went into PR #2, **merged (merge commit)** on 2026-12-10 after the owner asked for it.
 2. **"Open the website on search and deploy method": GitHub Pages.** The owner enabled Pages (Settings -> Pages -> deploy from branch). Pages serves static files only, so a **static demo mode** was built into `index.html` (section 11). Pages source ended up being the branch `claude/clever-clarke-62n6cp` (root). Owner later said *"no demo mode, open the original one with AI enabled"*: impossible on Pages (key would leak); local run explained step by step (a Windows guide was given in chat; README has it).
 3. **"Add this API key"** (twice, Gemini): the first string was rejected by Google ("API key not valid"); the second one worked. Both were pasted in chat, so **treat them as exposed and rotate** (section 15).
 4. **Overnight autonomous job** ("make the UI presentable, make sure NLP and data are being used, add 50 data so my teacher's input matches someone, workflow: optional photo, or voice, or text; AI analyses; everything as the md file; make the website flawless; AI must never switch off"). Result: UI redesign, local NLP step, 50 more demo profiles (80 total), photo upload, model fallback chain, saved-answer reuse, "Try AI again" button, extensive audits.
@@ -326,7 +326,7 @@ All fixed rules live in `data/rules.json` (shared with the browser) and are comp
 
 **Local (the intended way, with AI):** install Python 3 (tick "Add python.exe to PATH"); copy `.env.example` to `.env` and put ONE key; double-click `run.bat` (creates `.env` from the example if missing, picks `py -3` or `python`, prints a friendly message if Python is missing, runs `server.py --open`). The chip in the header must say "AI ready . <Provider> . <model>". Results should say "Written by AI".
 
-**GitHub Pages (static demo, no AI):** Settings -> Pages -> Deploy from a branch -> branch + `/ (root)`. Currently the branch `claude/clever-clarke-62n6cp`. After PR #2 is merged, switch the source to `main`. Pages gzips `cities.json` (about 4.5 MB on the wire).
+**GitHub Pages (static demo, no AI):** Settings -> Pages -> Deploy from a branch -> branch + `/ (root)`. Currently set to the branch `claude/clever-clarke-62n6cp` (same content as `main` after the merge); switch it to `main`. Pages gzips `cities.json` (about 4.5 MB on the wire).
 
 **Public hosting with AI (NOT done):** would need a host that can run `server.py` with the key as a secret (Render, Railway...), `HOST` changed from `127.0.0.1`, and rate limiting so strangers cannot burn the free quota. Offered to the owner, never requested.
 
@@ -335,7 +335,7 @@ All fixed rules live in `data/rules.json` (shared with the browser) and are comp
 ## 15. Secrets, accounts and infrastructure state
 
 - **Keys:** two Gemini keys were pasted in chat in plain text (the first invalid, the second valid). Neither is in git history (checked). The valid one sits in `.env` inside the old cloud container only. **Advise rotating both** at https://aistudio.google.com/apikey and never pasting keys in chat (the cloud tool `request_credential` is the safe way; the owner declined it for OpenRouter).
-- **Repo:** https://github.com/romeolanepat/hunarsetu (public). Default branch `main`. Working branch `claude/clever-clarke-62n6cp` (the cloud session was told to develop and push only there). PR #2 open. Commit messages end with `Co-Authored-By: Claude ...` and a `Claude-Session:` line.
+- **Repo:** https://github.com/romeolanepat/hunarsetu (public). Default branch `main` (contains all work since the PR #2 merge). The cloud sessions were told to develop and push only on `claude/clever-clarke-62n6cp`; a new session may be given a different branch name. Commit messages end with `Co-Authored-By: Claude ...` and a `Claude-Session:` line.
 - **Claude cloud environment** used by the session: a personal environment named `hunarsetu` (id `env_01H3aB6ECT6pEK3dWEm1rtg8`) with limited network. Allowed hosts were added one by one, each approved by the owner: `romeolanepat.github.io` (check the live site), `generativelanguage.googleapis.com` (Gemini), `openrouter.ai`, `download.geonames.org`. A new chat may run in a different environment and must request hosts again (`update_environment`). The GitHub tool in that sandbox is REST-only via `gh api` (no GraphQL, no `gh pr`); PRs were created/edited with `gh api -X POST/PATCH repos/romeolanepat/hunarsetu/pulls...`. The Pages settings API is blocked from there (the owner enabled Pages in the web UI).
 - The sandbox network proxy blocks unknown hosts with HTTP 403 (`[agent-proxy]` lines).
 
@@ -360,7 +360,7 @@ All fixed rules live in `data/rules.json` (shared with the browser) and are comp
 ## 17. Open items and ideas (backlog)
 
 Must-do for the owner / next chat:
-1. **Merge PR #2** into `main` (owner's decision) and switch Pages source to `main`.
+1. **Switch GitHub Pages to `main`** (Settings -> Pages -> Source: branch `main`, folder `/ (root)`). PR #2 is already merged; the site currently still builds from `claude/clever-clarke-62n6cp`, which has the same content.
 2. **Real microphone check on a PC** (Chrome, allow mic): say "my kitchen tap is dripping" and "मेरी साइकिल का टायर पंक्चर हो गया है" at "Tell us what is wrong"; the words must appear in the box.
 3. **Run `run.bat` on the owner's Windows PC** with a real key; confirm "AI ready" chip and "Written by AI".
 4. **OpenRouter real test** with the owner's free key (model names may have changed; update `OPENROUTER_MODEL`/fallbacks from https://openrouter.ai/models?max_price=0).
