@@ -31,6 +31,9 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1
 .seg button+button{border-left:1px solid #7fb39a}
 .seg button[aria-pressed=true]{background:var(--gold);color:var(--goldink);font-weight:700}
 .pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 13px;font-size:.82rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;white-space:nowrap;max-width:100%}
+.pill.lnk{cursor:pointer;font:inherit;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s}
+.pill.lnk:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.5)}
+.pill.lnk[aria-current=page]{background:var(--gold);color:var(--goldink);border-color:var(--gold);font-weight:700}
 .dot{width:9px;height:9px;border-radius:50%;background:#9aa;display:inline-block;flex:none}
 .dot.on{background:#5be29a;box-shadow:0 0 0 3px rgba(91,226,154,.25)}.dot.off{background:var(--gold)}
 .hero{padding:6px 0 70px;text-align:center}
@@ -201,6 +204,7 @@ footer a{color:var(--g7)}
       <div><h1 data-i="title"></h1><small data-i="subtitle"></small></div>
     </div>
     <div class="tools">
+      <button type="button" class="pill lnk" id="btn-skills"><span aria-hidden="true">📊</span><span data-i="nav_skills"></span></button>
       <div class="seg" role="group" aria-label="Language / भाषा"><button type="button" id="btn-en" aria-pressed="true">English</button><button type="button" id="btn-hi" aria-pressed="false">हिन्दी</button></div>
       <span class="pill" id="ai-chip" role="status"><i class="dot" id="ai-dot"></i><span id="ai-text"></span></span>
     </div>
@@ -225,13 +229,16 @@ footer a{color:var(--g7)}
     <div id="plan"></div>
   </div>
   <div id="done" hidden></div>
-  <section class="panel" id="chart-card" hidden>
-    <h2><span class="num" aria-hidden="true">📊</span><span data-i="chart_title"></span></h2>
-    <p class="sub2" id="chart-sub"></p>
-    <div class="callout" id="gap"></div>
-    <div class="legend"><span><i style="background:var(--g6)"></i><span data-i="legend_off"></span></span><span><i style="background:var(--gold)"></i><span data-i="legend_need"></span></span></div>
-    <div id="chart"></div>
-  </section>
+  <div id="skills" hidden>
+    <section class="panel" id="chart-card">
+      <h2><span class="num" aria-hidden="true">📊</span><span data-i="chart_title"></span></h2>
+      <p class="sub2" id="chart-sub"></p>
+      <div class="callout" id="gap"></div>
+      <div class="legend"><span><i style="background:var(--g6)"></i><span data-i="legend_off"></span></span><span><i style="background:var(--gold)"></i><span data-i="legend_need"></span></span></div>
+      <div id="chart"></div>
+      <div class="nav"><button type="button" class="btn alt" id="btn-skills-back"></button></div>
+    </section>
+  </div>
 </main>
 <footer><div data-i="footer"></div><div style="margin-top:6px"><span data-i="city_attr"></span> · <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">geonames.org</a></div></footer>
 
@@ -300,6 +307,7 @@ s6:"Joint plan",who_me:"You",who_helper:"Helper",who_both:"Both",gain_me:"What y
 repaired:"✔ We repaired it!",repaired_thanks:"Thank you! Counted.",plan_with:"with",
 lvl_beginner:"Beginner",lvl_intermediate:"Intermediate",lvl_expert:"Experienced",l_hi:"Hindi",l_en:"English",
 done_title:(n)=>`Welcome, ${n}!`,done_sub:"You are now listed as a helper for this session.",needy_title:"People who need your help",needy_sub:(n)=>`${n} people in the demo list need work you offer. Here are the best matches.`,needy_none:"No one in the demo list needs this yet.",wants:"Needs",
+nav_skills:"Skill gap",skills_back:"← Back",chart_wait:"Loading the profiles…",
 chart_title:"Skill gap: offering vs needing",chart_sub:(n)=>`Built from all ${n} profiles in this session.`,legend_off:"People offering",legend_need:"People needing",
 gap_none:"Right now, offers cover all needs in this list.",
 gap:(s,n,o)=>`Biggest gap: ${s}. ${n} ${n==1?"person needs":"people need"} it but only ${o} offer${o==1?"s":""} it.`,
@@ -362,6 +370,7 @@ s6:"साझा योजना",who_me:"आप",who_helper:"मददगार
 repaired:"✔ हमने ठीक कर दिया!",repaired_thanks:"धन्यवाद! गिन लिया।",plan_with:"के साथ",
 lvl_beginner:"शुरुआती",lvl_intermediate:"मध्यम",lvl_expert:"अनुभवी",l_hi:"हिंदी",l_en:"अंग्रेज़ी",
 done_title:(n)=>`स्वागत है, ${n}!`,done_sub:"आप इस सत्र के लिए मददगार के रूप में दर्ज हो गए हैं।",needy_title:"वे लोग जिन्हें आपकी मदद चाहिए",needy_sub:(n)=>`डेमो सूची में ${n} लोगों को आपके दिए काम में मदद चाहिए। सबसे अच्छे मेल ये हैं।`,needy_none:"डेमो सूची में अभी किसी को यह नहीं चाहिए।",wants:"चाहते हैं",
+nav_skills:"हुनर का अंतर",skills_back:"← वापस",chart_wait:"प्रोफ़ाइलें लोड हो रही हैं…",
 chart_title:"हुनर का अंतर: देने वाले बनाम चाहने वाले",chart_sub:(n)=>`इस सत्र की सभी ${n} प्रोफ़ाइलों से बना।`,legend_off:"देने वाले लोग",legend_need:"चाहने वाले लोग",
 gap_none:"अभी इस सूची में देने वाले सभी ज़रूरतों को पूरा करते हैं।",
 gap:(s,n,o)=>`सबसे बड़ा अंतर: ${s}। ${n} लोगों को इसकी ज़रूरत है, पर सिर्फ़ ${o} लोग इसे देते हैं।`,
@@ -385,7 +394,7 @@ const S={lang:"en",role:"",offers:[],name:"",free:[],loc:null,photo:null,text:""
   aText:"",analysis:null,token:null,aLang:"en",source:"",note:"",model:"",provider:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
   blocked:null,pros:null,prosLoading:false,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",
   repairedDone:false,answer:"",profiles:[],stats:null,repaired:0,busy:false,loading:"",errMsg:"",
-  aiOn:false,aiProv:"",models:[],proTotal:36,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
+  aiOn:false,aiProv:"",models:[],proTotal:36,backMode:"wizard",statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
 
 const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==="function"?v(...a):(v===undefined?k:v)};
 const sk=s=>LBL.skill[S.lang][s]||s;
@@ -424,6 +433,7 @@ function renderHeader(){
   document.documentElement.lang=S.lang;document.title=t("title")+" · "+t("subtitle");
   document.querySelectorAll("[data-i]").forEach(n=>n.textContent=t(n.dataset.i));
   $("btn-en").setAttribute("aria-pressed",S.lang==="en");$("btn-hi").setAttribute("aria-pressed",S.lang==="hi");
+  if(S.mode==="skills")$("btn-skills").setAttribute("aria-current","page");else $("btn-skills").removeAttribute("aria-current");
   $("ai-dot").className="dot "+(STATIC?"":S.aiOn?"on":"off");
   $("ai-text").textContent=STATIC?t("ai_static"):S.aiOn?`${t("ai_on")} · ${PROV[S.aiProv]||"AI"} · ${shortModel(S.models[0])}`:t("ai_off");
 }
@@ -681,7 +691,20 @@ function reviewBox(){
 
 /* ================= actions ================= */
 const me=()=>({offers:S.offers.slice(),free:S.free.slice(),lang:S.lang,loc:S.loc});
-function showMode(m){S.mode=m;$("wizard").hidden=m!=="wizard";$("results").hidden=m!=="results";$("done").hidden=m!=="done";$("chart-card").hidden=m==="wizard"}
+function showMode(m){S.mode=m;$("wizard").hidden=m!=="wizard";$("results").hidden=m!=="results";$("done").hidden=m!=="done";$("skills").hidden=m!=="skills"}
+/* The skill-gap chart is its own page at #skills, reached from the header link, so it is not part of the
+   onboarding or the results. The URL hash drives it, so the browser Back button and a shared link both work. */
+function openSkills(){if(S.mode==="skills")return;if(location.hash==="#skills")onHash();else location.hash="#skills"}
+function closeSkills(){if(S.mode!=="skills")return;if(location.hash==="#skills")location.hash="";else onHash()}
+function onHash(){
+  const want=(location.hash||"").replace(/^#/,"");
+  if(want==="skills"){
+    if(S.mode==="skills")return;
+    S.backMode=S.mode;showMode("skills");renderAll();window.scrollTo({top:0,behavior:"smooth"});
+  }else if(S.mode==="skills"){
+    showMode(S.backMode||"wizard");renderAll();window.scrollTo({top:0,behavior:"smooth"});
+  }
+}
 function startSearch(){
   showMode("results");S.analysis=S.token=S.matches=S.plan=S.blocked=S.pros=S.skillOverride=null;S.answer="";S.repairedDone=false;
   window.scrollTo({top:0,behavior:"smooth"});
@@ -898,7 +921,9 @@ function renderDone(){
     el("div",{class:"row",style:"margin-top:18px"},el("button",{class:"btn",type:"button",onclick:resetAll},t("new_search")))));
 }
 function renderChart(){
-  const st=S.stats;const box=$("chart");box.replaceChildren();if(!st)return;
+  const st=S.stats;const box=$("chart");box.replaceChildren();
+  $("btn-skills-back").textContent=t("skills_back");
+  if(!st){$("chart-sub").textContent="";$("gap").textContent=t("chart_wait");return}
   $("chart-sub").textContent=t("chart_sub",S.profiles.length);
   const max=Math.max(1,...SKILLS.map(s=>Math.max(st.offering[s],st.needing[s])));
   SKILLS.forEach(s=>{const o=st.offering[s],n=st.needing[s];
@@ -913,7 +938,7 @@ function renderAll(){
   if(S.mode==="wizard")renderStep(false);
   if(S.mode==="results"){renderSumbar();renderResult();renderPros();renderHelpers();renderPlan()}
   if(S.mode==="done")renderDone();
-  renderChart();
+  if(S.mode==="skills")renderChart();
 }
 
 /*ENGINE-START*/
@@ -1094,7 +1119,9 @@ async function enableStatic(){
 $("btn-en").onclick=()=>setLang("en");$("btn-hi").onclick=()=>setLang("hi");
 $("btn-back").onclick=()=>go(-1);$("btn-next").onclick=next;
 $("btn-skip").onclick=()=>{if(curStep()==="photo")S.photo=null;go(1)};
-showMode("wizard");renderAll();loadProfiles();
+$("btn-skills").onclick=openSkills;$("btn-skills-back").onclick=closeSkills;
+window.addEventListener("hashchange",onHash);
+showMode("wizard");renderAll();onHash();loadProfiles();
 </script>
 </body>
 </html>

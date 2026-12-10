@@ -1,6 +1,6 @@
 # HunarSetu: complete project context (handoff file)
 
-Read this first when starting a new chat. It records what the project is, what the owner asked for (verbatim where it matters), every decision taken, how the code works, how it was tested, the live state of GitHub/Pages/keys, what is unfinished, and the traps already hit. Last updated: 2026-12-10. Merged to `main` (PR #2), 109 tests passing.
+Read this first when starting a new chat. It records what the project is, what the owner asked for (verbatim where it matters), every decision taken, how the code works, how it was tested, the live state of GitHub/Pages/keys, what is unfinished, and the traps already hit. Last updated: 2026-12-10. Merged to `main` (PR #2), 109 tests passing. Newest change: the skill-gap chart moved to a page of its own (section 11a).
 
 ---
 
@@ -282,9 +282,9 @@ All fixed rules live in `data/rules.json` (shared with the browser) and are comp
 
 ## 11. Front end (`index.html`)
 
-**Layout:** header (logo, language toggle English/हिन्दी, AI status chip, tagline) over a centered onboarding card with step label and progress bar; results view (summary bar, analysis, professionals or helpers, plan, skill-gap chart); helper "welcome" view; footer with disclaimer + GeoNames credit. Colours (CSS variables): dark green `#123626/#1f4d3a/#2c6b50`, warm off-white `#faf6ee`, marigold `#f2a900`, red `#b3261e` **only** for safety blocks and errors. All text colours pass WCAG AA (lowest 4.61:1).
+**Layout:** header (logo, **Skill gap** link, language toggle English/हिन्दी, AI status chip, tagline) over a centered onboarding card with step label and progress bar; results view (summary bar, analysis, professionals or helpers, plan); skill-gap page (its own view, see 11a); helper "welcome" view; footer with disclaimer + GeoNames credit. Colours (CSS variables): dark green `#123626/#1f4d3a/#2c6b50`, warm off-white `#faf6ee`, marigold `#f2a900`, red `#b3261e` **only** for safety blocks and errors. All text colours pass WCAG AA (lowest 4.61:1).
 
-**State:** one object `S` (role, offers, name, free, loc, photo, text, step, mode wizard|results|done, analysis fields, matches, plan, pros, aiOn, etc.). Rendering is plain functions that rebuild DOM from `S` (`renderAll`, `renderStep`, `renderResult`, `renderHelpers`, `renderPros`, `renderPlan`, `renderDone`, `renderChart`). Elements are created by `el(tag, props, ...kids)` (no innerHTML anywhere).
+**State:** one object `S` (role, offers, name, free, loc, photo, text, step, mode wizard|results|done|skills, backMode, analysis fields, matches, plan, pros, aiOn, etc.). Rendering is plain functions that rebuild DOM from `S` (`renderAll`, `renderStep`, `renderResult`, `renderHelpers`, `renderPros`, `renderPlan`, `renderDone`, `renderChart`). Elements are created by `el(tag, props, ...kids)` (no innerHTML anywhere).
 
 **i18n:** one `T = {en:{...}, hi:{...}}` block between `/*I18N-START*/` and `/*I18N-END*/` (about 220 keys, each present in both languages; a test checks parity, dynamic keys, and that every key used by the page exists) plus `LBL` (skill/trade/slot names), `HI_PLACE` (Hindi names for Indian states and ~55 countries). Language switch re-renders everything and, on the results page, **re-runs the analysis (and plan)** so AI text comes back in the new language (one extra AI call).
 
@@ -293,6 +293,17 @@ All fixed rules live in `data/rules.json` (shared with the browser) and are comp
 **Browser engine (`makeEngine(DATA)`, between `/*ENGINE-START*/` and `/*ENGINE-END*/`):** a JavaScript port of the safety rules, NLP, scoring, validation, needy, template plan and professionals, driven by the same `rules.json`. It powers (a) the live NLP preview in the speak step in every mode and (b) the whole **static demo mode**: on load the page tries `GET api/profiles`; if that fails (GitHub Pages) it fetches `data/rules.json`, `data/profiles.json`, `data/professionals.json` and answers all `api/...` calls in the browser (`staticApi`). A banner explains "Static demo mode". Photos are accepted in the UI but not analysed there; nothing leaves the browser. Tests run this engine under Node and require identical safety/NLP/professional-ranking results to Python.
 
 **All API paths in the page are relative** (`api/analyze`), so it works under `https://user.github.io/hunarsetu/`.
+
+### 11a. The skill-gap page (`#skills`)
+
+The owner asked (2026-12-10) for the skill-gap chart to be **its own page, not on the home page**. Before, `#chart-card` was shown underneath both the results and the helper "welcome" view (`showMode` hid it only on the wizard). Now:
+
+- `#chart-card` sits inside a new view container `<div id="skills">`, a fourth mode beside `wizard`, `results` and `done`. `showMode("skills")` shows it and hides the rest; `renderAll` draws the chart **only** in that mode.
+- It is reached by the **Skill gap** link in the header (`#btn-skills`, a `.pill.lnk` button, marked `aria-current="page"` while open) and left by **Back** (`#btn-skills-back`), which returns to `S.backMode` -- whatever view you came from, onboarding or results.
+- **Routing is the URL hash.** `openSkills()` sets `location.hash="#skills"`, `closeSkills()` clears it, and a single `hashchange` handler `onHash()` is the only thing that changes the mode, so the browser's Back/Forward buttons work and `.../#skills` can be bookmarked or shared. `onHash()` also runs once at boot, so a deep link opens the page straight away.
+- If the profiles have not loaded yet (deep link on a slow connection), the page shows `chart_wait` and `loadProfiles()`'s `renderAll()` fills it in.
+- New i18n keys (en + hi): `nav_skills`, `skills_back`, `chart_wait`. The Hindi ones, like all Hindi in the project, are **not yet reviewed by a Hindi speaker** (open item 5).
+- The audit `audit_onboarding.js` now asserts the chart is **absent** from the results page, then opens the page from the header, checks the 8 rows, the biggest-gap sentence and the `#skills` URL, and checks Back returns to the results.
 
 ---
 
@@ -315,6 +326,7 @@ All fixed rules live in `data/rules.json` (shared with the browser) and are comp
 - `audit_edge_cases.js`: photo-only search with real AI, Hindi voice flow, no-key (port 8125) and bad-key (port 8126) fallbacks. Start those servers with `GEMINI_API_KEY="" PORT=8125 python server.py` and `GEMINI_API_KEY="AQ.invalid" PORT=8126 python server.py`.
 - `check_real_speech_api.js`: exercises the **real** (not mocked) browser speech API; in the sandbox it starts, shows "Listening...", then times out with the no-speech message.
 - `check_city_search.js`: timings and sample queries for the city list.
+- The static-mode pages log two `404`s for `api/profiles` in the console: that is the **by-design** probe that detects there is no Python server. Not an error.
 - `python tools/e2e/fuzz_api.py [port]`: abuse tests (Host/Origin, path probing, oversize, malformed JSON, forged/tampered tokens, bad photos, bad locations, join/offers keys).
 - Last results (2026-12-10): all green on static desktop and mobile, live Pages, real server with live Gemini (analysis written by `gemini-3.5-flash-lite` because `gemini-3.8-flash` was overloaded), photo-only search worked ("a wooden chair missing one or more legs" from the picture alone), Hindi voice flow worked with a simulated transcript.
 
@@ -367,6 +379,9 @@ Must-do for the owner / next chat:
 5. **Hindi review** by a Hindi speaker (all `hi` strings in `T`, `HI_PLACE`, template plans in `rules.json`).
 6. **Fill `COLLABORATION_STATEMENT.md`** truthfully (placeholders), as the original brief requires.
 7. **Rotate the leaked Gemini keys.**
+
+Done since this file was first written:
+- **Skill gap moved to its own page** (`#skills`, header link, Back button, hash routing) and taken off the home/onboarding and results views -- section 11a. Verified: 109 unit tests, plus `audit_onboarding.js` green on `static desk`, `server desk` and `static mob`.
 
 Ideas, if the owner wants more:
 - Public hosting with AI + rate limiting; GitHub Actions workflow that runs `python test_app.py` on every push (none exists yet).

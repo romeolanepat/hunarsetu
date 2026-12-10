@@ -114,7 +114,17 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  ok(/Patna/.test(await txt('#helpers')),'helpers show their city');
  ok(/in your city|km away/.test(await txt('#helpers')),'helpers show distance info');
  ok(/Same city/.test(await txt('#helpers')),'"Same city" reason shown');
- ok(await cnt('#chart .crow')===8,'chart shown');
+ ok(await cnt('#chart .crow')===0&&await p.locator('#skills').isHidden(),'skill-gap chart is not on the results page');
+ // the skill gap lives on its own page at #skills, reached from the header
+ await p.click('#btn-skills');await p.waitForTimeout(400);
+ ok(await p.locator('#skills').isVisible()&&await p.locator('#results').isHidden(),'header link opens the skill-gap page');
+ ok(await cnt('#chart .crow')===8,'skill-gap page: 8 skill rows');
+ ok(/Biggest gap|offers cover all/.test(await txt('#gap')),'skill-gap page names the biggest gap');
+ ok(/#skills$/.test(p.url()),'skill-gap page has its own URL (#skills): '+p.url());
+ await junk('skill-gap page');
+ await p.screenshot({path:`a2_${MODE}_${VP}_skills.png`,fullPage:true});
+ await p.click('#btn-skills-back');await p.waitForTimeout(400);
+ ok(await p.locator('#results').isVisible(),'Back returns from the skill-gap page to the results');
  await junk('results');
  await p.screenshot({path:`a2_${MODE}_${VP}_results.png`,fullPage:true});
  // plan
