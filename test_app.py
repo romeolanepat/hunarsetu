@@ -1276,6 +1276,14 @@ class RunBat(unittest.TestCase):
             self.assertGreaterEqual(depth, 0, "a block closes before it opens")
         self.assertEqual(depth, 0, "a block is left open")
 
+    def test_windows_line_endings(self):
+        """A .bat file is read by cmd.exe, which expects CRLF; LF-only files misbehave in block constructs."""
+        base = os.path.dirname(os.path.abspath(__file__))
+        with open(os.path.join(base, "run.bat"), "rb") as fh:
+            raw = fh.read()
+        self.assertNotIn(b"\n", raw.replace(b"\r\n", b""), "run.bat has lone LF line endings; it must be CRLF")
+        self.assertIn(b"\r\n", raw)
+
     def test_it_still_does_its_job(self):
         text = "\n".join(self.lines())
         self.assertIn("copy .env.example .env", text)       # makes the .env if there is none
