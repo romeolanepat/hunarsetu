@@ -528,7 +528,7 @@ function searchCities(q,limit=8){
     (fold(r[1]).startsWith(first)||(r[2]&&r[2].toLowerCase().startsWith(first))||(r[3]&&r[3].startsWith(first))?starts:words).push(i);
     if(starts.length>=limit)break;
   }
-  return starts.concat(words).slice(0,limit).map(i=>{const r=d.r[i];return{city:r[1],city_hi:r[3]?r[3].split("|")[0]:"",state:r[4]>=0?d.a[r[4]]:"",country:d.c[r[5]][1],geo:r[0],lat:r[6],lon:r[7]}});
+  return starts.concat(words).slice(0,limit).map(i=>{const r=d.r[i];return{city:r[2]||r[1],city_hi:r[3]?r[3].split("|")[0]:"",state:r[4]>=0?d.a[r[4]]:"",country:d.c[r[5]][1],geo:r[0],lat:r[6],lon:r[7]}});
 }
 function cityBox(){
   const wrap=el("div",null);
