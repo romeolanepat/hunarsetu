@@ -404,7 +404,7 @@ class StaticDemoParity(unittest.TestCase):
         html = open(os.path.join(base, "index.html"), encoding="utf-8").read()
         block = re.search(r"/\*I18N-START\*/(.*?)/\*I18N-END\*/", html, re.S).group(1)
         keys = set(re.findall(r"^([a-z0-9_]+):", block, re.M)) | set(re.findall(r",([a-z0-9_]+):", block))
-        used = set(re.findall(r'data-(?:i|ph)="([a-z0-9_]+)"', html)) | set(re.findall(r'\bt\("([a-z0-9_]+)"', html))
+        used = set(re.findall(r'data-(?:i|ph)="([a-z0-9_]+)"', html)) | set(re.findall(r'\bt\("([a-z0-9_]+)"', html)) | set(re.findall(r'setStatus\("([a-z0-9_]+)"', html))
         dynamic = {"c_", "conf_", "l_", "lang_", "lvl_", "r_", "p", "pr_", "free_"}  # built at runtime from a code
         missing = sorted(k for k in used if k not in keys and k not in dynamic)
         self.assertEqual(missing, [])
@@ -1050,6 +1050,56 @@ class OpenRouter(unittest.TestCase):
         html = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html"), encoding="utf-8").read()
         self.assertNotIn("or-test", html)
         self.assertNotIn("OPENROUTER_API_KEY", html)
+
+
+class CityData(unittest.TestCase):
+    """data/cities.json: the world city list behind the city search (GeoNames, cities and towns of 1,000+ people)."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "cities.json"), encoding="utf-8") as f:
+            cls.d = json.load(f)
+
+    def find(self, name, cc):
+        C = self.d["c"]
+        return next(r for r in self.d["r"] if (r[1] == name or r[2] == name) and C[r[5]][0] == cc)
+
+    def test_size_and_shape(self):
+        d = self.d
+        self.assertGreaterEqual(len(d["r"]), 150_000)
+        self.assertGreaterEqual(len(d["c"]), 240)
+        self.assertEqual(len({r[0] for r in d["r"]}), len(d["r"]))  # unique GeoNames ids
+        for r in d["r"][:2000] + d["r"][-2000:]:
+            self.assertEqual(len(r), 10)
+            self.assertTrue(isinstance(r[0], int) and r[1] and 0 <= r[5] < len(d["c"]) and -1 <= r[4] < len(d["a"]))
+            self.assertTrue(-90 <= r[6] <= 90 and -180 <= r[7] <= 180 and r[8] >= 0)  # 1000+ people, or the seat of an administrative division
+        pops = [r[8] for r in d["r"]]
+        self.assertEqual(pops, sorted(pops, reverse=True))  # most populous first = best first result
+
+    def test_city_state_country(self):
+        for name, cc, state, country in [("Patna", "IN", "Bihar", "India"), ("Delhi", "IN", "Delhi", "India"), ("Sydney", "AU", "New South Wales", "Australia"),
+                                         ("London", "GB", "England", "United Kingdom"), ("Phagwara", "IN", "Punjab", "India"), ("Nairobi", "KE", "Nairobi County", "Kenya")]:
+            r = self.find(name, cc)
+            self.assertEqual((self.d["a"][r[4]], self.d["c"][r[5]][1]), (state, country))
+
+    def test_hindi_names_and_alternate_spellings(self):
+        self.assertIn("पटना", self.find("Patna", "IN")[3])
+        self.assertIn("Bombay", self.find("Mumbai", "IN")[9])
+        self.assertIn("Calcutta", self.find("Kolkata", "IN")[9])
+        self.assertIn("Bangalore", self.find("Bengaluru", "IN")[9])
+        self.assertTrue(any("nchen" in a for a in self.find("Munich", "DE")[9].split("|")))
+
+    def test_localities_are_not_in_the_list(self):
+        names = {r[1] for r in self.d["r"] if self.d["c"][r[5]][0] == "IN" and self.d["a"][r[4]] == "Delhi"}
+        self.assertNotIn("Dwarka", names)  # a locality of Delhi, not a city
+        self.assertNotIn("Connaught Place", names)
+
+    def test_tool_and_attribution_exist(self):
+        base = os.path.dirname(os.path.abspath(__file__))
+        self.assertTrue(os.path.exists(os.path.join(base, "tools", "build_cities.py")))
+        self.assertIn("GeoNames", self.d["source"])
+        html = open(os.path.join(base, "index.html"), encoding="utf-8").read()
+        self.assertIn("geonames.org", html)
 
 
 if __name__ == "__main__":

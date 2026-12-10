@@ -262,7 +262,7 @@ q_photo:"Show us the problem (optional)",photo_sub:"Upload a photo of the broken
 photo_add:"📷 Choose a photo",photo_camera:"📸 Take a photo",photo_drop:"or drag a photo here",skip_photo:"Skip this step",photo_remove:"Remove photo",photo_alt:"Your selected photo",
 photo_ready:(kb)=>`Photo ready · ${kb} KB`,photo_bad:"This file is not a usable picture. Please choose a JPG, PNG or WEBP photo.",photo_big:"This photo is too large. Please choose a smaller one.",photo_static:"Photo added, but demo mode cannot analyse photos.",
 q_say:"Tell us what is wrong",say_sub:"Press the microphone and describe the problem in Hindi or English, or type it below.",
-mic_start:"Tap the microphone to speak",mic_stop:"Tap to stop",v_listening:"Listening… speak now.",v_na:"Voice input is not available in this browser. Please type the problem instead (Chrome works best).",v_err:"Voice did not work. You can type instead.",v_denied:"Microphone access was blocked. Allow it in the browser, or type instead.",
+mic_start:"Tap the microphone to speak",mic_stop:"Tap to stop",v_listening:"Listening… speak now.",v_na:"Voice input is not available in this browser. Please type the problem instead (Chrome works best).",v_err:"Voice did not work. You can type instead.",v_denied:"Microphone access was blocked. Allow it in the browser, or type instead.",v_nospeech:"We did not hear anything. Please try again, or type below.",v_net:"Voice typing needs an internet connection. Please type below instead.",
 heard_label:"What the AI heard (fix any mistakes here):",heard_ph:"Your words will appear here. You can also just type.",
 say_need:"Please speak or type what is wrong.",say_need_static:"Please speak or type what is wrong (demo mode cannot read photos).",
 nlp_live:"Language and keyword check (on this device, no AI)",nlp_lang:"Language noticed",nlp_words:"Key words noticed",nlp_none:"no known repair words yet",
@@ -322,7 +322,7 @@ q_photo:"हमें समस्या दिखाइए (वैकल्प�
 photo_add:"📷 फोटो चुनिए",photo_camera:"📸 फोटो खींचिए",photo_drop:"या फोटो यहाँ खींचकर छोड़िए",skip_photo:"यह कदम छोड़िए",photo_remove:"फोटो हटाइए",photo_alt:"आपकी चुनी हुई फोटो",
 photo_ready:(kb)=>`फोटो तैयार · ${kb} KB`,photo_bad:"यह फ़ाइल काम की तस्वीर नहीं है। कृपया JPG, PNG या WEBP फोटो चुनिए।",photo_big:"यह फोटो बहुत बड़ी है। कृपया छोटी फोटो चुनिए।",photo_static:"फोटो जुड़ गई, पर डेमो मोड फोटो का विश्लेषण नहीं कर सकता।",
 q_say:"बताइए क्या खराब है",say_sub:"माइक्रोफ़ोन दबाइए और हिंदी या अंग्रेज़ी में समस्या बताइए, या नीचे टाइप कीजिए।",
-mic_start:"बोलने के लिए माइक्रोफ़ोन दबाइए",mic_stop:"रोकने के लिए दबाइए",v_listening:"सुन रहे हैं… अब बोलिए।",v_na:"इस ब्राउज़र में आवाज़ से लिखना उपलब्ध नहीं है। कृपया समस्या टाइप कीजिए (Chrome सबसे अच्छा है)।",v_err:"आवाज़ काम नहीं की। आप टाइप कर सकते हैं।",v_denied:"माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र में अनुमति दीजिए, या टाइप कीजिए।",
+mic_start:"बोलने के लिए माइक्रोफ़ोन दबाइए",mic_stop:"रोकने के लिए दबाइए",v_listening:"सुन रहे हैं… अब बोलिए।",v_na:"इस ब्राउज़र में आवाज़ से लिखना उपलब्ध नहीं है। कृपया समस्या टाइप कीजिए (Chrome सबसे अच्छा है)।",v_err:"आवाज़ काम नहीं की। आप टाइप कर सकते हैं।",v_denied:"माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र में अनुमति दीजिए, या टाइप कीजिए।",v_nospeech:"कुछ सुनाई नहीं दिया। कृपया फिर कोशिश कीजिए, या नीचे टाइप कीजिए।",v_net:"आवाज़ से लिखने के लिए इंटरनेट चाहिए। कृपया नीचे टाइप कीजिए।",
 heard_label:"AI ने जो सुना (गलती हो तो यहीं ठीक कीजिए):",heard_ph:"आपके शब्द यहाँ दिखेंगे। आप सीधे टाइप भी कर सकते हैं।",
 say_need:"कृपया बोलकर या टाइप करके बताइए कि क्या खराब है।",say_need_static:"कृपया बोलकर या टाइप करके बताइए कि क्या खराब है (डेमो मोड फोटो नहीं पढ़ सकता)।",
 nlp_live:"भाषा और कीवर्ड जाँच (इसी डिवाइस पर, AI नहीं)",nlp_lang:"पहचानी गई भाषा",nlp_words:"पहचाने गए मुख्य शब्द",nlp_none:"अभी कोई जाना-पहचाना मरम्मत शब्द नहीं",
@@ -512,7 +512,7 @@ function loadCities(){
   if(CITIES)return Promise.resolve(CITIES);
   if(CITY_LOADING)return CITY_LOADING;
   CITY_LOADING=fetch("data/cities.json").then(r=>{if(!r.ok)throw new Error("cities");return r.json()}).then(d=>{
-    d.k=d.r.map(r=>(" "+fold(r[1])+" "+fold(r[2])+" "+(r[3]||"").replace(/\|/g," ")));
+    d.k=d.r.map(r=>(" "+fold(r[1])+" "+fold(r[2])+" "+(r[3]||"").replace(/\|/g," ")+" "+fold((r[9]||"").replace(/\|/g," "))));
     d.st=d.a.map(a=>fold(a));d.co=d.c.map(c=>fold(c[1]));CITIES=d;return d}).catch(e=>{CITY_LOADING=null;throw e});
   return CITY_LOADING;
 }
@@ -525,7 +525,7 @@ function searchCities(q,limit=8){
     if(!k.includes(" "+first))continue;
     const r=d.r[i];
     if(rest.length){const ctx=" "+d.st[r[4]]+" "+d.co[r[5]]+" "+k;if(!rest.every(w=>ctx.includes(" "+w)))continue}
-    (fold(r[1]).startsWith(first)||(r[2]&&r[2].toLowerCase().startsWith(first))||(r[3]&&r[3].startsWith(first))?starts:words).push(i);
+    (fold(r[1]).startsWith(first)||(r[2]&&r[2].toLowerCase().startsWith(first))||(r[3]&&r[3].startsWith(first))||(r[9]&&(" "+fold(r[9]).replace(/\|/g," ")).includes(" "+first))?starts:words).push(i);
     if(starts.length>=limit)break;
   }
   return starts.concat(words).slice(0,limit).map(i=>{const r=d.r[i];return{city:r[2]||r[1],city_hi:r[3]?r[3].split("|")[0]:"",state:r[4]>=0?d.a[r[4]]:"",country:d.c[r[5]][1],geo:r[0],lat:r[6],lon:r[7]}});
@@ -630,16 +630,20 @@ function paintNlp(){
   box.append(el("b",null,"🧠 "+t("nlp_live")),el("div",{class:"muted"},t("nlp_lang")+": ",el("b",null,t("lang_"+n.language))),
     el("div",{class:"muted"},t("nlp_words")+": ",n.keywords.length?"":t("nlp_none")),n.keywords.length?el("div",{class:"chips"},n.keywords.map(k=>chip(k.word+" → "+sk(k.skill),"plain"))):null);
 }
+let listenTimer=null;
 function toggleMic(){
   if(!SR){setStatus("v_na",true);return}
-  if(listening){recog.stop();return}
+  if(listening){try{recog.stop()}catch(e){}return}
   setStatus("");
   recog=new SR();recog.lang=S.lang==="hi"?"hi-IN":"en-IN";recog.interimResults=true;recog.continuous=false;
-  const base=S.text.trim();
-  recog.onresult=ev=>{let s="";for(const r of ev.results)s+=r[0].transcript;S.text=(base?base+" ":"")+s;const ta=$("in-text");if(ta)ta.value=S.text;paintNlp();refreshNav()};
-  recog.onerror=ev=>{setStatus(ev&&(ev.error==="not-allowed"||ev.error==="service-not-allowed")?"v_denied":"v_err",true)};
-  recog.onend=()=>{listening=false;if(S.statusKey==="v_listening")setStatus("");const m=$("mic");if(m){m.classList.remove("rec");m.setAttribute("aria-label",t("mic_start"))}const st=$("say-status");if(st&&!S.statusKey)st.textContent=t("mic_start")};
-  try{recog.start();listening=true;S.statusKey="v_listening";S.statusBad=false;const m=$("mic");if(m){m.classList.add("rec");m.setAttribute("aria-label",t("mic_stop"))}const st=$("say-status");if(st){st.textContent=t("v_listening");st.classList.remove("bad")}}catch(e){setStatus("v_err",true)}
+  const base=S.text.trim();let heard=false,failed=false;
+  recog.onresult=ev=>{let x="";for(const r of ev.results)x+=r[0].transcript;if(x.trim())heard=true;S.text=(base?base+" ":"")+x;const ta=$("in-text");if(ta)ta.value=S.text;paintNlp();refreshNav()};
+  recog.onerror=ev=>{failed=true;const e=ev&&ev.error;setStatus(e==="not-allowed"||e==="service-not-allowed"?"v_denied":e==="no-speech"?"v_nospeech":e==="network"?"v_net":"v_err",true)};
+  recog.onend=()=>{clearTimeout(listenTimer);listening=false;
+    if(!heard&&!failed)setStatus("v_nospeech",true);else if(S.statusKey==="v_listening")setStatus("");
+    const m=$("mic");if(m){m.classList.remove("rec");m.setAttribute("aria-label",t("mic_start"))}};
+  try{recog.start();listening=true;S.statusKey="v_listening";S.statusBad=false;const m=$("mic");if(m){m.classList.add("rec");m.setAttribute("aria-label",t("mic_stop"))}const st=$("say-status");if(st){st.textContent=t("v_listening");st.classList.remove("bad")}
+    clearTimeout(listenTimer);listenTimer=setTimeout(()=>{try{recog.abort?recog.abort():recog.stop()}catch(e){}},15000)}catch(e){setStatus("v_err",true)}
 }
 
 /* ---- review ---- */
@@ -649,8 +653,9 @@ function reviewBox(){
     row(t("rv_free"),S.free.map(s=>t("free_"+s)).join(", ")||"–","free"),
     row(t("rv_offers"),S.offers.length?S.offers.map(sk).join(", "):t("rv_none"),"offers")];
   if(S.role==="seek"){
-    const help=el("div",null,S.photo?el("img",{src:S.photo.dataUrl,alt:t("photo_alt")}):null,S.text.trim()?el("div",null,S.text.trim()):(S.photo?el("div",{class:"muted"},t("rv_photo_only")):null));
-    rows.push(el("div",null,el("dt",null,t("rv_problem")),el("dd",null,help),el("button",{type:"button",class:"linkbtn",onclick:()=>jump(S.photo&&!S.text.trim()?"photo":"say")},t("rv_edit"))));
+    // the picture if one was uploaded, otherwise the words they spoke or typed
+    const help=S.photo?el("img",{src:S.photo.dataUrl,alt:t("photo_alt")}):el("div",null,S.text.trim()||"–");
+    rows.push(el("div",null,el("dt",null,t("rv_problem")),el("dd",null,help),el("button",{type:"button",class:"linkbtn",onclick:()=>jump(S.photo?"photo":"say")},t("rv_edit"))));
   }
   return el("dl",{class:"rv"},rows);
 }
