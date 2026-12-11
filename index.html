@@ -242,7 +242,7 @@ footer a{color:var(--g7)}
     </section>
   </div>
 </main>
-<footer><div data-i="footer"></div><div style="margin-top:6px"><span data-i="city_attr"></span> · <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">geonames.org</a></div></footer>
+<footer><div data-i="footer"></div><div style="margin-top:6px" id="build"></div><div style="margin-top:6px"><span data-i="city_attr"></span> · <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">geonames.org</a></div></footer>
 
 <script>
 "use strict";
@@ -315,6 +315,7 @@ lvl_beginner:"Beginner",lvl_intermediate:"Intermediate",lvl_expert:"Experienced"
 done_title:(n)=>`Welcome, ${n}!`,done_sub:"You are now listed as a helper for this session.",needy_title:"People who need your help",needy_sub:(n)=>`${n} people in the demo list need work you offer. Here are the best matches.`,needy_none:"No one in the demo list needs this yet.",wants:"Needs",
 contact:"Contact",reach_out:"Reach out",phone_label:"Phone",
 demo_number:"demo number",write_msg:"Write a message",copied:"Copied",
+build_line:(sk,pr,po)=>`This copy: ${sk} kinds of work \u00b7 ${pr} demo helpers \u00b7 ${po} demo professionals.`,
 copy_msg:"Copy the message",copy_num:"Copy the number",
 msg_writing:"Writing your message…",
 msg_title:(n)=>`Your message to ${n}`,
@@ -415,6 +416,7 @@ lvl_beginner:"शुरुआती",lvl_intermediate:"मध्यम",lvl_expe
 done_title:(n)=>`स्वागत है, ${n}!`,done_sub:"आप इस सत्र के लिए मददगार के रूप में दर्ज हो गए हैं।",needy_title:"वे लोग जिन्हें आपकी मदद चाहिए",needy_sub:(n)=>`डेमो सूची में ${n} लोगों को आपके दिए काम में मदद चाहिए। सबसे अच्छे मेल ये हैं।`,needy_none:"डेमो सूची में अभी किसी को यह नहीं चाहिए।",wants:"चाहते हैं",
 contact:"संपर्क",reach_out:"संपर्क कीजिए",phone_label:"फ़ोन",
 demo_number:"डेमो नंबर",write_msg:"संदेश लिखिए",copied:"कॉपी हो गया",
+build_line:(sk,pr,po)=>`यह प्रति: ${sk} तरह के काम · ${pr} डेमो मददगार · ${po} डेमो पेशेवर।`,
 copy_msg:"संदेश कॉपी कीजिए",copy_num:"नंबर कॉपी कीजिए",
 msg_writing:"आपका संदेश लिखा जा रहा है…",
 msg_title:(n)=>`${n} के लिए आपका संदेश`,
@@ -514,6 +516,8 @@ function renderHeader(){
   document.querySelectorAll("[data-i]").forEach(n=>n.textContent=t(n.dataset.i));
   $("btn-en").setAttribute("aria-pressed",S.lang==="en");$("btn-hi").setAttribute("aria-pressed",S.lang==="hi");
   if(S.mode==="skills")$("btn-skills").setAttribute("aria-current","page");else $("btn-skills").removeAttribute("aria-current");
+  // What this copy actually has. If an old copy is open somewhere, these numbers say so straight away.
+  $("build").textContent=t("build_line",SKILLS.length,S.profiles.length,S.proTotal);
   $("ai-dot").className="dot "+(STATIC?"":S.aiOn?"on":"off");
   $("ai-text").textContent=STATIC?t("ai_static"):S.aiOn?`${t("ai_on")} · ${PROV[S.aiProv]||"AI"} · ${shortModel(S.models[0])}`:t("ai_off");
 }
