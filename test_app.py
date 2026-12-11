@@ -3,6 +3,7 @@ import json
 import os
 import re
 import shutil
+import tempfile
 import subprocess
 import threading
 import unittest
@@ -186,7 +187,8 @@ class Matching(unittest.TestCase):
 
     def test_demo_data(self):
         ps = server.load_demo()
-        self.assertEqual(len(ps), 80)
+        self.assertGreaterEqual(len(ps), 80)
+        self.assertEqual(len({p["id"] for p in ps}), len(ps))
         for p in ps:
             self.assertIn("(demo)", p["name"])
             self.assertIn("(डेमो)", p["name_hi"])
@@ -651,6 +653,50 @@ class DemoCoverage(unittest.TestCase):
                             ms = server.top_matches(skill, mk_me(lang, teach, loc, (free,)), ps)
                             self.assertEqual(len(ms), 3, (skill, teach, loc["city"], free, lang))
 
+    def test_every_city_with_demo_data_is_fully_covered(self):
+        """The point of the demo data: wherever a user is, there is a local helper for any skill they need
+        and a local professional for any trade the safety rules can send them to."""
+        ps, pros = server.load_demo(), server.load_pros()
+        skills, trades = set(server.SKILLS) - {"electrical"}, set(server.DATA["trade_name"])
+        by_city = {}
+        for p in ps:
+            by_city.setdefault(p["loc"]["city"], set()).update(p["offers"])
+        pro_city = {}
+        for p in pros:
+            pro_city.setdefault(p["loc"]["city"], set()).add(p["trade"])
+        thin = {c: sorted(skills - sk) for c, sk in by_city.items() if not skills <= sk}
+        self.assertEqual(thin, {}, "cities missing a helper for some skill")
+        self.assertEqual(sorted(by_city), sorted(pro_city), "every city with helpers needs professionals too")
+        gaps = {c: sorted(trades - tr) for c, tr in pro_city.items() if not trades <= tr}
+        self.assertEqual(gaps, {}, "cities missing a professional for some trade")
+
+    def test_a_local_helper_is_always_the_top_match_in_their_own_city(self):
+        """The reason for the extra demo data: ask from any covered city, at any time, in either language,
+        and the best match is someone in that city -- not a stranger two states away."""
+        ps = server.load_demo()
+        geo = {}
+        for p in ps:
+            geo.setdefault(p["loc"]["city"], p["loc"])
+        misses = []
+        for city, L in geo.items():
+            for skill in server.SKILLS[:-1]:
+                for lang in server.LANGS:
+                    for slot in server.SLOTS:
+                        top = server.top_matches(skill, mk_me(lang, "none", L, (slot,)), ps)[0]
+                        if top["profile"]["loc"]["city"] != city:
+                            misses.append((city, skill, lang, slot, top["profile"]["loc"]["city"]))
+        self.assertEqual(misses[:5], [], "%d of %d lookups did not put a local helper first"
+                         % (len(misses), len(geo) * 7 * len(server.LANGS) * len(server.SLOTS)))
+
+    def test_every_blocked_category_has_a_local_professional_in_every_city(self):
+        """A blocked item must offer someone nearby, not a professional on the other side of the country."""
+        pros = server.load_pros()
+        for city in {p["loc"]["city"] for p in pros}:
+            local = [p for p in pros if p["loc"]["city"] == city]
+            for cat in server.BLOCK_CATEGORIES:
+                wanted = set(server.DATA["trade_map"][cat])
+                self.assertTrue(wanted & {p["trade"] for p in local}, (city, cat))
+
     def test_patna_has_a_local_helper_for_every_skill(self):
         ps = server.load_demo()
         for skill in server.SKILLS[:-1]:
@@ -779,8 +825,9 @@ class Professionals(unittest.TestCase):
 
     def test_data(self):
         pros = server.load_pros()
-        self.assertEqual(len(pros), 36)
-        self.assertEqual(len({p["id"] for p in pros}), 36)
+        self.assertGreaterEqual(len(pros), 36)
+        self.assertEqual(len({p["id"] for p in pros}), len(pros))
+        self.assertEqual(len({p["name"] for p in pros}), len(pros))
         for p in pros:
             self.assertTrue(p["name"].endswith("(demo)") and p["name_hi"].endswith("(डेमो)"), p["name"])
             self.assertIn(p["trade"], server.DATA["trade_name"])
@@ -854,7 +901,14 @@ class Professionals(unittest.TestCase):
                            "out.push(E.topPros(c,{offers:[],free:[f],lang:l,loc:L[a]},P).map(x=>[x.profile.id,x.score,x.reasons.join('+')]))}"
                            "console.log(JSON.stringify(out))") % (json.dumps(rules), json.dumps(pros), json.dumps(combos))
         script = "const L=%s;" % json.dumps(CITIES) + script
-        res = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=60)
+        # the demo data is far too large for argv now, so hand node a file
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as fh:
+            fh.write(script)
+            script_file = fh.name
+        try:
+            res = subprocess.run(["node", script_file], capture_output=True, text=True, timeout=120)
+        finally:
+            os.unlink(script_file)
         self.assertEqual(res.returncode, 0, res.stderr)
         js = json.loads(res.stdout)
         for (c, a, f, l), got in zip(combos, js):

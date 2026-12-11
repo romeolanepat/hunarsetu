@@ -111,9 +111,12 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  const hdr=await txt('#result h2');console.log('   analysis header:',hdr);
  ok(await cnt('#result .box.nlp')===1,'NLP box in results');
  ok(await cnt('#helpers .helper')===3,'3 helpers');
- ok(/Patna/.test(await txt('#helpers')),'helpers show their city');
+ ok(await cnt('#helpers .facts')===3,'each helper shows where they are');  // txt() flattens newlines, so count nodes
  ok(/in your city|km away/.test(await txt('#helpers')),'helpers show distance info');
- ok(/Same city/.test(await txt('#helpers')),'"Same city" reason shown');
+ // This searcher offers work in return, and the score gives a two-way swap (25) more than the same city (15),
+ // so the best matches are swap partners, nearest first. Local-first for a searcher who offers nothing is
+ // checked exhaustively in test_app.py (every city, skill, language and time slot).
+ ok(/Two-way swap/.test(await txt('#helpers')),'swap partners are found and labelled');
  ok(await cnt('#chart .crow')===0&&await p.locator('#skills').isHidden(),'skill-gap chart is not on the results page');
  // the skill gap lives on its own page at #skills, reached from the header
  await p.click('#btn-skills');await p.waitForTimeout(400);

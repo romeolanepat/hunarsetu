@@ -402,7 +402,7 @@ const S={lang:"en",role:"",offers:[],name:"",free:[],loc:null,photo:null,text:""
   aText:"",analysis:null,token:null,aLang:"en",source:"",note:"",model:"",provider:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
   blocked:null,pros:null,prosLoading:false,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",
   repairedDone:false,answer:"",profiles:[],stats:null,repaired:0,busy:false,loading:"",errMsg:"",
-  aiOn:false,aiProv:"",models:[],proTotal:36,backMode:"wizard",statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
+  aiOn:false,aiProv:"",models:[],proTotal:0,backMode:"wizard",statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
 
 const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==="function"?v(...a):(v===undefined?k:v)};
 const sk=s=>LBL.skill[S.lang][s]||s;
@@ -795,7 +795,7 @@ async function loadProfiles(){
   let d=null;
   try{d=await api("api/profiles");if(!d||!Array.isArray(d.profiles))d=null}catch(e){d=null}
   if(!d){try{await enableStatic();d=await api("api/profiles")}catch(e){d=null}}
-  if(d){S.profiles=d.profiles;S.stats=d.stats;S.repaired=d.repaired;S.aiOn=!!d.ai_configured;S.aiProv=d.provider||"";S.models=d.models||[];S.proTotal=d.pro_count||36}
+  if(d){S.profiles=d.profiles;S.stats=d.stats;S.repaired=d.repaired;S.aiOn=!!d.ai_configured;S.aiProv=d.provider||"";S.models=d.models||[];S.proTotal=d.pro_count||0}
   if(!ENG){try{const rules=await fetch("data/rules.json").then(r=>r.json());ENG=makeEngine(rules)}catch(e){}}
   renderAll();
 }
@@ -888,7 +888,7 @@ function renderPros(){
   const card=el("section",{class:"panel"},el("h2",null,el("span",{class:"num"},"🧰"),t("pros_title")));box.append(card);
   if(S.prosLoading&&!S.pros){card.append(el("div",{class:"loading"},el("div",{class:"spin"}),el("b",null,t("pros_loading"))));return}
   if(!S.pros||!S.pros.pros.length){card.append(el("p",null,t("pros_none")));return}
-  card.append(el("p",{class:"sub2"},t("pros_sub",S.proTotal||36)));
+  if(S.proTotal)card.append(el("p",{class:"sub2"},t("pros_sub",S.proTotal)));
   const g=el("div",{class:"hgrid"});card.append(g);S.pros.pros.forEach((m,i)=>g.append(personCard(m,i,"pro")));
   card.append(el("p",{class:"muted",style:"margin:12px 0 0"},"ℹ️ "+t("pros_note")));
 }
@@ -1024,9 +1024,11 @@ function makeEngine(DATA){
     if(me.free.some(f=>p.available.includes(f))){s+=10;reasons.push("time")}
     return{score:s,reasons,type:swap.length?"two_way":"one_way",swap};
   }
+  function kmBetween(a,b){if(!a||!b||(!a.lat&&!a.lon)||(!b.lat&&!b.lon))return null;
+    const R=6371,d=Math.PI/180,x=(b.lon-a.lon)*d*Math.cos((a.lat+b.lat)/2*d),y=(b.lat-a.lat)*d;return Math.round(Math.sqrt(x*x+y*y)*R)}
   function topMatches(skill,me,profiles,n=3){
-    const rows=[];for(const p of profiles){const r=score(p,skill,me);if(r)rows.push({p,r,seq:p.seq||0})}
-    rows.sort((a,b)=>b.r.score-a.r.score||b.seq-a.seq);
+    const rows=[];for(const p of profiles){const r=score(p,skill,me);if(r){const d=kmBetween(me.loc,p.loc);rows.push({p,r,seq:p.seq||0,far:d==null?1e6:d})}}
+    rows.sort((a,b)=>b.r.score-a.r.score||b.seq-a.seq||a.far-b.far);  // equal scores: nearest first
     return rows.slice(0,n).map(x=>({...x.r,profile:x.p}));
   }
   function validateLoc(l){

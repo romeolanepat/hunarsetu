@@ -10,6 +10,7 @@ import copy
 import hashlib
 import hmac
 import json
+import math
 import os
 import re
 import secrets
@@ -789,14 +790,28 @@ def score_profile(p, skill, me):
     return {"score": s, "reasons": reasons, "type": "two_way" if swap else "one_way", "swap": swap}
 
 
+def km_between(a, b):
+    """Rough great-circle distance in km, same formula as the page uses. None when either place has no point."""
+    if not a or not b or (not a.get("lat") and not a.get("lon")) or (not b.get("lat") and not b.get("lon")):
+        return None
+    d = math.pi / 180
+    x = (b["lon"] - a["lon"]) * d * math.cos((a["lat"] + b["lat"]) / 2 * d)
+    y = (b["lat"] - a["lat"]) * d
+    return round(math.sqrt(x * x + y * y) * 6371)
+
+
 def top_matches(skill, me, profiles=None, n=3):
     rows = []
     for p in (profiles if profiles is not None else all_profiles()):
         r = score_profile(p, skill, me)
         if r:
-            rows.append((r["score"], p.get("seq", 0), p, r))
-    rows.sort(key=lambda x: (-x[0], -x[1]))  # newest joined profile wins ties
-    return [dict(r, profile=p) for _, _, p, r in rows[:n]]
+            # Equal scores used to come out in file order, which with hundreds of profiles meant a two-way
+            # swap 1,600 km away could be listed above an equally good one in the next town. The score itself
+            # is untouched; only the order among equals is, nearest first, after the newest-joined rule.
+            far = km_between(me.get("loc"), p.get("loc"))
+            rows.append((r["score"], p.get("seq", 0), far if far is not None else 10 ** 6, p, r))
+    rows.sort(key=lambda x: (-x[0], -x[1], x[2]))  # newest joined profile wins ties, then the nearest
+    return [dict(r, profile=p) for _, _, _, p, r in rows[:n]]
 
 
 def do_needy(d):
