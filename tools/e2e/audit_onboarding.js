@@ -24,7 +24,7 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  // ================= SEEKER =================
  await p.click('.choice >> nth=0');await p.waitForTimeout(350);
  ok(/in return/i.test(await title())&&/optional/i.test(await title()),'seeker: optional "what can you offer" step');
- ok(await cnt('.tag')===7,'seven kinds of work listed (no electrical)');
+ ok(await cnt('.tag')===32,'32 kinds of work listed, electrical excluded');
  ok(!(await txt('.chipgrid')).includes('Electrical'),'electrical is not offered as work');
  ok(await p.locator('#btn-skip').isVisible(),'skip available');
  await p.click('.tag >> nth=5');await p.click('.tag >> nth=2');   // gardening, cycle repair
@@ -136,7 +136,7 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  // the skill gap lives on its own page at #skills, reached from the header
  await p.click('#btn-skills');await p.waitForTimeout(400);
  ok(await p.locator('#skills').isVisible()&&await p.locator('#results').isHidden(),'header link opens the skill-gap page');
- ok(await cnt('#chart .crow')===8,'skill-gap page: 8 skill rows');
+ ok(await cnt('#chart .crow')===33,'skill-gap page: 33 skill rows');
  ok(/Biggest gap|offers cover all/.test(await txt('#gap')),'skill-gap page names the biggest gap');
  ok(/#skills$/.test(p.url()),'skill-gap page has its own URL (#skills): '+p.url());
  await junk('skill-gap page');
@@ -150,7 +150,7 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  if(await p.locator('#in-text').count()===0){await p.click('text=Remove photo').catch(()=>{});await p.waitForTimeout(200);
    await p.click('#btn-skip',{force:true}).catch(()=>{});await p.waitForTimeout(400);}
  await p.waitForSelector('#in-text',{timeout:15000});
- await p.fill('#in-text','i need help making cake');await p.waitForTimeout(300);
+ await p.fill('#in-text','i need a bank loan and legal advice');await p.waitForTimeout(300);
  await p.click('#btn-next',{force:true});await p.waitForTimeout(300);
  await p.click('#btn-next',{force:true});await p.waitForSelector('#result .panel',{timeout:120000});await p.waitForTimeout(600);
  const oos=await txt('#result');
@@ -160,6 +160,21 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  ok(!/ordinary hand-tool repair/i.test(oos),'out of scope: safety line does not claim it is an ordinary repair');
  ok(/could not tell which skill/i.test(await txt('#helpers')),'out of scope: the skill chooser is still offered');
  await junk('out-of-scope results');
+ // the same question that used to find nobody: learning to bake is in range now
+ await p.click('text=Edit my details');await p.waitForTimeout(400);
+ await p.click('.rv >> text=Edit >> nth=4');await p.waitForTimeout(400);
+ await p.waitForSelector('#in-text',{timeout:15000});
+ await p.fill('#in-text','mujhe cake banana seekhna hai');await p.waitForTimeout(300);
+ await p.click('#btn-next',{force:true});await p.waitForTimeout(300);
+ await p.click('#btn-next',{force:true});await p.waitForSelector('#helpers .helper',{timeout:120000});await p.waitForTimeout(500);
+ const learnTxt=await txt('#result');
+ ok(/Baking/i.test(learnTxt),'"mujhe cake banana seekhna hai" is understood as Baking');
+ ok(/Learning, not a repair/.test(learnTxt),'it is marked as learning rather than a repair');
+ ok(!/Likely causes/.test(learnTxt),'a learning request gets no "likely causes"');
+ ok(await cnt('#helpers .helper')===3,'three people can teach baking');
+ ok(/Patna/.test(await (await p.locator('#helpers .helper').first()).innerText()),'the first teacher is local');
+ await junk('learning results');
+ await p.screenshot({path:`a2_${MODE}_${VP}_learn.png`,fullPage:true});
  // put a real problem back so the rest of the audit runs on a proper match
  await p.click('text=Edit my details');await p.waitForTimeout(400);
  await p.click('.rv >> text=Edit >> nth=4');await p.waitForTimeout(400);
@@ -231,7 +246,7 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  ok(await cnt('#done .helper')===3,'3 people who could use help are shown right away');
  ok(/helping hand/i.test(await txt('#done .helper >> nth=0')),'they are listed as needing a helping hand (no work chosen yet)');
  ok(/Patna/.test(await txt('#done .helper >> nth=0')),'nearest first');
- ok(await cnt('#done .tag')===7,'optional "what work can you help with" chips offered here');
+ ok(await cnt('#done .tag')===32,'optional "what work can you help with" chips offered here');
  await p.click('#done .tag >> nth=0');await p.click('text=Update my matches');await p.waitForFunction(()=>document.body.innerText.includes('Updated'));
  ok(/Tailoring/.test(await txt('#done .helper >> nth=0'))&&/Needs the work you offer/.test(await txt('#done .helper >> nth=0')),'after choosing work, matches show only people who need exactly that');
  await junk('helper done page');

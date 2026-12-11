@@ -1,831 +1,1799 @@
 {
-"_note": "Shared by server.py and index.html (static demo). Latin terms are regex fragments for whole-word matching; Devanagari terms are literal whole words.",
-"rules": {
-"electric": [
-"mains",
-"electric\\w*",
-"electrocut\\w*",
-"voltage",
-"wir(?:e|es|ing)",
-"sockets?",
-"plugs?",
-"switch(?:es|board|boards)?",
-"fuses?",
-"mcbs?",
-"short\\s*circuits?",
-"shocks?",
-"fans?",
-"ceiling\\s*fans?",
-"tube\\s*lights?",
-"tubelights?",
-"bulbs?",
-"led\\s*lights?",
-"geysers?",
-"heaters?",
-"immersion\\s*rods?",
-"inverters?",
-"chargers?",
-"adapters?|adaptors?",
-"extension\\s*(?:board|boards|cord|cords)",
-"mixers?",
-"grinders?",
-"mixies|mixie",
-"fridges?",
-"refrigerators?",
-"washing\\s*machines?",
-"microwaves?",
-"ovens?",
-"toasters?",
-"electric\\s*iron",
-"steam\\s*iron",
-"iron\\s*box",
-"air\\s*coolers?",
-"coolers?",
-"air\\s*conditioner|aircon|ac",
-"tvs?",
-"televisions?",
-"motors?",
-"water\\s*pump",
-"transformers?",
-"stabili[sz]ers?",
-"bijli",
-"bijlee",
-"karant",
-"taar",
-"taaron",
-"pankha",
-"pankhe",
-"pankhon",
-"बिजली",
-"करंट",
-"तार",
-"तारें",
-"तारों",
-"वायरिंग",
-"पंखा",
-"पंखे",
-"पंखों",
-"ट्यूबलाइट",
-"ट्यूब लाइट",
-"बल्ब",
-"स्विच",
-"स्विचबोर्ड",
-"सॉकेट",
-"प्लग",
-"फ्यूज",
-"इन्वर्टर",
-"चार्जर",
-"गीजर",
-"हीटर",
-"मिक्सर",
-"मिक्सी",
-"ग्राइंडर",
-"फ्रिज",
-"कूलर",
-"टीवी",
-"इस्त्री",
-"वाशिंग मशीन",
-"माइक्रोवेव",
-"शॉर्ट सर्किट",
-"एक्सटेंशन",
-"मोटर",
-"इलेक्ट्रिक",
-"मेन्स",
-"झटका"
-],
-"gas": [
-"gas",
-"cylinders?",
-"lpg",
-"cng",
-"regulators?",
-"pipeline\\s*leak",
-"गैस",
-"सिलेंडर",
-"सिलिंडर",
-"एलपीजी",
-"रेगुलेटर",
-"गैस चूल्हा"
-],
-"battery": [
-"batter(?:y|ies)",
-"li-?ion",
-"lithium",
-"power\\s*banks?",
-"swollen",
-"swelling",
-"bulg(?:e|es|ed|ing)",
-"batri",
-"battri",
-"sooj\\w*",
-"बैटरी",
-"बैटरियां",
-"बैटरियाँ",
-"पावर बैंक",
-"सूजी",
-"सूजा",
-"सूजन",
-"फूली हुई"
-],
-"heat": [
-"over\\s*heat\\w*",
-"heating\\s*up",
-"gett?ing\\s*(?:very\\s*)?hot",
-"too\\s*hot",
-"red\\s*hot",
-"burning\\s*hot",
-"garam\\s*ho",
-"bahut\\s*garam",
-"zyada\\s*garam",
-"ओवरहीट",
-"बहुत गर्म",
-"ज्यादा गर्म",
-"अधिक गर्म",
-"गर्म हो रहा",
-"गर्म हो रही",
-"गरम हो रहा",
-"गरम हो रही"
-],
-"fire": [
-"fires?",
-"flames?",
-"burn(?:s|t|ed|ing)?",
-"smok(?:e|ing|y)",
-"sparks?|sparking|sparked",
-"ignit\\w*",
-"kerosene",
-"petrol",
-"matchsticks?",
-"lighters?",
-"aag",
-"jal\\s*raha",
-"jal\\s*rahi",
-"jal\\s*gaya",
-"jal\\s*gayi",
-"jalta",
-"jalti",
-"dhuan",
-"dhuaan",
-"chingari",
-"आग",
-"लपट",
-"लपटें",
-"जल रहा",
-"जल रही",
-"जल गया",
-"जल गई",
-"जल गयी",
-"जला",
-"जली",
-"जलने",
-"जलता",
-"जलती",
-"धुआं",
-"चिंगारी",
-"मिट्टी का तेल",
-"पेट्रोल",
-"माचिस"
-],
-"pressure": [
-"pressure\\s*cookers?",
-"cookers?",
-"pressure\\s*vessels?",
-"cooker\\s*whistle",
-"प्रेशर कुकर",
-"कुकर"
-]
-},
-"emergency": [
-"fire",
-"gas"
-],
-"plan_danger": [
-"mains",
-"live\\s*wires?",
-"live\\s*current",
-"electric\\s*shock",
-"electrocut\\w*",
-"electric\\s*current",
-"wiring",
-"plug\\s*(?:it\\s*)?in(?:to)?",
-"power\\s*socket",
-"gas\\s*(?:leak|stove|cylinder|burner)",
-"cylinders?",
-"lpg",
-"open\\s*flames?",
-"naked\\s*flames?",
-"set\\s*(?:it\\s*)?on\\s*fire",
-"catch(?:es)?\\s*fire",
-"burning\\s*(?:it|the)",
-"solder\\w*",
-"pressure\\s*cookers?",
-"lithium",
-"batter(?:y|ies)",
-"fuses?",
-"overheat\\w*",
-"blow\\s*torch",
-"बिजली का तार",
-"बिजली",
-"करंट",
-"खुली लौ",
-"आग लगा",
-"गैस रिसाव",
-"गैस सिलेंडर",
-"सिलेंडर",
-"कुकर",
-"सोल्डर",
-"बैटरी",
-"वायरिंग",
-"फ्यूज",
-"लिथियम"
-],
-"kw": {
-"tailoring": [
-"bag",
-"zip",
-"stitch",
-"tear",
-"torn",
-"cloth",
-"shirt",
-"kurta",
-"pants?",
-"trouser",
-"button",
-"seam",
-"fabric",
-"blanket",
-"dress",
-"kapda",
-"kapde",
-"silai",
-"phat",
-"fata",
-"jhola",
-"bag",
-"फट",
-"कपड़",
-"बैग",
-"सिलाई",
-"कुर्ता",
-"पैंट",
-"जिप",
-"बटन",
-"झोला",
-"कमीज",
-"साड़ी",
-"चादर",
-"phata",
-"blouse",
-"salwar",
-"dupatta",
-"bedsheet",
-"chaadar",
-"pocket",
-"jeans",
-"jacket",
-"sweater"
-],
-"carpentry": [
-"chair",
-"table",
-"wood",
-"door",
-"drawer",
-"shelf",
-"cupboard",
-"bench",
-"stool",
-"hinge",
-"furniture",
-"almirah",
-"kursi",
-"mez",
-"lakdi",
-"darwaza",
-"दरवाज",
-"कुर्सी",
-"मेज",
-"लकड़",
-"अलमारी",
-"दराज",
-"बेंच",
-"स्टूल",
-"टेबल",
-"कब्ज",
-"खिड़की",
-"खटिया",
-"चारपाई",
-"khidki",
-"almari",
-"palang",
-"sofa",
-"plywood",
-"nail",
-"screw",
-"patra",
-"laddar",
-"ladder"
-],
-"cycle repair": [
-"cycle",
-"bicycle",
-"tyre",
-"tire",
-"puncture",
-"chain",
-"pedal",
-"brake",
-"wheel",
-"handle",
-"saddle",
-"pahiya",
-"पहिया",
-"साइकिल",
-"पंक्चर",
-"पंचर",
-"चेन",
-"पैडल",
-"ब्रेक",
-"टायर",
-"हैंडल",
-"सीट",
-"saikil",
-"punctur",
-"tube",
-"gear",
-"freewheel",
-"spoke",
-"mudguard"
-],
-"phone basics": [
-"phone",
-"mobile",
-"screen",
-"touch",
-"speaker",
-"earphone",
-"headphone",
-"app",
-"sim",
-"storage",
-"hang",
-"slow",
-"फोन",
-"मोबाइल",
-"स्क्रीन",
-"टच",
-"स्पीकर",
-"इयरफोन",
-"हैंग",
-"स्लो",
-"ऐप",
-"whatsapp",
-"gallery",
-"photos",
-"network",
-"wifi",
-"wi-fi",
-"bluetooth",
-"password",
-"lock",
-"update",
-"install",
-"uninstall",
-"camera",
-"keyboard",
-"contacts",
-"calls"
-],
-"composting": [
-"compost",
-"kitchen\\s*waste",
-"peel",
-"organic",
-"waste",
-"manure",
-"bin",
-"vermi",
-"khad",
-"कम्पोस्ट",
-"कंपोस्ट",
-"खाद",
-"कचरा",
-"छिलक",
-"गीला कचरा",
-"केंचुआ",
-"gila kachra",
-"sukha kachra",
-"kachra",
-"gobar",
-"khaad",
-"dustbin",
-"smell",
-"badbu",
-"keede",
-"worms",
-"maggots"
-],
-"gardening": [
-"plant",
-"garden",
-"soil",
-"leaf",
-"leaves",
-"seed",
-"pot",
-"flower",
-"tree",
-"yellow",
-"wilt",
-"paudha",
-"bagicha",
-"mitti",
-"gamla",
-"पौध",
-"बगीच",
-"मिट्टी",
-"पत्त",
-"बीज",
-"गमल",
-"फूल",
-"पेड़",
-"मुरझा",
-"paudhe",
-"patte",
-"gamle",
-"kheti",
-"kyari",
-"terrace",
-"balcony",
-"tulsi",
-"aloe",
-"money plant",
-"kitchen garden",
-"keet",
-"insects",
-"fungus"
-],
-"plumbing": [
-"tap",
-"pipe",
-"leak",
-"drip",
-"flush",
-"drain",
-"sink",
-"washbasin",
-"tank",
-"faucet",
-"clog",
-"nal",
-"tapak",
-"naali",
-"नल",
-"पाइप",
-"टपक",
-"लीक",
-"रिस",
-"नाली",
-"सिंक",
-"टंकी",
-"फ्लश",
-"nalka",
-"tonti",
-"pani",
-"paani",
-"bucket",
-"geyser pipe",
-"basin",
-"commode",
-"tapakna",
-"leakage",
-"blockage",
-"seepage",
-"jaam",
-"bandh"
-]
-},
-"item": {
-"tailoring": [
-"cloth / bag item",
-"कपड़े या बैग की चीज़"
-],
-"carpentry": [
-"wooden item",
-"लकड़ी की चीज़"
-],
-"cycle repair": [
-"bicycle part",
-"साइकिल का हिस्सा"
-],
-"phone basics": [
-"phone / app",
-"फोन या ऐप"
-],
-"composting": [
-"kitchen-waste compost",
-"रसोई के कचरे की खाद"
-],
-"gardening": [
-"plant / garden",
-"पौधा या बगीचा"
-],
-"plumbing": [
-"tap / pipe",
-"नल या पाइप"
-],
-"unknown": [
-"item (not identified)",
-"चीज़ (पहचानी नहीं गई)"
-]
-},
-"causes": {
-"tailoring": [
-[
-"Thread or seam has worn out",
-"Fabric is thin or torn near a stress point",
-"Zip or button has loosened"
-],
-[
-"धागा या सिलाई घिस गई है",
-"तनाव वाली जगह पर कपड़ा पतला या फटा है",
-"ज़िप या बटन ढीला हो गया है"
-]
-],
-"carpentry": [
-[
-"Joint or screw has loosened",
-"Wood has cracked or dried out",
-"A part has worn down"
-],
-[
-"जोड़ या पेंच ढीला हो गया है",
-"लकड़ी में दरार या सूखापन है",
-"कोई हिस्सा घिस गया है"
-]
-],
-"cycle repair": [
-[
-"Tyre or tube has a puncture",
-"Chain is dry, loose or slipped",
-"Brake or wheel part needs adjusting"
-],
-[
-"टायर या ट्यूब में पंक्चर है",
-"चेन सूखी, ढीली या उतरी हुई है",
-"ब्रेक या पहिये को कसने की ज़रूरत है"
-]
-],
-"phone basics": [
-[
-"Settings or storage issue",
-"An app is misbehaving",
-"Cable, port or case needs cleaning"
-],
-[
-"सेटिंग या स्टोरेज की दिक्कत",
-"कोई ऐप ठीक से नहीं चल रहा",
-"केबल, पोर्ट या कवर साफ़ करना है"
-]
-],
-"composting": [
-[
-"Too wet or too dry",
-"Not enough air in the pile",
-"Wrong mix of green and brown waste"
-],
-[
-"बहुत गीला या बहुत सूखा है",
-"ढेर में हवा कम है",
-"हरे और सूखे कचरे का मेल ठीक नहीं"
-]
-],
-"gardening": [
-[
-"Too much or too little water",
-"Poor soil or little sunlight",
-"Pests or a root problem"
-],
-[
-"पानी ज़्यादा या कम है",
-"मिट्टी कमज़ोर या धूप कम है",
-"कीड़े या जड़ की समस्या"
-]
-],
-"plumbing": [
-[
-"Washer or seal is worn",
-"Joint is loose",
-"Pipe or drain is partly blocked"
-],
-[
-"वॉशर या सील घिस गई है",
-"जोड़ ढीला है",
-"पाइप या नाली आंशिक रूप से बंद है"
-]
-],
-"unknown": [
-[
-"Not enough detail to guess",
-"Could be wear and tear",
-"A helper may need to see it"
-],
-[
-"अनुमान के लिए जानकारी कम है",
-"घिसावट हो सकती है",
-"मददगार को देखना पड़ सकता है"
-]
-]
-},
-"follow": {
-"en": "Can you tell us where exactly it breaks or stops working, and since when?",
-"hi": "क्या आप बता सकते हैं कि ठीक कहाँ टूटता या रुकता है, और कब से?"
-},
-"skill_name": {
-"tailoring": [
-"tailoring",
-"सिलाई"
-],
-"carpentry": [
-"carpentry",
-"बढ़ईगिरी"
-],
-"cycle repair": [
-"cycle repair",
-"साइकिल मरम्मत"
-],
-"phone basics": [
-"phone basics",
-"फोन की बुनियादी बातें"
-],
-"composting": [
-"composting",
-"खाद बनाना"
-],
-"gardening": [
-"gardening",
-"बागवानी"
-],
-"plumbing": [
-"plumbing",
-"नलसाज़ी"
-],
-"electrical": [
-"electrical",
-"बिजली का काम"
-]
-},
-"plan_tpl": {
-"en": {
-"steps": [
-[
-"both",
-"Meet in a public or familiar place and agree what you will fix, using only simple hand tools."
-],
-[
-"helper",
-"Look at the {item} and show, in simple words, how {skill} is used to repair it."
-],
-[
-"me",
-"Try each step yourself while the helper watches and corrects you."
-],
-[
-"both",
-"Test the result together. If anything feels unsafe, stop and ask a qualified repairer."
-]
-],
-"swap": "Swap: you teach {teach} for a few minutes, then both note what you learned.",
-"noswap": "Both note what you learned so you can repeat it next time.",
-"gain_me": "You learn the basics of {skill} and keep your {item} in use.",
-"gain_h_swap": "They learn {teach} from you and help reduce waste nearby.",
-"gain_h": "They share their skill, practise teaching and help reduce waste nearby."
-},
-"hi": {
-"steps": [
-[
-"both",
-"किसी सार्वजनिक या जानी-पहचानी जगह मिलिए और तय कीजिए कि क्या ठीक करना है, सिर्फ़ साधारण हाथ के औज़ारों से।"
-],
-[
-"helper",
-"{item} को देखकर आसान शब्दों में दिखाइए कि {skill} से इसे कैसे ठीक करते हैं।"
-],
-[
-"me",
-"मददगार के सामने हर कदम खुद करके देखिए; वे सुधारते रहेंगे।"
-],
-[
-"both",
-"नतीजा साथ में जाँचिए। कुछ भी असुरक्षित लगे तो रुकिए और योग्य मिस्त्री से पूछिए।"
-]
-],
-"swap": "अदला-बदली: आप कुछ मिनट {teach} सिखाइए, फिर दोनों लिख लीजिए कि क्या सीखा।",
-"noswap": "दोनों लिख लीजिए कि क्या सीखा, ताकि अगली बार दोहरा सकें।",
-"gain_me": "आप {skill} की बुनियादी बातें सीखते हैं और आपकी {item} फिर काम में आती है।",
-"gain_h_swap": "वे आपसे {teach} सीखते हैं और आसपास कचरा घटाने में मदद करते हैं।",
-"gain_h": "वे अपना हुनर बाँटते हैं, सिखाने का अभ्यास करते हैं और आसपास कचरा घटाने में मदद करते हैं।"
-}
-},
-"hinglish_markers": [
-"hai",
-"hain",
-"nahi",
-"nahin",
-"kya",
-"mera",
-"meri",
-"mere",
-"raha",
-"rahi",
-"rahe",
-"gaya",
-"gayi",
-"gaye",
-"toot",
-"tuta",
-"tut",
-"kharab",
-"ka",
-"ki",
-"ke",
-"se",
-"ko",
-"mein",
-"me",
-"par",
-"aur",
-"bahut",
-"thoda",
-"phat",
-"fata",
-"band",
-"chal",
-"chalta",
-"chalti",
-"karo",
-"kar",
-"hua",
-"hui",
-"gya",
-"gyi",
-"wala",
-"wali"
-],
-"trade_map": {
-"electric": [
-"electrician"
-],
-"gas": [
-"gas_technician"
-],
-"battery": [
-"electronics_repair"
-],
-"heat": [
-"appliance_repair",
-"electrician"
-],
-"fire": [
-"fire_safety",
-"electrician"
-],
-"pressure": [
-"appliance_repair"
-],
-"injury": [
-"handyman"
-],
-"ai_text": [
-"handyman",
-"electrician"
-]
-},
-"trade_name": {
-"electrician": [
-"Electrician",
-"इलेक्ट्रीशियन"
-],
-"gas_technician": [
-"Gas technician (LPG)",
-"गैस तकनीशियन (LPG)"
-],
-"appliance_repair": [
-"Appliance repairer",
-"उपकरण मिस्त्री"
-],
-"electronics_repair": [
-"Phone and electronics repairer",
-"फोन व इलेक्ट्रॉनिक्स मिस्त्री"
-],
-"fire_safety": [
-"Fire-safety inspector",
-"अग्नि-सुरक्षा निरीक्षक"
-],
-"handyman": [
-"Skilled handyman",
-"कुशल मिस्त्री"
-]
-}
+ "_note": "Shared by server.py and index.html (static demo). Latin terms are regex fragments for whole-word matching; Devanagari terms are literal whole words.",
+ "rules": {
+  "electric": [
+   "mains",
+   "electric\\w*",
+   "electrocut\\w*",
+   "voltage",
+   "wir(?:e|es|ing)",
+   "sockets?",
+   "plugs?",
+   "switch(?:es|board|boards)?",
+   "fuses?",
+   "mcbs?",
+   "short\\s*circuits?",
+   "shocks?",
+   "fans?",
+   "ceiling\\s*fans?",
+   "tube\\s*lights?",
+   "tubelights?",
+   "bulbs?",
+   "led\\s*lights?",
+   "geysers?",
+   "heaters?",
+   "immersion\\s*rods?",
+   "inverters?",
+   "chargers?",
+   "adapters?|adaptors?",
+   "extension\\s*(?:board|boards|cord|cords)",
+   "mixers?",
+   "grinders?",
+   "mixies|mixie",
+   "fridges?",
+   "refrigerators?",
+   "washing\\s*machines?",
+   "microwaves?",
+   "ovens?",
+   "toasters?",
+   "electric\\s*iron",
+   "steam\\s*iron",
+   "iron\\s*box",
+   "air\\s*coolers?",
+   "coolers?",
+   "air\\s*conditioner|aircon|ac",
+   "tvs?",
+   "televisions?",
+   "motors?",
+   "water\\s*pump",
+   "transformers?",
+   "stabili[sz]ers?",
+   "bijli",
+   "bijlee",
+   "karant",
+   "taar",
+   "taaron",
+   "pankha",
+   "pankhe",
+   "pankhon",
+   "बिजली",
+   "करंट",
+   "तार",
+   "तारें",
+   "तारों",
+   "वायरिंग",
+   "पंखा",
+   "पंखे",
+   "पंखों",
+   "ट्यूबलाइट",
+   "ट्यूब लाइट",
+   "बल्ब",
+   "स्विच",
+   "स्विचबोर्ड",
+   "सॉकेट",
+   "प्लग",
+   "फ्यूज",
+   "इन्वर्टर",
+   "चार्जर",
+   "गीजर",
+   "हीटर",
+   "मिक्सर",
+   "मिक्सी",
+   "ग्राइंडर",
+   "फ्रिज",
+   "कूलर",
+   "टीवी",
+   "इस्त्री",
+   "वाशिंग मशीन",
+   "माइक्रोवेव",
+   "शॉर्ट सर्किट",
+   "एक्सटेंशन",
+   "मोटर",
+   "इलेक्ट्रिक",
+   "मेन्स",
+   "झटका"
+  ],
+  "gas": [
+   "gas",
+   "cylinders?",
+   "lpg",
+   "cng",
+   "regulators?",
+   "pipeline\\s*leak",
+   "गैस",
+   "सिलेंडर",
+   "सिलिंडर",
+   "एलपीजी",
+   "रेगुलेटर",
+   "गैस चूल्हा"
+  ],
+  "battery": [
+   "batter(?:y|ies)",
+   "li-?ion",
+   "lithium",
+   "power\\s*banks?",
+   "swollen",
+   "swelling",
+   "bulg(?:e|es|ed|ing)",
+   "batri",
+   "battri",
+   "sooj\\w*",
+   "बैटरी",
+   "बैटरियां",
+   "बैटरियाँ",
+   "पावर बैंक",
+   "सूजी",
+   "सूजा",
+   "सूजन",
+   "फूली हुई"
+  ],
+  "heat": [
+   "over\\s*heat\\w*",
+   "heating\\s*up",
+   "gett?ing\\s*(?:very\\s*)?hot",
+   "too\\s*hot",
+   "red\\s*hot",
+   "burning\\s*hot",
+   "garam\\s*ho",
+   "bahut\\s*garam",
+   "zyada\\s*garam",
+   "ओवरहीट",
+   "बहुत गर्म",
+   "ज्यादा गर्म",
+   "अधिक गर्म",
+   "गर्म हो रहा",
+   "गर्म हो रही",
+   "गरम हो रहा",
+   "गरम हो रही"
+  ],
+  "fire": [
+   "fires?",
+   "flames?",
+   "burn(?:s|t|ed|ing)?",
+   "smok(?:e|ing|y)",
+   "sparks?|sparking|sparked",
+   "ignit\\w*",
+   "kerosene",
+   "petrol",
+   "matchsticks?",
+   "lighters?",
+   "aag",
+   "jal\\s*raha",
+   "jal\\s*rahi",
+   "jal\\s*gaya",
+   "jal\\s*gayi",
+   "jalta",
+   "jalti",
+   "dhuan",
+   "dhuaan",
+   "chingari",
+   "आग",
+   "लपट",
+   "लपटें",
+   "जल रहा",
+   "जल रही",
+   "जल गया",
+   "जल गई",
+   "जल गयी",
+   "जला",
+   "जली",
+   "जलने",
+   "जलता",
+   "जलती",
+   "धुआं",
+   "चिंगारी",
+   "मिट्टी का तेल",
+   "पेट्रोल",
+   "माचिस"
+  ],
+  "pressure": [
+   "pressure\\s*cookers?",
+   "cookers?",
+   "pressure\\s*vessels?",
+   "cooker\\s*whistle",
+   "प्रेशर कुकर",
+   "कुकर"
+  ]
+ },
+ "emergency": [
+  "fire",
+  "gas"
+ ],
+ "plan_danger": [
+  "mains",
+  "live\\s*wires?",
+  "live\\s*current",
+  "electric\\s*shock",
+  "electrocut\\w*",
+  "electric\\s*current",
+  "wiring",
+  "plug\\s*(?:it\\s*)?in(?:to)?",
+  "power\\s*socket",
+  "gas\\s*(?:leak|stove|cylinder|burner)",
+  "cylinders?",
+  "lpg",
+  "open\\s*flames?",
+  "naked\\s*flames?",
+  "set\\s*(?:it\\s*)?on\\s*fire",
+  "catch(?:es)?\\s*fire",
+  "burning\\s*(?:it|the)",
+  "solder\\w*",
+  "pressure\\s*cookers?",
+  "lithium",
+  "batter(?:y|ies)",
+  "fuses?",
+  "overheat\\w*",
+  "blow\\s*torch",
+  "बिजली का तार",
+  "बिजली",
+  "करंट",
+  "खुली लौ",
+  "आग लगा",
+  "गैस रिसाव",
+  "गैस सिलेंडर",
+  "सिलेंडर",
+  "कुकर",
+  "सोल्डर",
+  "बैटरी",
+  "वायरिंग",
+  "फ्यूज",
+  "लिथियम"
+ ],
+ "kw": {
+  "tailoring": [
+   "bag",
+   "zip",
+   "stitch",
+   "tear",
+   "torn",
+   "cloth",
+   "shirt",
+   "kurta",
+   "pants?",
+   "trouser",
+   "button",
+   "seam",
+   "fabric",
+   "blanket",
+   "dress",
+   "kapda",
+   "kapde",
+   "silai",
+   "phat",
+   "fata",
+   "jhola",
+   "bag",
+   "फट",
+   "कपड़",
+   "बैग",
+   "सिलाई",
+   "कुर्ता",
+   "पैंट",
+   "जिप",
+   "बटन",
+   "झोला",
+   "कमीज",
+   "साड़ी",
+   "चादर",
+   "phata",
+   "blouse",
+   "salwar",
+   "dupatta",
+   "bedsheet",
+   "chaadar",
+   "pocket",
+   "jeans",
+   "jacket",
+   "sweater"
+  ],
+  "carpentry": [
+   "chair",
+   "table",
+   "wood",
+   "door",
+   "drawer",
+   "shelf",
+   "cupboard",
+   "bench",
+   "stool",
+   "hinge",
+   "furniture",
+   "almirah",
+   "kursi",
+   "mez",
+   "lakdi",
+   "darwaza",
+   "दरवाज",
+   "कुर्सी",
+   "मेज",
+   "लकड़",
+   "अलमारी",
+   "दराज",
+   "बेंच",
+   "स्टूल",
+   "टेबल",
+   "कब्ज",
+   "खिड़की",
+   "खटिया",
+   "चारपाई",
+   "khidki",
+   "almari",
+   "palang",
+   "sofa",
+   "plywood",
+   "nail",
+   "screw",
+   "patra",
+   "laddar",
+   "ladder"
+  ],
+  "cycle repair": [
+   "cycle",
+   "bicycle",
+   "tyre",
+   "tire",
+   "puncture",
+   "chain",
+   "pedal",
+   "brake",
+   "wheel",
+   "handle",
+   "saddle",
+   "pahiya",
+   "पहिया",
+   "साइकिल",
+   "पंक्चर",
+   "पंचर",
+   "चेन",
+   "पैडल",
+   "ब्रेक",
+   "टायर",
+   "हैंडल",
+   "सीट",
+   "saikil",
+   "punctur",
+   "tube",
+   "gear",
+   "freewheel",
+   "spoke",
+   "mudguard"
+  ],
+  "phone basics": [
+   "phone",
+   "mobile",
+   "screen",
+   "touch",
+   "speaker",
+   "earphone",
+   "headphone",
+   "app",
+   "sim",
+   "storage",
+   "hang",
+   "slow",
+   "फोन",
+   "मोबाइल",
+   "स्क्रीन",
+   "टच",
+   "स्पीकर",
+   "इयरफोन",
+   "हैंग",
+   "स्लो",
+   "ऐप",
+   "whatsapp",
+   "gallery",
+   "photos",
+   "network",
+   "wifi",
+   "wi-fi",
+   "bluetooth",
+   "password",
+   "lock",
+   "update",
+   "install",
+   "uninstall",
+   "camera",
+   "keyboard",
+   "contacts",
+   "calls"
+  ],
+  "composting": [
+   "compost",
+   "kitchen\\s*waste",
+   "peel",
+   "organic",
+   "waste",
+   "manure",
+   "bin",
+   "vermi",
+   "khad",
+   "कम्पोस्ट",
+   "कंपोस्ट",
+   "खाद",
+   "कचरा",
+   "छिलक",
+   "गीला कचरा",
+   "केंचुआ",
+   "gila kachra",
+   "sukha kachra",
+   "kachra",
+   "gobar",
+   "khaad",
+   "dustbin",
+   "smell",
+   "badbu",
+   "keede",
+   "worms",
+   "maggots"
+  ],
+  "gardening": [
+   "plant",
+   "garden",
+   "soil",
+   "leaf",
+   "leaves",
+   "seed",
+   "pot",
+   "flower",
+   "tree",
+   "yellow",
+   "wilt",
+   "paudha",
+   "bagicha",
+   "mitti",
+   "gamla",
+   "पौध",
+   "बगीच",
+   "मिट्टी",
+   "पत्त",
+   "बीज",
+   "गमल",
+   "फूल",
+   "पेड़",
+   "मुरझा",
+   "paudhe",
+   "patte",
+   "gamle",
+   "kheti",
+   "kyari",
+   "terrace",
+   "balcony",
+   "tulsi",
+   "aloe",
+   "money plant",
+   "kitchen garden",
+   "keet",
+   "insects",
+   "fungus"
+  ],
+  "plumbing": [
+   "tap",
+   "pipe",
+   "leak",
+   "drip",
+   "flush",
+   "drain",
+   "sink",
+   "washbasin",
+   "tank",
+   "faucet",
+   "clog",
+   "nal",
+   "tapak",
+   "naali",
+   "नल",
+   "पाइप",
+   "टपक",
+   "लीक",
+   "रिस",
+   "नाली",
+   "सिंक",
+   "टंकी",
+   "फ्लश",
+   "nalka",
+   "tonti",
+   "pani",
+   "paani",
+   "bucket",
+   "geyser pipe",
+   "basin",
+   "commode",
+   "tapakna",
+   "leakage",
+   "blockage",
+   "seepage",
+   "jaam",
+   "bandh"
+  ],
+  "cooking": [
+   "cook",
+   "cooking",
+   "recipes?",
+   "curry",
+   "sabzi",
+   "subzi",
+   "dal",
+   "rotis?",
+   "chapati",
+   "masala",
+   "khana",
+   "पकान",
+   "खाना",
+   "सब्ज़ी",
+   "सब्जी",
+   "दाल",
+   "रोटी",
+   "मसाला",
+   "रेसिपी",
+   "पकाना",
+   "khana banana"
+  ],
+  "baking": [
+   "bake",
+   "baking",
+   "baked",
+   "cakes?",
+   "biscuits?",
+   "cookies?",
+   "bread",
+   "pastry",
+   "muffins?",
+   "icing",
+   "केक",
+   "बिस्कुट",
+   "ब्रेड",
+   "बेकिंग",
+   "पेस्ट्री",
+   "आइसिंग",
+   "cake banana",
+   "cake banane"
+  ],
+  "pickling": [
+   "pickles?",
+   "pickling",
+   "achar",
+   "achaar",
+   "jams?",
+   "chutney",
+   "murabba",
+   "preserv\\w*",
+   "अचार",
+   "मुरब्बा",
+   "चटनी",
+   "जैम",
+   "परिरक्षण"
+  ],
+  "knitting": [
+   "knit",
+   "knitting",
+   "knitted",
+   "crochet",
+   "wool",
+   "woollen",
+   "sweaters?",
+   "mufflers?",
+   "shawl",
+   "बुनाई",
+   "ऊन",
+   "स्वेटर",
+   "क्रोशिया",
+   "बुनना",
+   "शॉल"
+  ],
+  "embroidery": [
+   "embroider\\w*",
+   "kadhai",
+   "needlework",
+   "cross\\s*stitch",
+   "zardozi",
+   "कढ़ाई",
+   "कसीदा",
+   "ज़रदोज़ी"
+  ],
+  "shoe repair": [
+   "shoes?",
+   "sandals?",
+   "chappal",
+   "slippers?",
+   "soles?",
+   "heel",
+   "laces?",
+   "mochi",
+   "जूत",
+   "चप्पल",
+   "सैंडल",
+   "तल्ला",
+   "मोची",
+   "फीता"
+  ],
+  "toy repair": [
+   "toys?",
+   "dolls?",
+   "teddy",
+   "khilona",
+   "खिलौन",
+   "गुड़िया",
+   "टेडी"
+  ],
+  "wall painting": [
+   "whitewash\\w*",
+   "distemper",
+   "wall\\s*paint\\w*",
+   "putai",
+   "putaai",
+   "primer",
+   "chuna",
+   "पुताई",
+   "दीवार",
+   "रंगाई",
+   "चूना",
+   "प्राइमर"
+  ],
+  "masonry": [
+   "masonry",
+   "bricks?",
+   "tiles?",
+   "cement",
+   "plaster\\w*",
+   "grout",
+   "mistri",
+   "चिनाई",
+   "ईंट",
+   "टाइल",
+   "सीमेंट",
+   "प्लास्टर",
+   "मिस्त्री"
+  ],
+  "furniture polish": [
+   "polish\\w*",
+   "varnish\\w*",
+   "lacquer",
+   "sanding",
+   "restor\\w*\\s*furniture",
+   "पॉलिश",
+   "वार्निश",
+   "रगड़ाई"
+  ],
+  "computer basics": [
+   "computers?",
+   "laptops?",
+   "typing",
+   "mouse",
+   "folder",
+   "spreadsheet",
+   "word\\s*file",
+   "copy\\s*paste",
+   "कंप्यूटर",
+   "लैपटॉप",
+   "टाइपिंग",
+   "फ़ोल्डर",
+   "माउस"
+  ],
+  "online forms": [
+   "online\\s*form\\w*",
+   "form\\s*bharna",
+   "aadhaar",
+   "aadhar",
+   "otp",
+   "upi",
+   "net\\s*banking",
+   "e-?seva",
+   "ऑनलाइन",
+   "फ़ॉर्म",
+   "फॉर्म",
+   "आधार",
+   "ओटीपी",
+   "यूपीआई"
+  ],
+  "photography": [
+   "photography",
+   "cameras?",
+   "dslr",
+   "tripod",
+   "portrait",
+   "फोटोग्राफी",
+   "कैमरा",
+   "तिपाई"
+  ],
+  "video editing": [
+   "video\\s*edit\\w*",
+   "editing\\s*video",
+   "reels?",
+   "youtube",
+   "subtitle\\w*",
+   "वीडियो",
+   "एडिटिंग",
+   "रील",
+   "सबटाइटल"
+  ],
+  "school tutoring": [
+   "tuitions?",
+   "tutor\\w*",
+   "homework",
+   "exams?",
+   "syllabus",
+   "padhai",
+   "padhna",
+   "ट्यूशन",
+   "पढ़ाई",
+   "होमवर्क",
+   "परीक्षा",
+   "स्कूल",
+   "पढ़ना"
+  ],
+  "spoken english": [
+   "spoken\\s*english",
+   "english\\s*speaking",
+   "english\\s*bolna",
+   "grammar",
+   "pronunciation",
+   "vocabulary",
+   "अंग्रेज़ी",
+   "अंग्रेजी",
+   "इंग्लिश",
+   "ग्रामर",
+   "उच्चारण"
+  ],
+  "maths help": [
+   "maths?",
+   "mathematics",
+   "algebra",
+   "geometry",
+   "arithmetic",
+   "ganit",
+   "hisaab",
+   "गणित",
+   "बीजगणित",
+   "ज्यामिति",
+   "हिसाब",
+   "पहाड़ा"
+  ],
+  "music": [
+   "music",
+   "singing",
+   "sings?",
+   "guitars?",
+   "tabla",
+   "harmonium",
+   "flute",
+   "bansuri",
+   "riyaz",
+   "संगीत",
+   "गाना",
+   "गिटार",
+   "तबला",
+   "हारमोनियम",
+   "बाँसुरी",
+   "रियाज़",
+   "सुर"
+  ],
+  "drawing": [
+   "draw",
+   "drawing",
+   "sketch\\w*",
+   "rangoli",
+   "mehndi",
+   "mehandi",
+   "calligraphy",
+   "doodle",
+   "चित्र",
+   "स्केच",
+   "रंगोली",
+   "मेहंदी",
+   "चित्रकारी",
+   "सुलेख"
+  ],
+  "dance": [
+   "dance",
+   "dancing",
+   "dancer",
+   "nritya",
+   "नृत्य",
+   "डांस",
+   "नाच",
+   "कथक"
+  ],
+  "yoga": [
+   "yoga",
+   "pranayam\\w*",
+   "asanas?",
+   "stretch\\w*",
+   "meditation",
+   "योग",
+   "प्राणायाम",
+   "आसन",
+   "ध्यान"
+  ],
+  "pottery": [
+   "pottery",
+   "potters?",
+   "clay",
+   "matka",
+   "kumhar",
+   "terracotta",
+   "मिट्टी",
+   "घड़ा",
+   "मटका",
+   "कुम्हार",
+   "चाक"
+  ],
+  "book repair": [
+   "book\\s*bind\\w*",
+   "binding",
+   "origami",
+   "paper\\s*craft",
+   "notebooks?",
+   "jild",
+   "किताब",
+   "कागज़",
+   "कागज",
+   "जिल्द",
+   "ओरिगामी"
+  ],
+  "water saving": [
+   "rain\\s*water",
+   "rainwater",
+   "water\\s*harvest\\w*",
+   "water\\s*saving",
+   "greywater",
+   "soak\\s*pit",
+   "बारिश का पानी",
+   "पानी बचाना",
+   "वर्षा जल",
+   "सोख्ता"
+  ],
+  "waste sorting": [
+   "waste\\s*segregat\\w*",
+   "segregat\\w*",
+   "recycl\\w*",
+   "reuse",
+   "upcycl\\w*",
+   "kabaad",
+   "scrap",
+   "कचरा",
+   "कबाड़",
+   "पुनर्चक्रण",
+   "छँटाई",
+   "दोबारा उपयोग"
+  ]
+ },
+ "item": {
+  "tailoring": [
+   "cloth / bag item",
+   "कपड़े या बैग की चीज़"
+  ],
+  "carpentry": [
+   "wooden item",
+   "लकड़ी की चीज़"
+  ],
+  "cycle repair": [
+   "bicycle part",
+   "साइकिल का हिस्सा"
+  ],
+  "phone basics": [
+   "phone / app",
+   "फोन या ऐप"
+  ],
+  "composting": [
+   "kitchen-waste compost",
+   "रसोई के कचरे की खाद"
+  ],
+  "gardening": [
+   "plant / garden",
+   "पौधा या बगीचा"
+  ],
+  "plumbing": [
+   "tap / pipe",
+   "नल या पाइप"
+  ],
+  "unknown": [
+   "item (not identified)",
+   "चीज़ (पहचानी नहीं गई)"
+  ],
+  "cooking": [
+   "a dish to cook",
+   "पकाने की चीज़"
+  ],
+  "baking": [
+   "a cake or baked item",
+   "केक या बेकी हुई चीज़"
+  ],
+  "pickling": [
+   "a pickle or preserve",
+   "अचार या परिरक्षित चीज़"
+  ],
+  "knitting": [
+   "a knitted item",
+   "बुनी हुई चीज़"
+  ],
+  "embroidery": [
+   "an embroidered piece",
+   "कढ़ाई वाला कपड़ा"
+  ],
+  "shoe repair": [
+   "a shoe or sandal",
+   "जूता या चप्पल"
+  ],
+  "toy repair": [
+   "a toy",
+   "खिलौना"
+  ],
+  "wall painting": [
+   "a wall or surface",
+   "दीवार या सतह"
+  ],
+  "masonry": [
+   "brickwork or tiling",
+   "चिनाई या टाइल का काम"
+  ],
+  "furniture polish": [
+   "a piece of furniture",
+   "फर्नीचर का सामान"
+  ],
+  "computer basics": [
+   "something on a computer",
+   "कंप्यूटर की कोई बात"
+  ],
+  "online forms": [
+   "an online form or app",
+   "ऑनलाइन फॉर्म या ऐप"
+  ],
+  "photography": [
+   "a photograph",
+   "तस्वीर"
+  ],
+  "video editing": [
+   "a video",
+   "वीडियो"
+  ],
+  "school tutoring": [
+   "a school subject",
+   "स्कूल का विषय"
+  ],
+  "spoken english": [
+   "speaking English",
+   "अंग्रेज़ी बोलना"
+  ],
+  "maths help": [
+   "a maths problem",
+   "गणित का सवाल"
+  ],
+  "music": [
+   "music practice",
+   "संगीत का अभ्यास"
+  ],
+  "drawing": [
+   "a drawing",
+   "चित्र"
+  ],
+  "dance": [
+   "a dance step",
+   "नृत्य का क़दम"
+  ],
+  "yoga": [
+   "a yoga practice",
+   "योग का अभ्यास"
+  ],
+  "pottery": [
+   "a clay item",
+   "मिट्टी की चीज़"
+  ],
+  "book repair": [
+   "a book or paper item",
+   "किताब या कागज़ की चीज़"
+  ],
+  "water saving": [
+   "water use at home",
+   "घर में पानी का उपयोग"
+  ],
+  "waste sorting": [
+   "household waste",
+   "घर का कचरा"
+  ]
+ },
+ "causes": {
+  "tailoring": [
+   [
+    "Thread or seam has worn out",
+    "Fabric is thin or torn near a stress point",
+    "Zip or button has loosened"
+   ],
+   [
+    "धागा या सिलाई घिस गई है",
+    "तनाव वाली जगह पर कपड़ा पतला या फटा है",
+    "ज़िप या बटन ढीला हो गया है"
+   ]
+  ],
+  "carpentry": [
+   [
+    "Joint or screw has loosened",
+    "Wood has cracked or dried out",
+    "A part has worn down"
+   ],
+   [
+    "जोड़ या पेंच ढीला हो गया है",
+    "लकड़ी में दरार या सूखापन है",
+    "कोई हिस्सा घिस गया है"
+   ]
+  ],
+  "cycle repair": [
+   [
+    "Tyre or tube has a puncture",
+    "Chain is dry, loose or slipped",
+    "Brake or wheel part needs adjusting"
+   ],
+   [
+    "टायर या ट्यूब में पंक्चर है",
+    "चेन सूखी, ढीली या उतरी हुई है",
+    "ब्रेक या पहिये को कसने की ज़रूरत है"
+   ]
+  ],
+  "phone basics": [
+   [
+    "Settings or storage issue",
+    "An app is misbehaving",
+    "Cable, port or case needs cleaning"
+   ],
+   [
+    "सेटिंग या स्टोरेज की दिक्कत",
+    "कोई ऐप ठीक से नहीं चल रहा",
+    "केबल, पोर्ट या कवर साफ़ करना है"
+   ]
+  ],
+  "composting": [
+   [
+    "Too wet or too dry",
+    "Not enough air in the pile",
+    "Wrong mix of green and brown waste"
+   ],
+   [
+    "बहुत गीला या बहुत सूखा है",
+    "ढेर में हवा कम है",
+    "हरे और सूखे कचरे का मेल ठीक नहीं"
+   ]
+  ],
+  "gardening": [
+   [
+    "Too much or too little water",
+    "Poor soil or little sunlight",
+    "Pests or a root problem"
+   ],
+   [
+    "पानी ज़्यादा या कम है",
+    "मिट्टी कमज़ोर या धूप कम है",
+    "कीड़े या जड़ की समस्या"
+   ]
+  ],
+  "plumbing": [
+   [
+    "Washer or seal is worn",
+    "Joint is loose",
+    "Pipe or drain is partly blocked"
+   ],
+   [
+    "वॉशर या सील घिस गई है",
+    "जोड़ ढीला है",
+    "पाइप या नाली आंशिक रूप से बंद है"
+   ]
+  ],
+  "unknown": [
+   [
+    "Not enough detail to guess",
+    "Could be wear and tear",
+    "A helper may need to see it"
+   ],
+   [
+    "अनुमान के लिए जानकारी कम है",
+    "घिसावट हो सकती है",
+    "मददगार को देखना पड़ सकता है"
+   ]
+  ],
+  "cooking": [
+   [
+    "The method needs practice",
+    "The timing or the heat was not right",
+    "An ingredient or its amount was off"
+   ],
+   [
+    "तरीक़े में अभ्यास चाहिए",
+    "समय या आँच सही नहीं थी",
+    "कोई सामग्री या उसकी मात्रा ठीक नहीं थी"
+   ]
+  ],
+  "baking": [
+   [
+    "The mixture or its measurement needs practice",
+    "The rising agent was old or missing",
+    "The baking time needs adjusting"
+   ],
+   [
+    "मिश्रण या माप में अभ्यास चाहिए",
+    "फुलाने वाला सामान पुराना था या नहीं डला",
+    "बेक करने का समय ठीक करना है"
+   ]
+  ],
+  "pickling": [
+   [
+    "Moisture got in",
+    "The salt or oil was not enough",
+    "It was not kept in the sun long enough"
+   ],
+   [
+    "नमी चली गई",
+    "नमक या तेल कम रह गया",
+    "धूप में पूरा नहीं रखा गया"
+   ]
+  ],
+  "knitting": [
+   [
+    "A stitch was dropped",
+    "The wool is of a different thickness",
+    "The tension is uneven"
+   ],
+   [
+    "एक फंदा छूट गया",
+    "ऊन की मोटाई अलग है",
+    "कसाव एक जैसा नहीं है"
+   ]
+  ],
+  "embroidery": [
+   [
+    "The thread is too thick or thin for the cloth",
+    "The cloth was not held tight enough",
+    "The stitch spacing is uneven"
+   ],
+   [
+    "धागा कपड़े के हिसाब से मोटा या पतला है",
+    "कपड़ा पूरा कसा नहीं था",
+    "टाँकों की दूरी एक जैसी नहीं है"
+   ]
+  ],
+  "shoe repair": [
+   [
+    "The sole has come away from the upper",
+    "The stitching or glue has given way",
+    "The strap has worn through"
+   ],
+   [
+    "तल्ला ऊपरी हिस्से से अलग हो गया",
+    "सिलाई या गोंद छूट गया",
+    "पट्टी घिस गई है"
+   ]
+  ],
+  "toy repair": [
+   [
+    "A joint or seam has come apart",
+    "A small part has broken off",
+    "The stuffing or filling has shifted"
+   ],
+   [
+    "जोड़ या सिलाई खुल गई",
+    "कोई छोटा हिस्सा टूट गया",
+    "अंदर की भराई खिसक गई"
+   ]
+  ],
+  "wall painting": [
+   [
+    "The surface was not cleaned first",
+    "Damp is coming through from behind",
+    "The coat was spread too thin"
+   ],
+   [
+    "सतह पहले साफ़ नहीं की गई",
+    "पीछे से सीलन आ रही है",
+    "परत बहुत पतली लगाई गई"
+   ]
+  ],
+  "masonry": [
+   [
+    "The surface underneath has moved",
+    "The mix was too wet or too dry",
+    "Water is getting into the joint"
+   ],
+   [
+    "नीचे की सतह खिसक गई",
+    "मसाला ज़्यादा गीला या सूखा था",
+    "जोड़ में पानी जा रहा है"
+   ]
+  ],
+  "furniture polish": [
+   [
+    "The old coat was not rubbed down first",
+    "Damp or sunlight has lifted the finish",
+    "The coat went on unevenly"
+   ],
+   [
+    "पुरानी परत पहले नहीं रगड़ी गई",
+    "सीलन या धूप से परत उखड़ी",
+    "परत एक जैसी नहीं लगी"
+   ]
+  ],
+  "computer basics": [
+   [
+    "The steps have not been practised yet",
+    "A setting was changed by mistake",
+    "The file was saved somewhere else"
+   ],
+   [
+    "अभी तरीक़े का अभ्यास नहीं हुआ",
+    "कोई सेटिंग ग़लती से बदल गई",
+    "फ़ाइल कहीं और सेव हो गई"
+   ]
+  ],
+  "online forms": [
+   [
+    "A required box was left empty",
+    "The document size or format was wrong",
+    "The one-time code expired"
+   ],
+   [
+    "कोई ज़रूरी खाना खाली रह गया",
+    "दस्तावेज़ का आकार या रूप ग़लत था",
+    "एक बार वाला कोड ख़त्म हो गया"
+   ]
+  ],
+  "photography": [
+   [
+    "The light was behind the subject",
+    "The camera moved while shooting",
+    "The focus was on the wrong place"
+   ],
+   [
+    "रोशनी विषय के पीछे थी",
+    "खींचते समय कैमरा हिल गया",
+    "फ़ोकस ग़लत जगह था"
+   ]
+  ],
+  "video editing": [
+   [
+    "The clips were not trimmed to the same length",
+    "The sound and picture drifted apart",
+    "The export setting was wrong"
+   ],
+   [
+    "क्लिप एक जैसी लंबाई में नहीं कटीं",
+    "आवाज़ और तस्वीर आगे-पीछे हो गईं",
+    "एक्सपोर्ट की सेटिंग ग़लत थी"
+   ]
+  ],
+  "school tutoring": [
+   [
+    "The earlier chapter was not clear",
+    "There has not been enough practice",
+    "The question was read in a hurry"
+   ],
+   [
+    "पिछला अध्याय साफ़ नहीं हुआ",
+    "अभ्यास कम हुआ है",
+    "सवाल जल्दबाज़ी में पढ़ा गया"
+   ]
+  ],
+  "spoken english": [
+   [
+    "There has been little chance to practise aloud",
+    "The sentence order is being translated word by word",
+    "A few sounds need repeating slowly"
+   ],
+   [
+    "बोलकर अभ्यास का मौक़ा कम मिला",
+    "वाक्य शब्द-दर-शब्द अनुवाद हो रहा है",
+    "कुछ ध्वनियाँ धीरे-धीरे दोहरानी हैं"
+   ]
+  ],
+  "maths help": [
+   [
+    "A step was skipped in the working",
+    "The basic rule needs revising",
+    "The question was understood differently"
+   ],
+   [
+    "हल में एक चरण छूट गया",
+    "बुनियादी नियम दोहराना है",
+    "सवाल दूसरे अर्थ में समझा गया"
+   ]
+  ],
+  "music": [
+   [
+    "The timing needs steady practice",
+    "The instrument is out of tune",
+    "The breathing or hand position needs correcting"
+   ],
+   [
+    "ताल का नियमित अभ्यास चाहिए",
+    "वाद्य बेसुरा है",
+    "साँस या हाथ की स्थिति सुधारनी है"
+   ]
+  ],
+  "drawing": [
+   [
+    "The proportions need measuring first",
+    "The pressure on the pencil is uneven",
+    "The shape was drawn before the outline"
+   ],
+   [
+    "पहले अनुपात नापना है",
+    "पेंसिल का दबाव एक जैसा नहीं है",
+    "रूपरेखा से पहले आकृति बन गई"
+   ]
+  ],
+  "dance": [
+   [
+    "The count was lost partway",
+    "The weight is on the wrong foot",
+    "The step needs breaking into smaller parts"
+   ],
+   [
+    "बीच में गिनती छूट गई",
+    "वज़न ग़लत पैर पर है",
+    "क़दम को छोटे हिस्सों में बाँटना है"
+   ]
+  ],
+  "yoga": [
+   [
+    "The body is not warmed up yet",
+    "The breathing and the movement are not together",
+    "The pose is being held too long too soon"
+   ],
+   [
+    "शरीर अभी गर्म नहीं हुआ",
+    "साँस और गति साथ नहीं हैं",
+    "आसन जल्दी ही बहुत देर रोका जा रहा है"
+   ]
+  ],
+  "pottery": [
+   [
+    "The clay was too wet or too dry",
+    "It was dried too quickly",
+    "The walls were made uneven"
+   ],
+   [
+    "मिट्टी ज़्यादा गीली या सूखी थी",
+    "बहुत जल्दी सुखा दिया गया",
+    "दीवारें एक जैसी मोटी नहीं बनीं"
+   ]
+  ],
+  "book repair": [
+   [
+    "The glue along the spine has dried out",
+    "The stitching through the fold has broken",
+    "The paper has gone brittle"
+   ],
+   [
+    "जिल्द का गोंद सूख गया",
+    "मोड़ की सिलाई टूट गई",
+    "कागज़ भुरभुरा हो गया"
+   ]
+  ],
+  "water saving": [
+   [
+    "The run-off has nowhere to collect",
+    "The filter or mesh is choked",
+    "The slope sends the water the wrong way"
+   ],
+   [
+    "बहते पानी के जमा होने की जगह नहीं है",
+    "छलनी या जाली बंद है",
+    "ढलान पानी को ग़लत तरफ़ भेजती है"
+   ]
+  ],
+  "waste sorting": [
+   [
+    "Wet and dry waste are going into one bin",
+    "There is no separate place for each kind",
+    "The item can still be reused as it is"
+   ],
+   [
+    "गीला और सूखा कचरा एक ही डिब्बे में जा रहा है",
+    "हर तरह के लिए अलग जगह नहीं है",
+    "चीज़ अभी भी वैसे ही दोबारा काम आ सकती है"
+   ]
+  ]
+ },
+ "follow": {
+  "en": "Can you tell us where exactly it breaks or stops working, and since when?",
+  "hi": "क्या आप बता सकते हैं कि ठीक कहाँ टूटता या रुकता है, और कब से?"
+ },
+ "skill_name": {
+  "tailoring": [
+   "tailoring",
+   "सिलाई"
+  ],
+  "carpentry": [
+   "carpentry",
+   "बढ़ईगिरी"
+  ],
+  "cycle repair": [
+   "cycle repair",
+   "साइकिल मरम्मत"
+  ],
+  "phone basics": [
+   "phone basics",
+   "फोन की बुनियादी बातें"
+  ],
+  "composting": [
+   "composting",
+   "खाद बनाना"
+  ],
+  "gardening": [
+   "gardening",
+   "बागवानी"
+  ],
+  "plumbing": [
+   "plumbing",
+   "नलसाज़ी"
+  ],
+  "electrical": [
+   "electrical",
+   "बिजली का काम"
+  ],
+  "cooking": [
+   "Cooking",
+   "खाना बनाना"
+  ],
+  "baking": [
+   "Baking",
+   "बेकिंग"
+  ],
+  "pickling": [
+   "Pickles and preserves",
+   "अचार और परिरक्षण"
+  ],
+  "knitting": [
+   "Knitting and crochet",
+   "बुनाई और क्रोशिया"
+  ],
+  "embroidery": [
+   "Embroidery",
+   "कढ़ाई"
+  ],
+  "shoe repair": [
+   "Shoe and sandal repair",
+   "जूते-चप्पल की मरम्मत"
+  ],
+  "toy repair": [
+   "Toy repair",
+   "खिलौनों की मरम्मत"
+  ],
+  "wall painting": [
+   "Wall painting and whitewash",
+   "दीवार की पुताई"
+  ],
+  "masonry": [
+   "Masonry and tiles",
+   "चिनाई और टाइल"
+  ],
+  "furniture polish": [
+   "Furniture polish and restoring",
+   "फर्नीचर पॉलिश"
+  ],
+  "computer basics": [
+   "Computer basics",
+   "कंप्यूटर की बुनियादी बातें"
+  ],
+  "online forms": [
+   "Online forms and apps",
+   "ऑनलाइन फॉर्म और ऐप"
+  ],
+  "photography": [
+   "Photography",
+   "फोटोग्राफी"
+  ],
+  "video editing": [
+   "Video editing",
+   "वीडियो एडिटिंग"
+  ],
+  "school tutoring": [
+   "School tutoring",
+   "स्कूल की पढ़ाई"
+  ],
+  "spoken english": [
+   "Spoken English",
+   "अंग्रेज़ी बोलना"
+  ],
+  "maths help": [
+   "Maths help",
+   "गणित"
+  ],
+  "music": [
+   "Music and singing",
+   "संगीत और गायन"
+  ],
+  "drawing": [
+   "Drawing and art",
+   "चित्रकारी"
+  ],
+  "dance": [
+   "Dance",
+   "नृत्य"
+  ],
+  "yoga": [
+   "Yoga and stretching",
+   "योग और स्ट्रेचिंग"
+  ],
+  "pottery": [
+   "Pottery and clay work",
+   "मिट्टी के बर्तन"
+  ],
+  "book repair": [
+   "Book and paper repair",
+   "किताब और कागज़ की मरम्मत"
+  ],
+  "water saving": [
+   "Saving water at home",
+   "घर में पानी बचाना"
+  ],
+  "waste sorting": [
+   "Sorting and reusing waste",
+   "कचरा छँटाई और दोबारा उपयोग"
+  ]
+ },
+ "plan_tpl": {
+  "en": {
+   "steps": [
+    [
+     "both",
+     "Meet in a public or familiar place and agree what you will fix, using only simple hand tools."
+    ],
+    [
+     "helper",
+     "Look at the {item} and show, in simple words, how {skill} is used to repair it."
+    ],
+    [
+     "me",
+     "Try each step yourself while the helper watches and corrects you."
+    ],
+    [
+     "both",
+     "Test the result together. If anything feels unsafe, stop and ask a qualified repairer."
+    ]
+   ],
+   "swap": "Swap: you teach {teach} for a few minutes, then both note what you learned.",
+   "noswap": "Both note what you learned so you can repeat it next time.",
+   "gain_me": "You learn the basics of {skill} and keep your {item} in use.",
+   "gain_h_swap": "They learn {teach} from you and help reduce waste nearby.",
+   "gain_h": "They share their skill, practise teaching and help reduce waste nearby."
+  },
+  "hi": {
+   "steps": [
+    [
+     "both",
+     "किसी सार्वजनिक या जानी-पहचानी जगह मिलिए और तय कीजिए कि क्या ठीक करना है, सिर्फ़ साधारण हाथ के औज़ारों से।"
+    ],
+    [
+     "helper",
+     "{item} को देखकर आसान शब्दों में दिखाइए कि {skill} से इसे कैसे ठीक करते हैं।"
+    ],
+    [
+     "me",
+     "मददगार के सामने हर कदम खुद करके देखिए; वे सुधारते रहेंगे।"
+    ],
+    [
+     "both",
+     "नतीजा साथ में जाँचिए। कुछ भी असुरक्षित लगे तो रुकिए और योग्य मिस्त्री से पूछिए।"
+    ]
+   ],
+   "swap": "अदला-बदली: आप कुछ मिनट {teach} सिखाइए, फिर दोनों लिख लीजिए कि क्या सीखा।",
+   "noswap": "दोनों लिख लीजिए कि क्या सीखा, ताकि अगली बार दोहरा सकें।",
+   "gain_me": "आप {skill} की बुनियादी बातें सीखते हैं और आपकी {item} फिर काम में आती है।",
+   "gain_h_swap": "वे आपसे {teach} सीखते हैं और आसपास कचरा घटाने में मदद करते हैं।",
+   "gain_h": "वे अपना हुनर बाँटते हैं, सिखाने का अभ्यास करते हैं और आसपास कचरा घटाने में मदद करते हैं।"
+  }
+ },
+ "hinglish_markers": [
+  "hai",
+  "hain",
+  "nahi",
+  "nahin",
+  "kya",
+  "mera",
+  "meri",
+  "mere",
+  "raha",
+  "rahi",
+  "rahe",
+  "gaya",
+  "gayi",
+  "gaye",
+  "toot",
+  "tuta",
+  "tut",
+  "kharab",
+  "ka",
+  "ki",
+  "ke",
+  "se",
+  "ko",
+  "mein",
+  "me",
+  "par",
+  "aur",
+  "bahut",
+  "thoda",
+  "phat",
+  "fata",
+  "band",
+  "chal",
+  "chalta",
+  "chalti",
+  "karo",
+  "kar",
+  "hua",
+  "hui",
+  "gya",
+  "gyi",
+  "wala",
+  "wali",
+  "mujhe",
+  "mujhko",
+  "hume",
+  "humko",
+  "kaise",
+  "chahiye",
+  "seekhna",
+  "seekhni",
+  "sikhna",
+  "sikhni",
+  "sikha",
+  "sikhao",
+  "banana",
+  "banane",
+  "bana",
+  "karna",
+  "karni",
+  "sakta",
+  "sakti",
+  "bhi",
+  "abhi",
+  "phir",
+  "lekin",
+  "theek",
+  "thik"
+ ],
+ "trade_map": {
+  "electric": [
+   "electrician"
+  ],
+  "gas": [
+   "gas_technician"
+  ],
+  "battery": [
+   "electronics_repair"
+  ],
+  "heat": [
+   "appliance_repair",
+   "electrician"
+  ],
+  "fire": [
+   "fire_safety",
+   "electrician"
+  ],
+  "pressure": [
+   "appliance_repair"
+  ],
+  "injury": [
+   "handyman"
+  ],
+  "ai_text": [
+   "handyman",
+   "electrician"
+  ]
+ },
+ "trade_name": {
+  "electrician": [
+   "Electrician",
+   "इलेक्ट्रीशियन"
+  ],
+  "gas_technician": [
+   "Gas technician (LPG)",
+   "गैस तकनीशियन (LPG)"
+  ],
+  "appliance_repair": [
+   "Appliance repairer",
+   "उपकरण मिस्त्री"
+  ],
+  "electronics_repair": [
+   "Phone and electronics repairer",
+   "फोन व इलेक्ट्रॉनिक्स मिस्त्री"
+  ],
+  "fire_safety": [
+   "Fire-safety inspector",
+   "अग्नि-सुरक्षा निरीक्षक"
+  ],
+  "handyman": [
+   "Skilled handyman",
+   "कुशल मिस्त्री"
+  ]
+ },
+ "learn": [
+  "learn",
+  "learning",
+  "teach me",
+  "teach us",
+  "want to know how",
+  "how (?:do i|to) make",
+  "how (?:do i|to) cook",
+  "how (?:do i|to) bake",
+  "show me how",
+  "seekhn\\w*",
+  "sikhn\\w*",
+  "sikhna",
+  "seekhna",
+  "sikha\\s*d\\w*",
+  "sikhao",
+  "sikhaiye",
+  "banana sikh\\w*",
+  "kaise banaye",
+  "kaise banate",
+  "kaise bante",
+  "सीखना",
+  "सीखनी",
+  "सीखने",
+  "सीखूँ",
+  "सीखूं",
+  "सिखा",
+  "सिखाइए",
+  "सिखाओ",
+  "सिखाना",
+  "कैसे बनाते",
+  "कैसे बनाएँ",
+  "कैसे बनाएं",
+  "कैसे बनाऊँ",
+  "कैसे सीखें"
+ ],
+ "follow_learn": [
+  "Have you tried this before, and what part feels hardest?",
+  "क्या आपने यह पहले कभी किया है, और कौन-सा हिस्सा सबसे मुश्किल लगता है?"
+ ],
+ "plan_tpl_learn": {
+  "en": {
+   "steps": [
+    [
+     "both",
+     "Meet in a public or familiar place and agree what you want to be able to do by the end."
+    ],
+    [
+     "helper",
+     "Show the first steps of {skill} slowly, in simple words, and let the learner watch closely."
+    ],
+    [
+     "me",
+     "Try it yourself while the helper watches and corrects you as you go."
+    ],
+    [
+     "both",
+     "Do it once more from the start, and note what to practise alone before the next time."
+    ]
+   ],
+   "swap": "Swap: you teach {teach} for a few minutes, so both of you take something away.",
+   "noswap": "Agree what the learner will practise alone before meeting again.",
+   "gain_me": "You learn the basics of {skill} from someone nearby, for free.",
+   "gain_h_swap": "They practise explaining their skill, and pick up {teach} in return.",
+   "gain_h": "They practise explaining their skill and pass it on to a neighbour."
+  },
+  "hi": {
+   "steps": [
+    [
+     "both",
+     "किसी सार्वजनिक या जानी-पहचानी जगह पर मिलिए और तय कीजिए कि अंत तक क्या करना आ जाना चाहिए।"
+    ],
+    [
+     "helper",
+     "{skill} के पहले क़दम धीरे-धीरे, आसान शब्दों में दिखाइए और सीखने वाले को ध्यान से देखने दीजिए।"
+    ],
+    [
+     "me",
+     "ख़ुद करके देखिए, मददगार साथ में देखता रहे और ग़लती तुरंत सुधारे।"
+    ],
+    [
+     "both",
+     "एक बार शुरू से दोहराइए और तय कीजिए कि अगली बार से पहले अकेले क्या अभ्यास करना है।"
+    ]
+   ],
+   "swap": "अदला-बदली: आप कुछ मिनट {teach} सिखाइए, ताकि दोनों को कुछ मिले।",
+   "noswap": "तय कीजिए कि अगली मुलाक़ात से पहले सीखने वाला अकेले क्या अभ्यास करेगा।",
+   "gain_me": "आप पास के किसी व्यक्ति से {skill} की बुनियादी बातें मुफ़्त सीखते हैं।",
+   "gain_h_swap": "वे अपना हुनर समझाने का अभ्यास करते हैं और बदले में {teach} सीखते हैं।",
+   "gain_h": "वे अपना हुनर समझाने का अभ्यास करते हैं और पड़ोसी तक पहुँचाते हैं।"
+  }
+ }
 }

@@ -245,10 +245,10 @@ footer a{color:var(--g7)}
 
 <script>
 "use strict";
-const SKILLS=["tailoring","carpentry","cycle repair","phone basics","composting","gardening","plumbing","electrical"];
+const SKILLS=["tailoring", "carpentry", "cycle repair", "phone basics", "composting", "gardening", "plumbing", "cooking", "baking", "pickling", "knitting", "embroidery", "shoe repair", "toy repair", "wall painting", "masonry", "furniture polish", "book repair", "pottery", "drawing", "music", "dance", "photography", "video editing", "computer basics", "online forms", "school tutoring", "spoken english", "maths help", "yoga", "water saving", "waste sorting", "electrical"];
 const OFFER_SKILLS=SKILLS.filter(s=>s!=="electrical");
 const SLOTS=["weekday_eve","weekend_morn","weekend_eve"], LANGS=["hi","en"];
-const SKILL_ICON={"tailoring":"🧵","carpentry":"🪚","cycle repair":"🚲","phone basics":"📱","composting":"🌱","gardening":"🪴","plumbing":"🚰","electrical":"⚡"};
+const SKILL_ICON={"tailoring": "🧵", "carpentry": "🪚", "cycle repair": "🚲", "phone basics": "📱", "composting": "🌱", "gardening": "🪴", "plumbing": "🚰", "electrical": "⚡", "baking": "🍰", "book repair": "📘", "computer basics": "💻", "cooking": "🍳", "dance": "💃", "drawing": "✏", "embroidery": "🪡", "furniture polish": "🪑", "knitting": "🧶", "masonry": "🧱", "maths help": "➗", "music": "🎵", "online forms": "📝", "photography": "📷", "pickling": "🫙", "pottery": "🏺", "school tutoring": "📚", "shoe repair": "👞", "spoken english": "🗣", "toy repair": "🧸", "video editing": "🎬", "wall painting": "🖌", "waste sorting": "♻", "water saving": "💧", "yoga": "🧘"};
 const SLOT_ICON={weekday_eve:"🌆",weekend_morn:"🌅",weekend_eve:"🌙"};
 
 /*I18N-START*/
@@ -281,7 +281,7 @@ free_weekday_eve:"Weekday evenings",free_weekend_morn:"Weekend mornings",free_we
 sum_you:"You",edit_details:"✏ Edit my details",new_search:"↺ Start over",
 load_an:"The AI is reading your description…",load_an_photo:"The AI is looking at your photo and reading your description…",load_plan:"The AI is writing your joint plan…",
 s3:"What we understood",item:"Item",problem:"Problem",skill:"Skill needed",causes:"Likely causes",followup:"A question that may help",answer:"Your answer (optional)",risk:"AI risk check",
-photo_seen:"Seen in your photo",risk_none:"No serious risk seen",risk_low:"Low risk (ordinary hand-tool repair)",
+photo_seen:"Seen in your photo",risk_none:"No serious risk seen",risk_low:"Low risk (ordinary hand-tool repair)",risk_low_learn:"Low risk (learning together)",
 conf_low:"low confidence",conf_medium:"medium confidence",conf_high:"high confidence",
 src_ai:"Written by AI",src_ai_cached:"AI answer saved from earlier",src_rules:"Not AI: keyword rules",
 note_no_key:"No API key is set, so the AI was not used.",note_fail:"The AI did not answer in time or gave an unusable answer, so keyword rules were used.",note_static:"Demo mode: no AI is used here.",
@@ -312,8 +312,11 @@ s6:"Joint plan",who_me:"You",who_helper:"Helper",who_both:"Both",gain_me:"What y
 repaired:"✔ We repaired it!",repaired_thanks:"Thank you! Counted.",plan_with:"with",
 lvl_beginner:"Beginner",lvl_intermediate:"Intermediate",lvl_expert:"Experienced",l_hi:"Hindi",l_en:"English",
 done_title:(n)=>`Welcome, ${n}!`,done_sub:"You are now listed as a helper for this session.",needy_title:"People who need your help",needy_sub:(n)=>`${n} people in the demo list need work you offer. Here are the best matches.`,needy_none:"No one in the demo list needs this yet.",wants:"Needs",
-contact:"Contact",reach_out:"Reach out",
-order_note:"People in your city are listed first, because you have to meet to do the repair. After that it is the best score.",
+contact:"Contact",reach_out:"Reach out",learn_badge:"Learning, not a repair",
+learn_line:(n)=>`You want to learn ${n}. The people below can teach you, step by step, and you can meet them nearby.`,
+safe_learn:"Safety check passed: none of the dangerous words were found. Learning a skill together is not a repair of anything powered. Stop if any step feels unsafe.",
+
+order_note:"People in your city are listed first, because you have to meet them in person. After that it is the best score.",
 sent_title:"Your message is on its way",
 sent_body:(n)=>`HunarSetu has written to ${n} asking if they can help, and shared your first name, your city and what you need. Nothing else about you was sent.`,
 sent_inbox:"Sent to their inbox",sent_what:"What happens next",
@@ -356,7 +359,7 @@ free_weekday_eve:"सप्ताह के दिनों की शाम",fr
 sum_you:"आप",edit_details:"✏ मेरा विवरण बदलिए",new_search:"↺ फिर से शुरू कीजिए",
 load_an:"AI आपका विवरण पढ़ रहा है…",load_an_photo:"AI आपकी फोटो देख रहा है और विवरण पढ़ रहा है…",load_plan:"AI आपकी साझा योजना लिख रहा है…",
 s3:"हमने क्या समझा",item:"चीज़",problem:"समस्या",skill:"ज़रूरी हुनर",causes:"संभावित कारण",followup:"एक सवाल जो मदद कर सकता है",answer:"आपका जवाब (वैकल्पिक)",risk:"AI जोखिम जाँच",
-photo_seen:"आपकी फोटो में दिखा",risk_none:"कोई गंभीर जोखिम नहीं दिखा",risk_low:"कम जोखिम (साधारण हाथ के औज़ारों की मरम्मत)",
+photo_seen:"आपकी फोटो में दिखा",risk_none:"कोई गंभीर जोखिम नहीं दिखा",risk_low:"कम जोखिम (साधारण हाथ के औज़ारों की मरम्मत)",risk_low_learn:"कम जोखिम (साथ मिलकर सीखना)",
 conf_low:"कम भरोसा",conf_medium:"मध्यम भरोसा",conf_high:"ज़्यादा भरोसा",
 src_ai:"AI ने लिखा",src_ai_cached:"पहले का सहेजा AI जवाब",src_rules:"AI नहीं: कीवर्ड नियम",
 note_no_key:"API कुंजी सेट नहीं है, इसलिए AI इस्तेमाल नहीं हुआ।",note_fail:"AI ने समय पर जवाब नहीं दिया या जवाब काम का नहीं था, इसलिए कीवर्ड नियम चले।",note_static:"डेमो मोड: यहाँ AI इस्तेमाल नहीं होता।",
@@ -387,8 +390,11 @@ s6:"साझा योजना",who_me:"आप",who_helper:"मददगार
 repaired:"✔ हमने ठीक कर दिया!",repaired_thanks:"धन्यवाद! गिन लिया।",plan_with:"के साथ",
 lvl_beginner:"शुरुआती",lvl_intermediate:"मध्यम",lvl_expert:"अनुभवी",l_hi:"हिंदी",l_en:"अंग्रेज़ी",
 done_title:(n)=>`स्वागत है, ${n}!`,done_sub:"आप इस सत्र के लिए मददगार के रूप में दर्ज हो गए हैं।",needy_title:"वे लोग जिन्हें आपकी मदद चाहिए",needy_sub:(n)=>`डेमो सूची में ${n} लोगों को आपके दिए काम में मदद चाहिए। सबसे अच्छे मेल ये हैं।`,needy_none:"डेमो सूची में अभी किसी को यह नहीं चाहिए।",wants:"चाहते हैं",
-contact:"संपर्क",reach_out:"संपर्क कीजिए",
-order_note:"आपके शहर के लोग पहले दिखाए जाते हैं, क्योंकि मरम्मत के लिए मिलना पड़ता है। उसके बाद सबसे अच्छा स्कोर।",
+contact:"संपर्क",reach_out:"संपर्क कीजिए",learn_badge:"सीखना है, मरम्मत नहीं",
+learn_line:(n)=>`आप ${n} सीखना चाहते हैं। नीचे दिए लोग आपको क़दम-दर-क़दम सिखा सकते हैं, और आप उनसे पास ही मिल सकते हैं।`,
+safe_learn:"सुरक्षा जाँच पास: खतरे वाला कोई शब्द नहीं मिला। साथ मिलकर हुनर सीखना किसी बिजली वाली चीज़ की मरम्मत नहीं है। कोई कदम असुरक्षित लगे तो रुक जाइए।",
+
+order_note:"आपके शहर के लोग पहले दिखाए जाते हैं, क्योंकि उनसे आमने-सामने मिलना होता है। उसके बाद सबसे अच्छा स्कोर।",
 sent_title:"आपका संदेश भेज दिया गया है",
 sent_body:(n)=>`हुनरसेतु ने ${n} को लिखा है कि क्या वे मदद कर सकते हैं, और आपका पहला नाम, शहर और ज़रूरत बताई है। आपके बारे में और कुछ नहीं भेजा गया।`,
 sent_inbox:"उनके इनबॉक्स में भेजा गया",sent_what:"आगे क्या होगा",
@@ -404,8 +410,8 @@ city_attr:"शहरों का डेटा: GeoNames (CC BY 4.0)",err_net:"�
 join_err:"जुड़ नहीं सके। कृपया अपना विवरण जाँचकर फिर कोशिश कीजिए।"
 }};
 const LBL={
-skill:{en:{"tailoring":"Tailoring","carpentry":"Carpentry","cycle repair":"Cycle repair","phone basics":"Phone basics","composting":"Composting","gardening":"Gardening","plumbing":"Plumbing","electrical":"Electrical"},
-       hi:{"tailoring":"सिलाई","carpentry":"बढ़ईगिरी","cycle repair":"साइकिल मरम्मत","phone basics":"फोन की बुनियादी बातें","composting":"खाद बनाना","gardening":"बागवानी","plumbing":"नलसाज़ी","electrical":"बिजली का काम"}},
+skill:{en:{"tailoring": "Tailoring", "carpentry": "Carpentry", "cycle repair": "Cycle repair", "phone basics": "Phone basics", "composting": "Composting", "gardening": "Gardening", "plumbing": "Plumbing", "cooking": "Cooking", "baking": "Baking", "pickling": "Pickles and preserves", "knitting": "Knitting and crochet", "embroidery": "Embroidery", "shoe repair": "Shoe and sandal repair", "toy repair": "Toy repair", "wall painting": "Wall painting and whitewash", "masonry": "Masonry and tiles", "furniture polish": "Furniture polish and restoring", "book repair": "Book and paper repair", "pottery": "Pottery and clay work", "drawing": "Drawing and art", "music": "Music and singing", "dance": "Dance", "photography": "Photography", "video editing": "Video editing", "computer basics": "Computer basics", "online forms": "Online forms and apps", "school tutoring": "School tutoring", "spoken english": "Spoken English", "maths help": "Maths help", "yoga": "Yoga and stretching", "water saving": "Saving water at home", "waste sorting": "Sorting and reusing waste", "electrical": "Electrical"},
+       hi:{"tailoring": "सिलाई", "carpentry": "बढ़ईगिरी", "cycle repair": "साइकिल मरम्मत", "phone basics": "फोन की बुनियादी बातें", "composting": "खाद बनाना", "gardening": "बागवानी", "plumbing": "नलसाज़ी", "cooking": "खाना बनाना", "baking": "बेकिंग", "pickling": "अचार और परिरक्षण", "knitting": "बुनाई और क्रोशिया", "embroidery": "कढ़ाई", "shoe repair": "जूते-चप्पल की मरम्मत", "toy repair": "खिलौनों की मरम्मत", "wall painting": "दीवार की पुताई", "masonry": "चिनाई और टाइल", "furniture polish": "फर्नीचर पॉलिश", "book repair": "किताब और कागज़ की मरम्मत", "pottery": "मिट्टी के बर्तन", "drawing": "चित्रकारी", "music": "संगीत और गायन", "dance": "नृत्य", "photography": "फोटोग्राफी", "video editing": "वीडियो एडिटिंग", "computer basics": "कंप्यूटर की बुनियादी बातें", "online forms": "ऑनलाइन फॉर्म और ऐप", "school tutoring": "स्कूल की पढ़ाई", "spoken english": "अंग्रेज़ी बोलना", "maths help": "गणित", "yoga": "योग और स्ट्रेचिंग", "water saving": "घर में पानी बचाना", "waste sorting": "कचरा छँटाई और दोबारा उपयोग", "electrical": "बिजली का काम"}},
 trade:{en:{electrician:"Electrician",gas_technician:"Gas technician (LPG)",appliance_repair:"Appliance repairer",electronics_repair:"Phone and electronics repairer",fire_safety:"Fire-safety inspector",handyman:"Skilled handyman"},
        hi:{electrician:"इलेक्ट्रीशियन",gas_technician:"गैस तकनीशियन (LPG)",appliance_repair:"उपकरण मिस्त्री",electronics_repair:"फोन व इलेक्ट्रॉनिक्स मिस्त्री",fire_safety:"अग्नि-सुरक्षा निरीक्षक",handyman:"कुशल मिस्त्री"}}
 };
@@ -419,7 +425,7 @@ const S={lang:"en",role:"",offers:[],name:"",free:[],loc:null,photo:null,text:""
   aText:"",analysis:null,token:null,aLang:"en",source:"",note:"",model:"",provider:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
   blocked:null,pros:null,prosLoading:false,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",
   repairedDone:false,answer:"",profiles:[],stats:null,repaired:0,busy:false,loading:"",errMsg:"",
-  aiOn:false,aiProv:"",models:[],proTotal:0,backMode:"wizard",sentTo:null,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
+  aiOn:false,aiProv:"",models:[],proTotal:0,backMode:"wizard",sentTo:null,intent:"fix",statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
 
 const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==="function"?v(...a):(v===undefined?k:v)};
 const sk=s=>LBL.skill[S.lang][s]||s;
@@ -770,7 +776,7 @@ async function runAnalysis(text,keep){
     const body={text,lang:S.lang};if(S.photo&&!STATIC)body.image={mime:S.photo.mime,data:S.photo.b64};
     const d=await api("api/analyze",body,110000);
     if(d.blocked){setBlocked(d)}else{S.analysis=d.analysis;S.token=d.token;S.source=d.source;S.note=d.note;S.model=d.model||"";S.provider=d.provider||"";S.cached=!!d.cached;S.photoUsed=d.photo||"none";
-      S.nlp=d.nlp||null;S.skillBy=d.skill_by||"";S.agrees=!!d.nlp_agrees;S.aText=text.replace(/\s+/g," ").trim().slice(0,600);S.aLang=S.lang}
+      S.nlp=d.nlp||null;S.skillBy=d.skill_by||"";S.agrees=!!d.nlp_agrees;S.intent=d.intent||"fix";S.aText=text.replace(/\s+/g," ").trim().slice(0,600);S.aLang=S.lang}
   }catch(e){S.analysis=null;S.errMsg=e.name==="AbortError"?t("err_slow"):t("err_net")}
   S.loading="";S.busy=false;
   if(S.analysis&&S.analysis.skill_needed==="unknown")S.skillOverride=keepSkill;
@@ -870,6 +876,7 @@ function renderResult(){
   // Nothing recognised and no AI: the template causes ("could be wear and tear") would be guesswork
   // about a problem we did not understand, so say what the app covers instead of inventing causes.
   const unmatched=a.skill_needed==="unknown"&&S.source==="rules";
+  const learning=S.intent==="learn"&&a.skill_needed!=="unknown";
   box.append(el("section",{class:"panel"},
     el("h2",null,el("span",{class:"num"},"✓"),t("s3"),srcBadge(S.source,S.model,S.cached,S.provider),S.source==="rules"?retryBtn(retryAnalysis):null),
     S.source==="rules"?el("p",{class:"sub2"},noteText(S.note)):null,
@@ -877,7 +884,8 @@ function renderResult(){
     stale()?el("p",{class:"sub2"},"⚠ "+t("stale")):null,
     el("div",{class:"headline"},a.item),el("p",{style:"margin:0 0 6px"},a.problem),
     a.visible_in_photo?el("div",{class:"box"},el("b",null,"📷 "+t("photo_seen")+": "),a.visible_in_photo):null,
-    el("div",{class:"chips"},chip("🛠 "+(a.skill_needed==="unknown"?t("unknown_skill"):sk(a.skill_needed)),"gold"),chip("✓ "+(a.ai_risk==="none"?t("risk_none"):t("risk_low")),"")),
+    el("div",{class:"chips"},chip("🛠 "+(a.skill_needed==="unknown"?t("unknown_skill"):sk(a.skill_needed)),"gold"),
+      learning?chip("🎓 "+t("learn_badge"),"soft"):null,chip("✓ "+(a.ai_risk==="none"?t("risk_none"):t(learning?"risk_low_learn":"risk_low")),"")),
     nlp?el("div",{class:"box nlp"},el("b",null,"🧠 "+t("nlp_title")),
       el("div",{class:"muted",style:"font-size:.85rem;margin-top:2px"},t("nlp_sub")),
       el("div",{class:"muted",style:"margin-top:4px"},`${t("nlp_lang")}: `,el("b",null,t("lang_"+nlp.language))),
@@ -886,11 +894,12 @@ function renderResult(){
       S.agrees?el("div",{style:"margin-top:6px;font-weight:600;color:var(--g7)"},"✓ "+t("nlp_agree")):null,
       S.skillBy==="nlp"?el("div",{style:"margin-top:6px;font-weight:600;color:var(--g7)"},"✓ "+t("nlp_filled")):null):null,
     unmatched?el("div",{class:"notice",style:"margin:14px 0 0"},el("span",{"aria-hidden":"true"},"ℹ️"),
-      el("span",null,el("b",null,t("scope_none")),el("div",{style:"margin-top:4px;font-weight:400"},t("scope_body")))):el("h3",null,t("causes")),
-    unmatched?null:el("div",null,a.causes.map(x=>el("div",{class:"cause"},el("span",{class:"meter l"+({low:1,medium:2,high:3})[x.confidence],title:t("conf_"+x.confidence)},el("i"),el("i"),el("i")),el("span",null,x.text),chip(t("conf_"+x.confidence),"plain")))),
+      el("span",null,el("b",null,t("scope_none")),el("div",{style:"margin-top:4px;font-weight:400"},t("scope_body")))):
+      learning?el("div",{class:"okbox",style:"margin:14px 0 0"},el("span",{"aria-hidden":"true"},"🎓"),el("span",null,t("learn_line",sk(a.skill_needed)))):el("h3",null,t("causes")),
+    unmatched||learning?null:el("div",null,a.causes.map(x=>el("div",{class:"cause"},el("span",{class:"meter l"+({low:1,medium:2,high:3})[x.confidence],title:t("conf_"+x.confidence)},el("i"),el("i"),el("i")),el("span",null,x.text),chip(t("conf_"+x.confidence),"plain")))),
     el("h3",null,t("followup")),el("p",{style:"margin:0 0 8px"},a.follow_up),
     el("label",{class:"lbl",for:"answer"},t("answer")),el("input",{type:"text",id:"answer",maxlength:"300",value:S.answer,oninput:e=>{S.answer=e.target.value}}),
-    el("h3",null,"🛡 "+t("s4")),el("div",{class:"okbox"},el("span",{"aria-hidden":"true"},"✅"),el("span",null,t(unmatched?"safe_unmatched":"safe")))));
+    el("h3",null,"🛡 "+t("s4")),el("div",{class:"okbox"},el("span",{"aria-hidden":"true"},"✅"),el("span",null,t(unmatched?"safe_unmatched":learning?"safe_learn":"safe")))));
 }
 function blockCard(b){
   return el("section",{class:"block",role:"alert"},el("h2",null,"⚠ "+t("blocked_title")),
@@ -979,7 +988,7 @@ function renderChart(){
   if(!st){$("chart-sub").textContent="";$("gap").textContent=t("chart_wait");return}
   $("chart-sub").textContent=t("chart_sub",S.profiles.length);
   const max=Math.max(1,...SKILLS.map(s=>Math.max(st.offering[s],st.needing[s])));
-  SKILLS.forEach(s=>{const o=st.offering[s],n=st.needing[s];
+  SKILLS.forEach(s=>{const o=st.offering[s]||0,n=st.needing[s]||0;
     box.append(el("div",{class:"crow",role:"img","aria-label":`${sk(s)}: ${t("legend_off")} ${o}, ${t("legend_need")} ${n}`},el("div",{class:"nm"},SKILL_ICON[s]+" "+sk(s)),
       el("div",null,el("div",{class:"bl"},el("span",{class:"cbar o",style:`width:${Math.round(o/max*78)}%`}),el("span",null,o)),
       el("div",{class:"bl"},el("span",{class:"cbar n",style:`width:${Math.round(n/max*78)}%`}),el("span",null,n)))))});
@@ -1011,9 +1020,13 @@ function makeEngine(DATA){
   }
   const RULE_RE=Object.fromEntries(Object.entries(DATA.rules).map(([k,v])=>[k,compile(v)]));
   const PLAN_RE=compile(DATA.plan_danger);
+  const LEARN_RE=compile(DATA.learn);
+  // Wanting to be taught something is not the same as having something broken. Safety is unaffected:
+  // the rules run on the text either way.
+  function isLearning(t){return LEARN_RE.test(norm(t||""))}
   const KW_RE=Object.fromEntries(Object.entries(DATA.kw).map(([k,ws])=>[k,new RegExp(ws.map(w=>{w=norm(w);
       return hasDeva(w)?`(?<![${DEVA}])${w}[a-z0-9${DEVA}]*`:`(?<![a-z0-9])(?:${w})[a-z0-9${DEVA}]*`}).join("|"),"g")]));
-  const SK=["tailoring","carpentry","cycle repair","phone basics","composting","gardening","plumbing","electrical"];
+  const SK=Object.keys(DATA.skill_name);  // from rules.json, so adding a skill there is enough
   const SLOTS=["weekday_eve","weekend_morn","weekend_eve"],LG=["hi","en"];
   const emergency=new Set(DATA.emergency);
   const safetyCheck=text=>{const t=norm(text);return Object.keys(RULE_RE).filter(k=>RULE_RE[k].test(t)).sort()};
@@ -1036,7 +1049,8 @@ function makeEngine(DATA){
     for(const[s,rx]of Object.entries(KW_RE)){const c=(t.match(rx)||[]).length;if(c>n){best=s;n=c}}
     const i=lang==="en"?0:1;
     return{item:DATA.item[best][i],problem:text.trim().slice(0,220),skill_needed:best,
-      causes:DATA.causes[best][i].map(x=>({text:x,confidence:"low"})),follow_up:DATA.follow[lang],ai_risk:best!=="unknown"?"low":"none",visible_in_photo:""};
+      causes:DATA.causes[best][i].map(x=>({text:x,confidence:"low"})),
+      follow_up:isLearning(text)?DATA.follow_learn[i]:DATA.follow[lang],ai_risk:best!=="unknown"?"low":"none",visible_in_photo:""};
   }
   function analysisBlock(a){
     const c=new Set(safetyCheck(a.item+" . "+a.problem+" . "+(a.visible_in_photo||"")));
@@ -1049,7 +1063,8 @@ function makeEngine(DATA){
     text=cleanText(text,600);
     const cats=safetyCheck(text);if(cats.length)return blockInfo(cats);
     const a=ruleAnalysis(text,lang),nl=nlp(text);const c=analysisBlock(a);if(c.size)return blockInfo([...c]);
-    return{blocked:false,analysis:a,source:"rules",note:"static",model:"",provider:"",photo:"none",cached:false,nlp:nl,skill_by:"keywords",nlp_agrees:false,token:"static"};
+    return{blocked:false,analysis:a,source:"rules",note:"static",model:"",provider:"",photo:"none",cached:false,nlp:nl,
+      skill_by:"keywords",nlp_agrees:false,intent:isLearning(text)?"learn":"fix",token:"static"};
   }
   function locMatch(a,b){
     if(a.geo&&a.geo===b.geo)return"city";
@@ -1108,8 +1123,8 @@ function makeEngine(DATA){
     rows.sort((a,b)=>b.s-a.s||b.seq-a.seq||(a.id<b.id?-1:a.id>b.id?1:0));
     return{people:rows.slice(0,3).map(x=>({...x.r,profile:x.p})),total:rows.length};
   }
-  function templatePlan(a,skill,two,teach,lang){
-    const i=lang==="en"?0:1,tpl=DATA.plan_tpl[lang];
+  function templatePlan(a,skill,two,teach,lang,learning){
+    const i=lang==="en"?0:1,tpl=learning?DATA.plan_tpl_learn[lang]:DATA.plan_tpl[lang];
     const rep={"{item}":a.item,"{skill}":DATA.skill_name[skill][i],"{teach}":DATA.skill_name[teach]?DATA.skill_name[teach][i]:""};
     const fill=s=>Object.entries(rep).reduce((x,[k,v])=>x.split(k).join(v),s);
     const steps=tpl.steps.map(([w,t])=>({who:w,action:fill(t)}));
@@ -1136,7 +1151,7 @@ function makeEngine(DATA){
     picked.sort(cmp);return picked.slice(0,n).map(x=>({...x.r,profile:x.p}));
   }
   function stats(ps){const o={},n={};SK.forEach(s=>{o[s]=0;n[s]=0});ps.forEach(p=>{p.offers.forEach(s=>o[s]++);p.needs.forEach(s=>n[s]++)});return{offering:o,needing:n}}
-  return{norm,safetyCheck,planDanger,blockInfo,ruleAnalysis,nlp,analysisBlock,analyze,score,topMatches,validateMe,validateJoin,validateLoc,needy,templatePlan,stats,cleanText,tradesFor,topPros,tradeCats:Object.keys(DATA.trade_map),SK};
+  return{norm,safetyCheck,planDanger,blockInfo,ruleAnalysis,nlp,analysisBlock,analyze,score,topMatches,isLearning,validateMe,validateJoin,validateLoc,needy,templatePlan,stats,cleanText,tradesFor,topPros,tradeCats:Object.keys(DATA.trade_map),SK};
 }
 /*ENGINE-END*/
 
@@ -1164,7 +1179,7 @@ function staticApi(path,d){
     let answer=d.answer||"";if(answer){answer=E.cleanText(answer,600);const c=E.safetyCheck(answer);if(c.length)return E.blockInfo(c)}
     const h=allProfiles().find(p=>p.id===d.helper_id);if(!h)throw new Error("helper");
     const r=E.score(h,skill,me);if(!r)throw new Error("helper_skill");
-    return{blocked:false,plan:E.templatePlan(d.analysis,skill,r.type==="two_way",r.swap[0]||"none",me.lang),source:"rules",note:"static",model:"",provider:"",cached:false,type:r.type};
+    return{blocked:false,plan:E.templatePlan(d.analysis,skill,r.type==="two_way",r.swap[0]||"none",me.lang,E.isLearning(d.text||"")),source:"rules",note:"static",model:"",provider:"",cached:false,type:r.type};
   }
   throw new Error("not_found");
 }

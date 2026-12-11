@@ -31,8 +31,41 @@ MAX_IMAGE_BYTES = 1_200_000
 IMAGE_TYPES = {"image/jpeg": b"\xff\xd8\xff", "image/png": b"\x89PNG", "image/webp": b"RIFF"}
 MAX_TEXT = 600
 
-SKILLS = ["tailoring", "carpentry", "cycle repair", "phone basics",
-          "composting", "gardening", "plumbing", "electrical"]
+SKILLS = [
+    "tailoring",
+    "carpentry",
+    "cycle repair",
+    "phone basics",
+    "composting",
+    "gardening",
+    "plumbing",
+    "cooking",
+    "baking",
+    "pickling",
+    "knitting",
+    "embroidery",
+    "shoe repair",
+    "toy repair",
+    "wall painting",
+    "masonry",
+    "furniture polish",
+    "book repair",
+    "pottery",
+    "drawing",
+    "music",
+    "dance",
+    "photography",
+    "video editing",
+    "computer basics",
+    "online forms",
+    "school tutoring",
+    "spoken english",
+    "maths help",
+    "yoga",
+    "water saving",
+    "waste sorting",
+    "electrical",
+]
 SLOTS = ["weekday_eve", "weekend_morn", "weekend_eve"]
 LEVELS = ["beginner", "intermediate", "expert"]
 LANGS = ["hi", "en"]
@@ -162,6 +195,14 @@ def compile_terms(terms):
 
 RULES = DATA["rules"]
 RULE_RE = {k: compile_terms(v) for k, v in RULES.items()}
+LEARN_RE = compile_terms(DATA["learn"])
+
+
+def is_learning(text):
+    """True when the person wants to be taught something rather than to fix a broken thing.
+    "mujhe cake banana seekhna hai" is a request to learn; "my cycle tyre has a puncture" is not.
+    Safety is unaffected: the rules run on the text either way."""
+    return bool(LEARN_RE.search(norm(text or "")))
 EMERGENCY = set(DATA["emergency"])
 
 # A narrower list for AI-written plan text, so "switch roles" or "iron the patch" pass.
@@ -518,7 +559,8 @@ def rule_analysis(text, lang):
     return {
         "item": ITEM[best][i], "problem": text.strip()[:220], "skill_needed": best,
         "causes": [{"text": x, "confidence": "low"} for x in cs],
-        "follow_up": FOLLOW[lang], "ai_risk": "low" if best != "unknown" else "none", "visible_in_photo": "",
+        "follow_up": (DATA["follow_learn"][0 if lang == "en" else 1] if is_learning(text) else FOLLOW[lang]),
+        "ai_risk": "low" if best != "unknown" else "none", "visible_in_photo": "",
     }
 
 
@@ -646,6 +688,7 @@ def analyze(text, lang, image=None):
         return block_info(cats)
     return {"blocked": False, "analysis": a, "source": source, "note": note, "model": model, "provider": provider,
             "photo": photo, "cached": cached, "nlp": nlp, "skill_by": skill_by, "nlp_agrees": agree,
+            "intent": "learn" if is_learning(text) else "fix",
             "token": sign({"a": a, "t": text, "l": lang})}
 
 
@@ -982,9 +1025,9 @@ def validate_plan(raw):
     return plan
 
 
-def template_plan(a, skill, helper, two_way, teach, lang):
+def template_plan(a, skill, helper, two_way, teach, lang, learning=False):
     i = 0 if lang == "en" else 1
-    tpl = DATA["plan_tpl"][lang]
+    tpl = DATA["plan_tpl_learn"][lang] if learning else DATA["plan_tpl"][lang]
     rep = {"{item}": a["item"], "{skill}": SKILL_NAME[skill][i], "{teach}": SKILL_NAME[teach][i] if teach in SKILL_NAME else ""}
 
     def fill(s):
@@ -1054,7 +1097,7 @@ def do_plan(d):
     except ValueError:
         plan, source, note = None, "rules", "invalid_ai_response"
     if plan is None:
-        plan = template_plan(a, skill, helper, two_way, teach, lang)
+        plan = template_plan(a, skill, helper, two_way, teach, lang, is_learning(d.get("text", "")))
     return {"blocked": False, "plan": plan, "source": source, "note": note, "model": model, "provider": provider, "cached": cached, "type": r["type"]}
 
 

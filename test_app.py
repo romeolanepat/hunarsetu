@@ -1315,6 +1315,74 @@ class HelperJourney(unittest.TestCase):
             srv.shutdown()
 
 
+class Learning(unittest.TestCase):
+    """"mujhe cake banana seekhna hai" is a request to be taught, not a broken thing to mend."""
+
+    LEARN = ["mujhe cake banana seekhna hai", "\u092e\u0941\u091d\u0947 \u0915\u0947\u0915 \u092c\u0928\u093e\u0928\u093e \u0938\u0940\u0916\u0928\u093e \u0939\u0948", "I want to learn baking",
+             "teach me guitar", "mujhe silai seekhni hai", "kaise banate hain cake",
+             "\u092e\u0941\u091d\u0947 \u0938\u093f\u0932\u093e\u0908 \u0938\u093f\u0916\u093e\u0907\u090f"]
+    FIX = ["my cycle tyre has a puncture", "meri kursi ka pair dheela ho gaya hai", "my bag zip is stuck",
+           "the kitchen tap keeps dripping", "\u092e\u0947\u0930\u093e \u092c\u0948\u0917 \u092b\u091f \u0917\u092f\u093e \u0939\u0948"]
+
+    def test_intent_is_recognised_in_all_three_languages(self):
+        for t in self.LEARN:
+            self.assertTrue(server.is_learning(t), t)
+        for t in self.FIX:
+            self.assertFalse(server.is_learning(t), t)
+
+    def test_the_cake_question_finds_a_baking_helper(self):
+        r = server.analyze("mujhe cake banana seekhna hai", "hi")
+        self.assertFalse(r.get("blocked"))
+        self.assertEqual(r["analysis"]["skill_needed"], "baking")
+        self.assertEqual(r["intent"], "learn")
+        ms = server.top_matches("baking", mk_me("hi", "none", PATNA), server.load_demo())
+        self.assertEqual(len(ms), 3)
+        self.assertEqual(ms[0]["profile"]["loc"]["city"], "Patna")
+
+    def test_a_learning_request_gets_a_teaching_plan_not_a_repair_plan(self):
+        a = server.rule_analysis("mujhe cake banana seekhna hai", "en")
+        helper = next(p for p in server.load_demo() if "baking" in p["offers"])
+        learn = server.template_plan(a, "baking", helper, False, "none", "en", True)
+        fix = server.template_plan(a, "baking", helper, False, "none", "en", False)
+        self.assertNotEqual(learn["steps"], fix["steps"])
+        self.assertIn("learn", " ".join(s["action"] for s in learn["steps"]).lower() + learn["gain_me"].lower())
+        self.assertNotIn("repair", " ".join(s["action"] for s in learn["steps"]).lower())
+
+    def test_learning_does_not_switch_off_the_safety_rules(self):
+        for t in ["mujhe gas cylinder theek karna seekhna hai", "teach me to fix my fan",
+                  "I want to learn to repair a swollen phone battery"]:
+            self.assertTrue(server.analyze(t, "en").get("blocked"), t)
+
+    def test_every_skill_has_a_name_keywords_an_item_and_causes_in_both_languages(self):
+        D = server.DATA
+        for s in server.SKILLS:
+            self.assertIn(s, D["skill_name"])
+            self.assertEqual(len(D["skill_name"][s]), 2, s)
+            if s == "electrical":
+                continue  # always blocked, so it never reaches the fallback texts
+            self.assertIn(s, D["item"])
+            self.assertEqual(len(D["item"][s]), 2, s)
+            self.assertEqual(len(D["causes"][s]), 2, s)
+            self.assertEqual([len(x) for x in D["causes"][s]], [3, 3], s)
+            self.assertIn(s, D["kw"], s)
+            self.assertTrue(D["kw"][s], s)
+
+    def test_the_browser_engine_knows_the_same_skills_as_python(self):
+        """The engine used to carry its own hard-coded list of eight skills, so the static demo counted
+        only those and the skill-gap chart printed NaN for the rest. It reads rules.json now."""
+        base = os.path.dirname(os.path.abspath(__file__))
+        html = open(os.path.join(base, "index.html"), encoding="utf-8").read()
+        self.assertNotRegex(html, r"const SK=\[\"", "the engine must not hard-code a skill list")
+        page = re.search(r"const SKILLS=(\[.*?\]);", html).group(1)
+        self.assertEqual(json.loads(page), server.SKILLS, "the page and server skill lists differ")
+
+    def test_keywords_never_use_a_word_the_safety_rules_block(self):
+        blocked = {t.lower() for cat in server.RULES.values() for t in cat}
+        for s, words in server.DATA["kw"].items():
+            clash = [w for w in words if w.lower() in blocked]
+            self.assertEqual(clash, [], "%s would always be blocked: %s" % (s, clash))
+
+
 class RunBat(unittest.TestCase):
     """run.bat cannot be executed here (no cmd.exe), so check the one thing that silently breaks it.
 
