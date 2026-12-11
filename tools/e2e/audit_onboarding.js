@@ -117,6 +117,21 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  // so the best matches are swap partners, nearest first. Local-first for a searcher who offers nothing is
  // checked exhaustively in test_app.py (every city, skill, language and time slot).
  ok(/Two-way swap/.test(await txt('#helpers')),'swap partners are found and labelled');
+ ok(/Patna/.test((await p.locator('#helpers .helper').first().innerText())),'the first card is someone in the searcher\'s own city');
+ ok(/listed first/.test(await txt('#helpers')),'the page says why local people come first');
+ ok(/@demo\.invalid/.test(await txt('#helpers')),'every card shows a contact address');
+ ok(await p.locator('#helpers button:has-text("Reach out")').count()===3,'every card has a Reach out button');
+ // reach out -> the simulated confirmation, which must say plainly that nothing was sent
+ await p.locator('#helpers button:has-text("Reach out")').first().click();await p.waitForTimeout(500);
+ ok(await p.locator('#sent').isVisible()&&await p.locator('#results').isHidden(),'Reach out opens the confirmation page');
+ const sentTxt=await txt('#sent');
+ ok(/on its way/.test(sentTxt),'confirmation says the message was sent');
+ ok(/@demo\.invalid/.test(sentTxt),'confirmation names the inbox');
+ ok(/Demo only/.test(sentTxt)&&/no message was actually sent/i.test(sentTxt),'confirmation admits nothing was really sent');
+ await junk('reach-out confirmation');
+ await p.screenshot({path:`a2_${MODE}_${VP}_sent.png`,fullPage:true});
+ await p.click('button:has-text("Back to the matches")');await p.waitForTimeout(500);
+ ok(await p.locator('#results').isVisible(),'"Back to the matches" returns to the results');
  ok(await cnt('#chart .crow')===0&&await p.locator('#skills').isHidden(),'skill-gap chart is not on the results page');
  // the skill gap lives on its own page at #skills, reached from the header
  await p.click('#btn-skills');await p.waitForTimeout(400);

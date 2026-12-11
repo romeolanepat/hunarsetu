@@ -790,6 +790,11 @@ def score_profile(p, skill, me):
     return {"score": s, "reasons": reasons, "type": "two_way" if swap else "one_way", "swap": swap}
 
 
+def same_city(a, b):
+    """True when both places are the same GeoNames city. Typed-in places (geo 0) never count as a match."""
+    return 1 if (a and b and a.get("geo") and a.get("geo") == b.get("geo")) else 0
+
+
 def km_between(a, b):
     """Rough great-circle distance in km, same formula as the page uses. None when either place has no point."""
     if not a or not b or (not a.get("lat") and not a.get("lon")) or (not b.get("lat") and not b.get("lon")):
@@ -809,9 +814,13 @@ def top_matches(skill, me, profiles=None, n=3):
             # swap 1,600 km away could be listed above an equally good one in the next town. The score itself
             # is untouched; only the order among equals is, nearest first, after the newest-joined rule.
             far = km_between(me.get("loc"), p.get("loc"))
-            rows.append((r["score"], p.get("seq", 0), far if far is not None else 10 ** 6, p, r))
-    rows.sort(key=lambda x: (-x[0], -x[1], x[2]))  # newest joined profile wins ties, then the nearest
-    return [dict(r, profile=p) for _, _, _, p, r in rows[:n]]
+            rows.append((same_city(me.get("loc"), p.get("loc")), r["score"], p.get("seq", 0),
+                         far if far is not None else 10 ** 6, p, r))
+    # Someone in the user's own city comes first, whatever the score: this is a repair they do together,
+    # in person, so a neighbour beats a better-scoring stranger two states away. Among equals the order is
+    # the usual one: highest score, newest joined profile, then nearest.
+    rows.sort(key=lambda x: (-x[0], -x[1], -x[2], x[3]))
+    return [dict(r, profile=p) for _, _, _, _, p, r in rows[:n]]
 
 
 def do_needy(d):

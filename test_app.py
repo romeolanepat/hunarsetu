@@ -194,7 +194,10 @@ class Matching(unittest.TestCase):
             self.assertIn("(डेमो)", p["name_hi"])
             self.assertTrue(set(p) >= {"name", "offers", "needs", "level", "loc", "languages", "available"})
             self.assertTrue(set(p["loc"]) >= {"city", "state", "country", "geo", "lat", "lon"})
-            self.assertNotRegex(json.dumps(p, ensure_ascii=False), r"(?<![\d.])\d{10,}(?![\d.])|@|\+\d")  # no phone numbers or emails
+            rest = dict(p)
+            contact = rest.pop("contact", None)
+            self.assertTrue(contact and contact.endswith("@demo.invalid"), p["name"])  # cannot reach an inbox
+            self.assertNotRegex(json.dumps(rest, ensure_ascii=False), r"(?<![\d.])\d{10,}(?![\d.])|@|\+\d")  # no phone numbers, no other address
 
 
 class Join(unittest.TestCase):
@@ -670,6 +673,20 @@ class DemoCoverage(unittest.TestCase):
         gaps = {c: sorted(trades - tr) for c, tr in pro_city.items() if not trades <= tr}
         self.assertEqual(gaps, {}, "cities missing a professional for some trade")
 
+    def test_contacts_are_demo_only_and_can_never_reach_anyone(self):
+        """Every demo person shows a contact so "Reach out" has something to show. None of them can receive
+        mail: .invalid is reserved by RFC 2606 and never resolves, and there are no phone numbers at all."""
+        everyone = server.load_demo() + server.load_pros()
+        contacts = [p["contact"] for p in everyone]
+        self.assertEqual(len(contacts), len(everyone))
+        self.assertEqual(len(set(contacts)), len(contacts), "contacts must be unique")
+        for c in contacts:
+            self.assertTrue(c.endswith("@demo.invalid"), c)
+            self.assertNotRegex(c, r"\d{6,}")
+        blob = json.dumps(everyone, ensure_ascii=False)
+        self.assertEqual(blob.count("@"), len(contacts), "the only @ in the demo data is the demo contact")
+        self.assertNotRegex(blob, r"(?<![\d.])\d{10,}(?![\d.])")  # still no phone numbers anywhere
+
     def test_a_local_helper_is_always_the_top_match_in_their_own_city(self):
         """The reason for the extra demo data: ask from any covered city, at any time, in either language,
         and the best match is someone in that city -- not a stranger two states away."""
@@ -833,8 +850,11 @@ class Professionals(unittest.TestCase):
             self.assertIn(p["trade"], server.DATA["trade_name"])
             self.assertTrue(p["loc"]["geo"] > 0 and p["loc"]["city"])
             self.assertTrue(set(p["available"]) <= set(server.SLOTS) and set(p["languages"]) <= set(server.LANGS))
-            self.assertNotRegex(json.dumps(p, ensure_ascii=False), r"(?<![\d.])\d{10,}(?![\d.])|@|\+\d")  # no phone numbers or emails
-            self.assertEqual(set(p), {"id", "name", "name_hi", "trade", "years", "loc", "languages", "available"})
+            rest = dict(p)
+            contact = rest.pop("contact", None)
+            self.assertTrue(contact and contact.endswith("@demo.invalid"), p["name"])  # cannot reach an inbox
+            self.assertNotRegex(json.dumps(rest, ensure_ascii=False), r"(?<![\d.])\d{10,}(?![\d.])|@|\+\d")  # no phone numbers, no other address
+            self.assertEqual(set(p), {"id", "name", "name_hi", "trade", "years", "loc", "languages", "available", "contact"})
 
     def test_every_blocked_category_gets_three_pros_for_every_choice(self):
         pros = server.load_pros()

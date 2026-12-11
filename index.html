@@ -229,6 +229,7 @@ footer a{color:var(--g7)}
     <div id="plan"></div>
   </div>
   <div id="done" hidden></div>
+  <div id="sent" hidden></div>
   <div id="skills" hidden>
     <section class="panel" id="chart-card">
       <h2><span class="num" aria-hidden="true">📊</span><span data-i="chart_title"></span></h2>
@@ -311,6 +312,14 @@ s6:"Joint plan",who_me:"You",who_helper:"Helper",who_both:"Both",gain_me:"What y
 repaired:"✔ We repaired it!",repaired_thanks:"Thank you! Counted.",plan_with:"with",
 lvl_beginner:"Beginner",lvl_intermediate:"Intermediate",lvl_expert:"Experienced",l_hi:"Hindi",l_en:"English",
 done_title:(n)=>`Welcome, ${n}!`,done_sub:"You are now listed as a helper for this session.",needy_title:"People who need your help",needy_sub:(n)=>`${n} people in the demo list need work you offer. Here are the best matches.`,needy_none:"No one in the demo list needs this yet.",wants:"Needs",
+contact:"Contact",reach_out:"Reach out",
+order_note:"People in your city are listed first, because you have to meet to do the repair. After that it is the best score.",
+sent_title:"Your message is on its way",
+sent_body:(n)=>`HunarSetu has written to ${n} asking if they can help, and shared your first name, your city and what you need. Nothing else about you was sent.`,
+sent_inbox:"Sent to their inbox",sent_what:"What happens next",
+sent_next:"If they say yes, you agree a time and place between yourselves. Meet somewhere public, bring the item, and stop if any step feels unsafe.",
+sent_demo:"Demo only: no message was actually sent. HunarSetu cannot send mail, and every address here ends in .invalid, which can never receive any. This screen shows what would happen in a real version.",
+sent_home:"Back to home",sent_back:"Back to the matches",
 nav_skills:"Skill gap",skills_back:"← Back",chart_wait:"Loading the profiles…",
 chart_title:"Skill gap: offering vs needing",chart_sub:(n)=>`Built from all ${n} profiles in this session.`,legend_off:"People offering",legend_need:"People needing",
 gap_none:"Right now, offers cover all needs in this list.",
@@ -378,6 +387,14 @@ s6:"साझा योजना",who_me:"आप",who_helper:"मददगार
 repaired:"✔ हमने ठीक कर दिया!",repaired_thanks:"धन्यवाद! गिन लिया।",plan_with:"के साथ",
 lvl_beginner:"शुरुआती",lvl_intermediate:"मध्यम",lvl_expert:"अनुभवी",l_hi:"हिंदी",l_en:"अंग्रेज़ी",
 done_title:(n)=>`स्वागत है, ${n}!`,done_sub:"आप इस सत्र के लिए मददगार के रूप में दर्ज हो गए हैं।",needy_title:"वे लोग जिन्हें आपकी मदद चाहिए",needy_sub:(n)=>`डेमो सूची में ${n} लोगों को आपके दिए काम में मदद चाहिए। सबसे अच्छे मेल ये हैं।`,needy_none:"डेमो सूची में अभी किसी को यह नहीं चाहिए।",wants:"चाहते हैं",
+contact:"संपर्क",reach_out:"संपर्क कीजिए",
+order_note:"आपके शहर के लोग पहले दिखाए जाते हैं, क्योंकि मरम्मत के लिए मिलना पड़ता है। उसके बाद सबसे अच्छा स्कोर।",
+sent_title:"आपका संदेश भेज दिया गया है",
+sent_body:(n)=>`हुनरसेतु ने ${n} को लिखा है कि क्या वे मदद कर सकते हैं, और आपका पहला नाम, शहर और ज़रूरत बताई है। आपके बारे में और कुछ नहीं भेजा गया।`,
+sent_inbox:"उनके इनबॉक्स में भेजा गया",sent_what:"आगे क्या होगा",
+sent_next:"अगर वे हाँ कहें, तो समय और जगह आपस में तय कीजिए। किसी सार्वजनिक जगह पर मिलिए, सामान साथ लाइए, और कोई भी कदम असुरक्षित लगे तो रुक जाइए।",
+sent_demo:"सिर्फ़ डेमो: सच में कोई संदेश नहीं भेजा गया। हुनरसेतु मेल भेज नहीं सकता, और यहाँ का हर पता .invalid पर खत्म होता है, जो कभी कोई मेल नहीं पा सकता। यह पर्दा दिखाता है कि असली संस्करण में क्या होता।",
+sent_home:"घर वापस",sent_back:"मिलान पर वापस",
 nav_skills:"हुनर का अंतर",skills_back:"← वापस",chart_wait:"प्रोफ़ाइलें लोड हो रही हैं…",
 chart_title:"हुनर का अंतर: देने वाले बनाम चाहने वाले",chart_sub:(n)=>`इस सत्र की सभी ${n} प्रोफ़ाइलों से बना।`,legend_off:"देने वाले लोग",legend_need:"चाहने वाले लोग",
 gap_none:"अभी इस सूची में देने वाले सभी ज़रूरतों को पूरा करते हैं।",
@@ -402,7 +419,7 @@ const S={lang:"en",role:"",offers:[],name:"",free:[],loc:null,photo:null,text:""
   aText:"",analysis:null,token:null,aLang:"en",source:"",note:"",model:"",provider:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
   blocked:null,pros:null,prosLoading:false,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",
   repairedDone:false,answer:"",profiles:[],stats:null,repaired:0,busy:false,loading:"",errMsg:"",
-  aiOn:false,aiProv:"",models:[],proTotal:0,backMode:"wizard",statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
+  aiOn:false,aiProv:"",models:[],proTotal:0,backMode:"wizard",sentTo:null,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
 
 const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==="function"?v(...a):(v===undefined?k:v)};
 const sk=s=>LBL.skill[S.lang][s]||s;
@@ -699,7 +716,26 @@ function reviewBox(){
 
 /* ================= actions ================= */
 const me=()=>({offers:S.offers.slice(),free:S.free.slice(),lang:S.lang,loc:S.loc});
-function showMode(m){S.mode=m;$("wizard").hidden=m!=="wizard";$("results").hidden=m!=="results";$("done").hidden=m!=="done";$("skills").hidden=m!=="skills"}
+function showMode(m){S.mode=m;$("wizard").hidden=m!=="wizard";$("results").hidden=m!=="results";$("done").hidden=m!=="done";
+  $("skills").hidden=m!=="skills";$("sent").hidden=m!=="sent"}
+/* "Reach out" shows what a real version would do. Nothing is sent: there is no mail service here and every
+   demo address ends in .invalid, which cannot receive mail. The screen says so plainly. */
+function reachOut(p,kind){S.sentTo={name:nameOf(p),contact:p.contact,kind:kind};showMode("sent");renderAll();window.scrollTo({top:0,behavior:"smooth"})}
+function renderSent(){
+  const box=$("sent");box.replaceChildren();if(S.mode!=="sent"||!S.sentTo)return;
+  const s=S.sentTo;
+  box.append(el("section",{class:"card",style:"max-width:720px"},
+    el("div",{class:"done-hero"},el("div",{class:"big","aria-hidden":"true"},"✉️"),
+      el("h2",{style:"margin:6px 0;color:var(--g8)"},t("sent_title")),
+      el("p",{class:"muted"},t("sent_body",s.name))),
+    el("div",{class:"okbox",style:"margin-top:8px"},el("span",{"aria-hidden":"true"},"✅"),
+      el("span",null,el("b",null,t("sent_inbox")+": "),s.contact)),
+    el("h3",null,t("sent_what")),el("p",{style:"margin:0 0 10px"},t("sent_next")),
+    el("div",{class:"notice"},el("span",{"aria-hidden":"true"},"ℹ️"),el("span",null,t("sent_demo"))),
+    el("div",{class:"nav"},
+      el("button",{class:"btn",type:"button",onclick:resetAll},t("sent_home")),
+      el("button",{class:"btn alt",type:"button",onclick:()=>{showMode(S.sentTo&&S.sentTo.kind==="needy"?"done":"results");renderAll();window.scrollTo({top:0,behavior:"smooth"})}},t("sent_back")))));
+}
 /* The skill-gap chart is its own page at #skills, reached from the header link, so it is not part of the
    onboarding or the results. The URL hash drives it, so the browser Back button and a shared link both work. */
 function openSkills(){if(S.mode==="skills")return;if(location.hash==="#skills")onHash();else location.hash="#skills"}
@@ -878,10 +914,13 @@ function personCard(m,i,kind){
       kind==="peer"?el("div",null,el("b",null,t("offers")+": "),p.offers.map(sk).join(", ")):null,
       kind==="peer"?el("div",null,el("b",null,t("needs")+": "),p.needs.length?p.needs.map(sk).join(", "):"–"):null,
       kind==="needy"?el("div",null,el("b",null,t("wants")+": "),m.wants.map(sk).join(", ")):null,
-      el("div",null,el("b",null,t("avail")+": "),p.available.map(s=>t("free_"+s)).join(", "))),
+      el("div",null,el("b",null,t("avail")+": "),p.available.map(s=>t("free_"+s)).join(", ")),
+      p.contact?el("div",null,el("b",null,"✉ "+t("contact")+": "),p.contact):null),
     el("div",{class:"muted"},t("why")),
     el("ul",{class:"reasons"},m.reasons.map(r=>el("li",null,chip(`+${pts[r]} ${label(r)}`,"soft")))),
-    kind==="peer"?el("button",{class:"btn",type:"button",disabled:!!S.busy,onclick:()=>doPlan(p.id),style:"margin-top:auto"},S.busy==="plan"&&S.planFor===p.id?t("planning"):t("make_plan")):null);
+    el("div",{class:"row",style:"margin-top:auto"},
+      kind==="peer"?el("button",{class:"btn",type:"button",disabled:!!S.busy,onclick:()=>doPlan(p.id)},S.busy==="plan"&&S.planFor===p.id?t("planning"):t("make_plan")):null,
+      p.contact?el("button",{class:"btn alt",type:"button",onclick:()=>reachOut(p,kind)},"✉ "+t("reach_out")):null));
 }
 function renderPros(){
   const box=$("pros");box.replaceChildren();if(!S.blocked||S.mode!=="results")return;
@@ -897,6 +936,7 @@ function renderHelpers(){
   const skill=S.analysis.skill_needed!=="unknown"?S.analysis.skill_needed:S.skillOverride;
   const offerN=skill?S.profiles.filter(p=>p.offers.includes(skill)).length:0;
   const card=el("section",{class:"panel"},el("h2",null,el("span",{class:"num"},"4"),t("s5")),skill?el("p",{class:"sub2"},t("helpers_sub",S.profiles.length,offerN,sk(skill))):null);box.append(card);
+  if(skill)card.append(el("p",{class:"sub2",style:"margin-top:-8px"},"ℹ️ "+t("order_note")));
   if(S.analysis.skill_needed==="unknown"){
     const sel=el("select",{id:"skill-pick","aria-label":t("choose_skill"),style:"max-width:320px"},OFFER_SKILLS.map(s=>el("option",{value:s},sk(s))));
     if(S.skillOverride)sel.value=S.skillOverride;
@@ -952,6 +992,7 @@ function renderAll(){
   if(S.mode==="results"){renderSumbar();renderResult();renderPros();renderHelpers();renderPlan()}
   if(S.mode==="done")renderDone();
   if(S.mode==="skills")renderChart();
+  if(S.mode==="sent")renderSent();
 }
 
 /*ENGINE-START*/
@@ -1024,11 +1065,14 @@ function makeEngine(DATA){
     if(me.free.some(f=>p.available.includes(f))){s+=10;reasons.push("time")}
     return{score:s,reasons,type:swap.length?"two_way":"one_way",swap};
   }
+  function sameCity(a,b){return (a&&b&&a.geo&&a.geo===b.geo)?1:0}
   function kmBetween(a,b){if(!a||!b||(!a.lat&&!a.lon)||(!b.lat&&!b.lon))return null;
     const R=6371,d=Math.PI/180,x=(b.lon-a.lon)*d*Math.cos((a.lat+b.lat)/2*d),y=(b.lat-a.lat)*d;return Math.round(Math.sqrt(x*x+y*y)*R)}
   function topMatches(skill,me,profiles,n=3){
-    const rows=[];for(const p of profiles){const r=score(p,skill,me);if(r){const d=kmBetween(me.loc,p.loc);rows.push({p,r,seq:p.seq||0,far:d==null?1e6:d})}}
-    rows.sort((a,b)=>b.r.score-a.r.score||b.seq-a.seq||a.far-b.far);  // equal scores: nearest first
+    const rows=[];for(const p of profiles){const r=score(p,skill,me);if(r){const d=kmBetween(me.loc,p.loc);
+      rows.push({p,r,seq:p.seq||0,far:d==null?1e6:d,home:sameCity(me.loc,p.loc)})}}
+    // same city first (the repair happens in person), then score, newest joined, nearest
+    rows.sort((a,b)=>b.home-a.home||b.r.score-a.r.score||b.seq-a.seq||a.far-b.far);
     return rows.slice(0,n).map(x=>({...x.r,profile:x.p}));
   }
   function validateLoc(l){
