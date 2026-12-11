@@ -313,6 +313,9 @@ repaired:"✔ We repaired it!",repaired_thanks:"Thank you! Counted.",plan_with:"
 lvl_beginner:"Beginner",lvl_intermediate:"Intermediate",lvl_expert:"Experienced",l_hi:"Hindi",l_en:"English",
 done_title:(n)=>`Welcome, ${n}!`,done_sub:"You are now listed as a helper for this session.",needy_title:"People who need your help",needy_sub:(n)=>`${n} people in the demo list need work you offer. Here are the best matches.`,needy_none:"No one in the demo list needs this yet.",wants:"Needs",
 contact:"Contact",reach_out:"Reach out",learn_badge:"Learning, not a repair",
+learn_unknown:"We could not tell which kind of work this is",
+learn_unknown_sub:"Pick the closest one below and we will find people who can teach you.",
+
 learn_line:(n)=>`You want to learn ${n}. The people below can teach you, step by step, and you can meet them nearby.`,
 safe_learn:"Safety check passed: none of the dangerous words were found. Learning a skill together is not a repair of anything powered. Stop if any step feels unsafe.",
 
@@ -391,6 +394,9 @@ repaired:"✔ हमने ठीक कर दिया!",repaired_thanks:"ध�
 lvl_beginner:"शुरुआती",lvl_intermediate:"मध्यम",lvl_expert:"अनुभवी",l_hi:"हिंदी",l_en:"अंग्रेज़ी",
 done_title:(n)=>`स्वागत है, ${n}!`,done_sub:"आप इस सत्र के लिए मददगार के रूप में दर्ज हो गए हैं।",needy_title:"वे लोग जिन्हें आपकी मदद चाहिए",needy_sub:(n)=>`डेमो सूची में ${n} लोगों को आपके दिए काम में मदद चाहिए। सबसे अच्छे मेल ये हैं।`,needy_none:"डेमो सूची में अभी किसी को यह नहीं चाहिए।",wants:"चाहते हैं",
 contact:"संपर्क",reach_out:"संपर्क कीजिए",learn_badge:"सीखना है, मरम्मत नहीं",
+learn_unknown:"हम समझ नहीं पाए कि यह किस तरह का काम है",
+learn_unknown_sub:"नीचे सबसे नज़दीकी चुनिए, हम सिखाने वाले लोग ढूँढ देंगे।",
+
 learn_line:(n)=>`आप ${n} सीखना चाहते हैं। नीचे दिए लोग आपको क़दम-दर-क़दम सिखा सकते हैं, और आप उनसे पास ही मिल सकते हैं।`,
 safe_learn:"सुरक्षा जाँच पास: खतरे वाला कोई शब्द नहीं मिला। साथ मिलकर हुनर सीखना किसी बिजली वाली चीज़ की मरम्मत नहीं है। कोई कदम असुरक्षित लगे तो रुक जाइए।",
 
@@ -875,8 +881,11 @@ function renderResult(){
   const a=S.analysis;if(!a)return;const nlp=S.nlp;
   // Nothing recognised and no AI: the template causes ("could be wear and tear") would be guesswork
   // about a problem we did not understand, so say what the app covers instead of inventing causes.
-  const unmatched=a.skill_needed==="unknown"&&S.source==="rules";
-  const learning=S.intent==="learn"&&a.skill_needed!=="unknown";
+  // These hold whoever produced the analysis. The AI can return "unknown" and no causes at all, which used
+  // to leave a "Likely causes" heading with nothing under it and a safety line about hand-tool repairs.
+  const unmatched=a.skill_needed==="unknown";
+  const learning=S.intent==="learn";
+  const hasCauses=!unmatched&&!learning&&a.causes.length>0;
   box.append(el("section",{class:"panel"},
     el("h2",null,el("span",{class:"num"},"✓"),t("s3"),srcBadge(S.source,S.model,S.cached,S.provider),S.source==="rules"?retryBtn(retryAnalysis):null),
     S.source==="rules"?el("p",{class:"sub2"},noteText(S.note)):null,
@@ -894,9 +903,10 @@ function renderResult(){
       S.agrees?el("div",{style:"margin-top:6px;font-weight:600;color:var(--g7)"},"✓ "+t("nlp_agree")):null,
       S.skillBy==="nlp"?el("div",{style:"margin-top:6px;font-weight:600;color:var(--g7)"},"✓ "+t("nlp_filled")):null):null,
     unmatched?el("div",{class:"notice",style:"margin:14px 0 0"},el("span",{"aria-hidden":"true"},"ℹ️"),
-      el("span",null,el("b",null,t("scope_none")),el("div",{style:"margin-top:4px;font-weight:400"},t("scope_body")))):
-      learning?el("div",{class:"okbox",style:"margin:14px 0 0"},el("span",{"aria-hidden":"true"},"🎓"),el("span",null,t("learn_line",sk(a.skill_needed)))):el("h3",null,t("causes")),
-    unmatched||learning?null:el("div",null,a.causes.map(x=>el("div",{class:"cause"},el("span",{class:"meter l"+({low:1,medium:2,high:3})[x.confidence],title:t("conf_"+x.confidence)},el("i"),el("i"),el("i")),el("span",null,x.text),chip(t("conf_"+x.confidence),"plain")))),
+      el("span",null,el("b",null,t(learning?"learn_unknown":"scope_none")),el("div",{style:"margin-top:4px;font-weight:400"},t(learning?"learn_unknown_sub":"scope_body")))):
+      learning?el("div",{class:"okbox",style:"margin:14px 0 0"},el("span",{"aria-hidden":"true"},"🎓"),el("span",null,t("learn_line",sk(a.skill_needed)))):
+      hasCauses?el("h3",null,t("causes")):null,
+    hasCauses?el("div",null,a.causes.map(x=>el("div",{class:"cause"},el("span",{class:"meter l"+({low:1,medium:2,high:3})[x.confidence],title:t("conf_"+x.confidence)},el("i"),el("i"),el("i")),el("span",null,x.text),chip(t("conf_"+x.confidence),"plain")))):null,
     el("h3",null,t("followup")),el("p",{style:"margin:0 0 8px"},a.follow_up),
     el("label",{class:"lbl",for:"answer"},t("answer")),el("input",{type:"text",id:"answer",maxlength:"300",value:S.answer,oninput:e=>{S.answer=e.target.value}}),
     el("h3",null,"🛡 "+t("s4")),el("div",{class:"okbox"},el("span",{"aria-hidden":"true"},"✅"),el("span",null,t(unmatched?"safe_unmatched":learning?"safe_learn":"safe")))));

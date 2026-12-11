@@ -405,6 +405,24 @@ class StaticDemoParity(unittest.TestCase):
         self.assertEqual(out["trades"]["en"], sorted(server.DATA["trade_name"]))
         self.assertEqual(out["trades"]["hi"], sorted(server.DATA["trade_name"]))
 
+    @unittest.skipUnless(shutil.which("node"), "node not installed; syntax check skipped")
+    def test_the_whole_page_script_parses(self):
+        """The other JS tests only pull out the i18n and engine blocks, so a syntax error anywhere else in
+        the page went unnoticed until the browser refused to run it. Parse the lot."""
+        base = os.path.dirname(os.path.abspath(__file__))
+        html = open(os.path.join(base, "index.html"), encoding="utf-8").read()
+        scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+        self.assertTrue(scripts, "no inline script found")
+        for i, code in enumerate(scripts):
+            with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as fh:
+                fh.write(code)
+                path = fh.name
+            try:
+                res = subprocess.run(["node", "--check", path], capture_output=True, text=True, timeout=60)
+            finally:
+                os.unlink(path)
+            self.assertEqual(res.returncode, 0, "script %d does not parse:\n%s" % (i, res.stderr))
+
     def test_every_data_i_and_t_key_used_in_page_exists(self):
         base = os.path.dirname(os.path.abspath(__file__))
         html = open(os.path.join(base, "index.html"), encoding="utf-8").read()
@@ -1329,6 +1347,25 @@ class Learning(unittest.TestCase):
             self.assertTrue(server.is_learning(t), t)
         for t in self.FIX:
             self.assertFalse(server.is_learning(t), t)
+
+    def test_the_page_never_claims_the_ai_agreed_when_it_was_unsure(self):
+        """When the AI returns "unknown" and the keyword check fills it in, the two match by construction.
+        Saying they agree would overstate what the AI did."""
+        unsure = {"item": "eggless cake", "problem": "wants to learn eggless cake making",
+                  "skill_needed": "unknown", "causes": [], "follow_up": "Do you have a recipe?",
+                  "ai_risk": "none", "visible_in_photo": "", "_model": "m", "_provider": "openrouter"}
+        orig = server.call_ai
+        server.call_ai = lambda *a, **k: dict(unsure)
+        try:
+            r = server.analyze("i want to learn making cake", "en")
+        finally:
+            server.call_ai = orig
+        self.assertEqual(r["source"], "ai")
+        self.assertEqual(r["analysis"]["skill_needed"], "baking")   # the keyword check rescued it
+        self.assertEqual(r["skill_by"], "nlp")
+        self.assertFalse(r["nlp_agrees"], "must not claim the AI agreed when it said unknown")
+        self.assertEqual(r["analysis"]["causes"], [])
+        self.assertEqual(r["intent"], "learn")
 
     def test_the_cake_question_finds_a_baking_helper(self):
         r = server.analyze("mujhe cake banana seekhna hai", "hi")
