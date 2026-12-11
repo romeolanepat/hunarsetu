@@ -104,5 +104,17 @@ for name, body in [("phone number as name", dict(joinbody, name="call 9876543210
                    ("latitude out of range", dict(joinbody, loc=dict(PATNA, lat=999))), ("electrical offered", dict(joinbody, offers=["electrical"]))]:
     check("join rejected: " + name, req("POST", "/api/join", body)[0], 400)
 check("join: html in name is stored as plain text", req("POST", "/api/join", dict(joinbody, name="<img src=x onerror=alert(1)>"))[0], 200)
+# the outreach message a volunteer sends to someone who asked for help
+ob = {"lang": "en", "person_id": "d01", "name": "Fuzz Tester", "offers": ["gardening"]}
+s_, o, _ = req("POST", "/api/outreach", ob)
+check("outreach: ok", s_, 200)
+check("outreach: returns a number to send it to", o["person"]["phone"].startswith("+91 00000 "), True)
+check("outreach: the number cannot be a real mobile", o["person"]["phone"].replace(" ", "")[3] in "6789", False)
+for name, body in [("bad language", dict(ob, lang="fr")), ("unknown person", dict(ob, person_id="zzz")),
+                   ("path in the id", dict(ob, person_id="../../server.py")), ("electrical offered", dict(ob, offers=["electrical"])),
+                   ("offers not a list", dict(ob, offers="gardening"))]:
+    check("outreach rejected: " + name, req("POST", "/api/outreach", body)[0], 400)
+check("outreach: html in the name stays plain text", "<script>" in req("POST", "/api/outreach", dict(ob, name="<script>alert(1)</script>"))[1]["message"], True)
+
 print("\nFAILED: %s" % bad if bad else "\nALL OK")
 sys.exit(1 if bad else 0)

@@ -196,8 +196,11 @@ class Matching(unittest.TestCase):
             self.assertTrue(set(p["loc"]) >= {"city", "state", "country", "geo", "lat", "lon"})
             rest = dict(p)
             contact = rest.pop("contact", None)
+            phone = rest.pop("phone", None)
             self.assertTrue(contact and contact.endswith("@demo.invalid"), p["name"])  # cannot reach an inbox
-            self.assertNotRegex(json.dumps(rest, ensure_ascii=False), r"(?<![\d.])\d{10,}(?![\d.])|@|\+\d")  # no phone numbers, no other address
+            # +91 00000 xxxxx is not a range any operator can issue, so it cannot reach a real phone
+            self.assertTrue(phone and phone.startswith("+91 00000 "), p["name"])
+            self.assertNotRegex(json.dumps(rest, ensure_ascii=False), r"(?<![\d.])\d{10,}(?![\d.])|@|\+\d")  # nothing else contactable
 
 
 class Join(unittest.TestCase):
@@ -703,7 +706,11 @@ class DemoCoverage(unittest.TestCase):
             self.assertNotRegex(c, r"\d{6,}")
         blob = json.dumps(everyone, ensure_ascii=False)
         self.assertEqual(blob.count("@"), len(contacts), "the only @ in the demo data is the demo contact")
-        self.assertNotRegex(blob, r"(?<![\d.])\d{10,}(?![\d.])")  # still no phone numbers anywhere
+        phones = [p["phone"] for p in everyone]
+        self.assertEqual(len(set(phones)), len(phones), "numbers must be unique")
+        for ph in phones:
+            self.assertRegex(ph, r"^\+91 00000 \d{5}$", ph)
+            self.assertNotRegex(ph.replace(" ", ""), r"^\+91[6-9]", "must not look like a real Indian mobile")
 
     def test_a_local_helper_is_always_the_top_match_in_their_own_city(self):
         """The reason for the extra demo data: ask from any covered city, at any time, in either language,
@@ -870,9 +877,12 @@ class Professionals(unittest.TestCase):
             self.assertTrue(set(p["available"]) <= set(server.SLOTS) and set(p["languages"]) <= set(server.LANGS))
             rest = dict(p)
             contact = rest.pop("contact", None)
+            phone = rest.pop("phone", None)
             self.assertTrue(contact and contact.endswith("@demo.invalid"), p["name"])  # cannot reach an inbox
-            self.assertNotRegex(json.dumps(rest, ensure_ascii=False), r"(?<![\d.])\d{10,}(?![\d.])|@|\+\d")  # no phone numbers, no other address
-            self.assertEqual(set(p), {"id", "name", "name_hi", "trade", "years", "loc", "languages", "available", "contact"})
+            # +91 00000 xxxxx is not a range any operator can issue, so it cannot reach a real phone
+            self.assertTrue(phone and phone.startswith("+91 00000 "), p["name"])
+            self.assertNotRegex(json.dumps(rest, ensure_ascii=False), r"(?<![\d.])\d{10,}(?![\d.])|@|\+\d")  # nothing else contactable
+            self.assertEqual(set(p), {"id", "name", "name_hi", "trade", "years", "loc", "languages", "available", "contact", "phone"})
 
     def test_every_blocked_category_gets_three_pros_for_every_choice(self):
         pros = server.load_pros()
@@ -1418,6 +1428,82 @@ class Learning(unittest.TestCase):
         for s, words in server.DATA["kw"].items():
             clash = [w for w in words if w.lower() in blocked]
             self.assertEqual(clash, [], "%s would always be blocked: %s" % (s, clash))
+
+
+class Outreach(unittest.TestCase):
+    """The message a volunteer sends to someone who asked for help."""
+
+    def setUp(self):
+        self._ai = server.call_ai
+        server._ai_cache.clear()
+
+    def tearDown(self):
+        server.call_ai = self._ai
+        server._ai_cache.clear()
+
+    def person(self):
+        return server.load_demo()[0]
+
+    def call(self, lang="en", offers=("gardening",)):
+        return server.do_outreach({"lang": lang, "person_id": self.person()["id"], "name": "Romeo",
+                                   "offers": list(offers)})
+
+    def test_ai_message_is_used_and_labelled(self):
+        good = {"message": " ".join(["word"] * 55), "_model": "m1", "_provider": "openrouter"}
+        server.call_ai = lambda *a, **k: dict(good)
+        r = self.call()
+        self.assertEqual((r["source"], r["model"], r["provider"]), ("ai", "m1", "openrouter"))
+        self.assertEqual(len(r["message"].split()), 55)
+
+    def test_falls_back_to_the_template_and_says_so(self):
+        server.call_ai = lambda *a, **k: (_ for _ in ()).throw(server.AIError("http_503"))
+        r = self.call()
+        self.assertEqual(r["source"], "rules")
+        self.assertIn("Romeo", r["message"])
+        self.assertIn("Patna", r["message"])
+        self.assertTrue(40 <= len(r["message"].split()) <= 80, len(r["message"].split()))
+
+    def test_a_message_of_the_wrong_length_is_rejected(self):
+        for bad in ("too short", " ".join(["w"] * 200)):
+            server.call_ai = lambda *a, **k: {"message": bad, "_model": "m", "_provider": "p"}
+            self.assertEqual(self.call()["source"], "rules", bad[:20])
+
+    def test_a_message_telling_them_to_do_something_dangerous_is_rejected(self):
+        server.call_ai = lambda *a, **k: {"message": " ".join(["word"] * 50) + " just plug it in and check the battery",
+                                          "_model": "m", "_provider": "p"}
+        self.assertEqual(self.call()["source"], "rules")
+
+    def test_the_reply_carries_the_number_to_send_it_to(self):
+        server.call_ai = lambda *a, **k: (_ for _ in ()).throw(server.AIError("no_key"))
+        r = self.call()
+        self.assertTrue(r["person"]["phone"].startswith("+91 00000 "))
+        self.assertEqual(r["person"]["name"], self.person()["name"])
+
+    def test_the_volunteers_own_number_is_never_sent_to_the_ai(self):
+        """The page appends it to the copied text itself, so it must not appear in the prompt."""
+        seen = {}
+
+        def spy(system, user, max_tokens=2048, image=None):
+            seen["text"] = system + user
+            return {"message": " ".join(["word"] * 55), "_model": "m", "_provider": "p"}
+
+        server.call_ai = spy
+        server.do_outreach({"lang": "en", "person_id": self.person()["id"], "name": "Romeo",
+                            "offers": ["gardening"], "phone": "+91 98765 43210"})
+        self.assertNotIn("98765", seen["text"])
+        self.assertNotIn("+91", seen["text"])
+
+    def test_an_unknown_person_is_refused(self):
+        with self.assertRaises(ValueError):
+            server.do_outreach({"lang": "en", "person_id": "nope", "name": "Romeo", "offers": []})
+        with self.assertRaises(ValueError):
+            server.do_outreach({"lang": "xx", "person_id": self.person()["id"], "name": "R", "offers": []})
+
+    def test_hindi_uses_the_hindi_name_and_city(self):
+        server.call_ai = lambda *a, **k: (_ for _ in ()).throw(server.AIError("no_key"))
+        r = self.call(lang="hi")
+        self.assertIn("\u0921\u0947\u092e\u094b", r["person"]["name"])  # (डेमो)
+        self.assertIn("\u092a\u091f\u0928\u093e", r["message"])         # पटना, not "Patna"
 
 
 class RunBat(unittest.TestCase):

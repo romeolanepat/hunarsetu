@@ -35,6 +35,12 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  await p.click('#btn-next',{force:true});ok(/2 to 30/.test(await txt('#step-err')),'empty name is refused with a message');
  await p.fill('#in-name','9876543210');await p.click('#btn-next',{force:true});ok(/2 to 30/.test(await txt('#step-err')),'phone number as name refused');
  await p.fill('#in-name','Romeo');await p.keyboard.press('Enter');await p.waitForTimeout(300);
+ // phone (optional)
+ ok(await cnt('#in-phone')===1,'asks for a phone number');
+ ok(await p.locator('#btn-skip').isVisible(),'the phone number can be skipped');
+ await p.fill('#in-phone','abc');await p.click('#btn-next',{force:true});await p.waitForTimeout(200);
+ ok(/does not look like/i.test(await txt('#step-err')),'something that is not a number is refused');
+ await p.fill('#in-phone','+91 98765 43210');await p.click('#btn-next',{force:true});await p.waitForTimeout(300);
  // free time
  ok(/free/i.test(await title()),'asks for free time');
  await p.click('#btn-next',{force:true});ok(/at least one time/i.test(await txt('#step-err')),'no free time is refused');
@@ -96,8 +102,10 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  ok(/Search for help/.test(await txt('#btn-next')),'button says "Search for help"');
  // edit link goes back
  await p.click('.rv >> text=Edit >> nth=0');await p.waitForTimeout(300);ok(/call you/i.test(await title()),'Edit jumps to that step');
- await p.click('#btn-next',{force:true});await p.waitForTimeout(300);await p.click('#btn-next',{force:true});await p.waitForTimeout(300);await p.click('#btn-next',{force:true});await p.waitForTimeout(300);
- // we are at photo step; add photo then through
+ // walk forward until the photo step, so adding a question to the wizard does not break this
+ for(let i=0;i<7&&await cnt('#photo')===0;i++){await p.click('#btn-next',{force:true});await p.waitForTimeout(300)}
+ ok(await cnt('#photo')===1,'reached the photo step from the review');
+ // add photo then through
  await p.setInputFiles('#photo','chair.png');await p.waitForSelector('.preview');await p.click('#btn-next',{force:true});await p.waitForTimeout(300);await p.click('#btn-next',{force:true});await p.waitForTimeout(300);
  ok(await cnt('.rv img')===1,'review shows the uploaded image');
  ok(!/my cycle tyre has a puncture/.test(await txt('.rv')),'with a photo, the final card shows the image instead of the words');
@@ -145,7 +153,7 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  ok(await p.locator('#results').isVisible(),'Back returns from the skill-gap page to the results');
  // something the app does not cover: say so, do not invent causes
  await p.click('text=Edit my details');await p.waitForTimeout(400);
- await p.click('.rv >> text=Edit >> nth=4');await p.waitForTimeout(400);
+ await p.click('.rv >> text=Edit >> nth=-1');await p.waitForTimeout(400);  // the last row is the problem, whatever rows come before it
  // a photo was added earlier, so that Edit link lands on the photo step; drop it and move on to the words
  if(await p.locator('#in-text').count()===0){await p.click('text=Remove photo').catch(()=>{});await p.waitForTimeout(200);
    await p.click('#btn-skip',{force:true}).catch(()=>{});await p.waitForTimeout(400);}
@@ -162,7 +170,7 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  await junk('out-of-scope results');
  // the same question that used to find nobody: learning to bake is in range now
  await p.click('text=Edit my details');await p.waitForTimeout(400);
- await p.click('.rv >> text=Edit >> nth=4');await p.waitForTimeout(400);
+ await p.click('.rv >> text=Edit >> nth=-1');await p.waitForTimeout(400);  // the last row is the problem, whatever rows come before it
  await p.waitForSelector('#in-text',{timeout:15000});
  await p.fill('#in-text','mujhe cake banana seekhna hai');await p.waitForTimeout(300);
  await p.click('#btn-next',{force:true});await p.waitForTimeout(300);
@@ -177,7 +185,7 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  await p.screenshot({path:`a2_${MODE}_${VP}_learn.png`,fullPage:true});
  // put a real problem back so the rest of the audit runs on a proper match
  await p.click('text=Edit my details');await p.waitForTimeout(400);
- await p.click('.rv >> text=Edit >> nth=4');await p.waitForTimeout(400);
+ await p.click('.rv >> text=Edit >> nth=-1');await p.waitForTimeout(400);  // the last row is the problem, whatever rows come before it
  await p.waitForSelector('#in-text',{timeout:15000});
  await p.fill('#in-text','my cycle tyre has a puncture');await p.waitForTimeout(300);
  await p.click('#btn-next',{force:true});await p.waitForTimeout(300);
@@ -210,6 +218,7 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  await p.click('#btn-en');await p.waitForTimeout(300);
  await p.click('.choice >> nth=0');await p.waitForTimeout(300);await p.click('#btn-skip');await p.waitForTimeout(250);
  await p.fill('#in-name','Asha');await p.click('#btn-next',{force:true});await p.waitForTimeout(250);
+ await p.click('#btn-skip');await p.waitForTimeout(250);  // skip the phone
  await p.click('.choice >> nth=1');await p.click('#btn-next',{force:true});await p.waitForTimeout(250);
  await p.fill('#in-city','Chhoti Gaon Xyz');await p.waitForFunction(()=>document.querySelector('#city-list')&&document.querySelector('#city-list').innerText.includes('not listed'));
  ok(/My place is not listed/.test(await txt('#city-list li >> nth=-1')),'unknown place offers "My place is not listed: add ..."');
@@ -235,10 +244,12 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  ok(/call you/i.test(await title()),'offering help: goes straight to the next question (name), no work question');
  ok(!/in return|What work/i.test(await title()),'no "what work can you help with" card for helpers');
  await p.fill('#in-name','Meera');await p.click('#btn-next',{force:true});await p.waitForTimeout(250);
+ ok(await cnt('#in-phone')===1,'helpers are asked for a phone number too');
+ await p.fill('#in-phone','+91 98765 43211');await p.click('#btn-next',{force:true});await p.waitForTimeout(250);
  ok(/free/i.test(await title()),'then free time');
  await p.click('.choice >> nth=0');await p.click('#btn-next',{force:true});await p.waitForTimeout(250);
  await p.fill('#in-city','Patna');await p.waitForFunction(()=>document.querySelector('#city-list').innerText.includes('Patna'));await p.keyboard.press('Enter');await p.click('#btn-next',{force:true});await p.waitForTimeout(300);
- ok(/Check your details/.test(await title())&&/Step 5 of 5/.test(await txt('#step-label')),'helper: 5 cards in total, then the review');
+ ok(/Check your details/.test(await title())&&/Step 6 of 6/.test(await txt('#step-label')),'helper: 6 cards in total, then the review');
  ok(!/Help needed|Can help with/.test(await txt('.rv')),'helper review has only name, city and free time');
  ok(/Join as a helper/.test(await txt('#btn-next')),'button says "Join as a helper"');
  await p.click('#btn-next',{force:true});await p.waitForSelector('#done .card',{timeout:30000});
@@ -249,6 +260,28 @@ const fails=[];const ok=(c,m)=>{console.log(c?'  ✓':'  ✗',m);if(!c)fails.pus
  ok(await cnt('#done .tag')===32,'optional "what work can you help with" chips offered here');
  await p.click('#done .tag >> nth=0');await p.click('text=Update my matches');await p.waitForFunction(()=>document.body.innerText.includes('Updated'));
  ok(/Tailoring/.test(await txt('#done .helper >> nth=0'))&&/Needs the work you offer/.test(await txt('#done .helper >> nth=0')),'after choosing work, matches show only people who need exactly that');
+ // writing to one of them
+ ok(/\+91 00000/.test(await txt('#done')),'people who need help show a demo phone number');
+ ok(/demo number|\u0921\u0947\u092e\u094b \u0928\u0902\u092c\u0930/.test(await txt('#done')),'the number is labelled a demo one');
+ ok(await p.locator('#done button:has-text("Write a message")').count()===3,'every card has a Write a message button');
+ await p.locator('#done button:has-text("Write a message")').first().click();
+ await p.waitForSelector('#msg-text',{timeout:120000});await p.waitForTimeout(400);
+ const outMsg=await p.inputValue('#msg-text');
+ const outWords=outMsg.split(/\s+/).filter(Boolean).length;
+ ok(outWords>=40&&outWords<=100,'the message is '+outWords+' words');
+ ok(/Meera/.test(outMsg),'it is written in the volunteer name');
+ ok(/\+91 98765 43211/.test(outMsg),'their own number is added so the other person can reply');
+ ok(!/\+91 00000/.test(outMsg),'the recipient number is not inside the message itself');
+ const outScreen=await txt('#reach');
+ ok(/How to send it|\u0915\u0948\u0938\u0947 \u092d\u0947\u091c\u0947\u0902/.test(outScreen),'it says how to send it');
+ ok(/WhatsApp|\u0935\u094d\u0939\u093e\u091f\u094d\u0938\u0910\u092a/.test(outScreen),'WhatsApp or SMS is named');
+ ok(/\+91 00000/.test(outScreen),'the number to send it to is shown');
+ ok(/Demo only|\u0938\u093f\u0930\u094d\u092b\u093c \u0921\u0947\u092e\u094b/.test(outScreen),'it says the number is not real');
+ ok(await cnt('#reach button:has-text("Copy")')>=1,'there is a copy button');
+ await junk('message screen');
+ await p.screenshot({path:`a2_${MODE}_${VP}_message.png`,fullPage:true});
+ await p.click('button:has-text("Back to the list")');await p.waitForTimeout(500);
+ ok(await p.locator('#done').isVisible(),'Back to the list returns to the people who need help');
  await junk('helper done page');
  await p.screenshot({path:`a2_${MODE}_${VP}_done.png`,fullPage:true});
  const ov=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);ok(!ov,'no horizontal overflow');

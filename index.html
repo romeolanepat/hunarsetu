@@ -230,6 +230,7 @@ footer a{color:var(--g7)}
   </div>
   <div id="done" hidden></div>
   <div id="sent" hidden></div>
+  <div id="reach" hidden></div>
   <div id="skills" hidden>
     <section class="panel" id="chart-card">
       <h2><span class="num" aria-hidden="true">📊</span><span data-i="chart_title"></span></h2>
@@ -312,7 +313,26 @@ s6:"Joint plan",who_me:"You",who_helper:"Helper",who_both:"Both",gain_me:"What y
 repaired:"✔ We repaired it!",repaired_thanks:"Thank you! Counted.",plan_with:"with",
 lvl_beginner:"Beginner",lvl_intermediate:"Intermediate",lvl_expert:"Experienced",l_hi:"Hindi",l_en:"English",
 done_title:(n)=>`Welcome, ${n}!`,done_sub:"You are now listed as a helper for this session.",needy_title:"People who need your help",needy_sub:(n)=>`${n} people in the demo list need work you offer. Here are the best matches.`,needy_none:"No one in the demo list needs this yet.",wants:"Needs",
-contact:"Contact",reach_out:"Reach out",learn_badge:"Learning, not a repair",
+contact:"Contact",reach_out:"Reach out",phone_label:"Phone",
+demo_number:"demo number",write_msg:"Write a message",copied:"Copied",
+copy_msg:"Copy the message",copy_num:"Copy the number",
+msg_writing:"Writing your message…",
+msg_title:(n)=>`Your message to ${n}`,
+msg_sub:"Read it, change anything you like, then copy it and send it yourself. HunarSetu does not send it for you.",
+msg_label:"The message",
+msg_signoff:(n,ph)=>`— ${n}. You can reply to me on ${ph}.`,
+msg_how:"How to send it",
+msg_how_sub:(ph)=>`Open WhatsApp or your SMS app, start a chat with ${ph}, and paste the message.`,
+msg_demo:"Demo only: this is a made-up person and a made-up number — +91 00000 xxxxx can never be issued to anyone, so nothing you send can reach a real phone. In a real version these would be the person’s own details.",
+msg_failed:"The message could not be written just now. Please go back and try again.",
+msg_back:"Back to the list",
+
+q_phone:"What is your phone number? (optional)",
+phone_sub:"Only so the person you contact can reply to you. You can skip this.",
+phone_ph:"e.g. +91 98765 43210",phone_err:"That does not look like a phone number. Leave it empty to skip.",
+phone_note:"It stays in this browser. It is never sent to the AI, never saved on the server and never shown in anyone else\u2019s profile \u2014 it is only added to the end of a message you copy yourself.",
+rv_phone:"Phone",rv_phone_none:"Not given",
+learn_badge:"Learning, not a repair",
 learn_unknown:"We could not tell which kind of work this is",
 learn_unknown_sub:"Pick the closest one below and we will find people who can teach you.",
 
@@ -393,7 +413,26 @@ s6:"साझा योजना",who_me:"आप",who_helper:"मददगार
 repaired:"✔ हमने ठीक कर दिया!",repaired_thanks:"धन्यवाद! गिन लिया।",plan_with:"के साथ",
 lvl_beginner:"शुरुआती",lvl_intermediate:"मध्यम",lvl_expert:"अनुभवी",l_hi:"हिंदी",l_en:"अंग्रेज़ी",
 done_title:(n)=>`स्वागत है, ${n}!`,done_sub:"आप इस सत्र के लिए मददगार के रूप में दर्ज हो गए हैं।",needy_title:"वे लोग जिन्हें आपकी मदद चाहिए",needy_sub:(n)=>`डेमो सूची में ${n} लोगों को आपके दिए काम में मदद चाहिए। सबसे अच्छे मेल ये हैं।`,needy_none:"डेमो सूची में अभी किसी को यह नहीं चाहिए।",wants:"चाहते हैं",
-contact:"संपर्क",reach_out:"संपर्क कीजिए",learn_badge:"सीखना है, मरम्मत नहीं",
+contact:"संपर्क",reach_out:"संपर्क कीजिए",phone_label:"फ़ोन",
+demo_number:"डेमो नंबर",write_msg:"संदेश लिखिए",copied:"कॉपी हो गया",
+copy_msg:"संदेश कॉपी कीजिए",copy_num:"नंबर कॉपी कीजिए",
+msg_writing:"आपका संदेश लिखा जा रहा है…",
+msg_title:(n)=>`${n} के लिए आपका संदेश`,
+msg_sub:"पढ़िए, जो चाहें बदलिए, फिर कॉपी करके खुद भेजिए। हुनरसेतु आपकी तरफ़ से नहीं भेजता।",
+msg_label:"संदेश",
+msg_signoff:(n,ph)=>`— ${n}। आप मुझे ${ph} पर जवाब दे सकते हैं।`,
+msg_how:"कैसे भेजें",
+msg_how_sub:(ph)=>`व्हाट्सऐप या एसऎमएस खोलिए, ${ph} पर चैट शुरू कीजिए और संदेश पेस्ट कर दीजिए।`,
+msg_demo:"सिर्फ़ डेमो: यह व्यक्ति और नंबर दोनों काल्पनिक हैं — +91 00000 xxxxx किसी को मिल ही नहीं सकता, इसलिए आपका संदेश किसी असली फ़ोन तक नहीं पहुँच सकता। असली संस्करण में यहाँ उनका अपना विवरण होता।",
+msg_failed:"अभी संदेश नहीं लिखा जा सका। वापस जाकर फिर कोशिश कीजिए।",
+msg_back:"सूची पर वापस",
+
+q_phone:"आपका फ़ोन नंबर क्या है? (ऐच्छिक)",
+phone_sub:"सिर्फ़ इसलिए कि जिससे आप संपर्क करें वह जवाब दे सके। आप यह छोड़ भी सकते हैं।",
+phone_ph:"जैसे +91 98765 43210",phone_err:"यह फ़ोन नंबर नहीं लगता। छोड़ना हो तो खाली रहने दीजिए।",
+phone_note:"यह इसी ब्राउज़र में रहता है। न AI को भेजा जाता है, न सर्वर पर सहेजा जाता है, न किसी की प्रोफ़ाइल में दिखता है — यह सिर्फ़ उस संदेश के अंत में जुड़ता है जो आप खुद कॉपी करते हैं।",
+rv_phone:"फ़ोन",rv_phone_none:"नहीं दिया",
+learn_badge:"सीखना है, मरम्मत नहीं",
 learn_unknown:"हम समझ नहीं पाए कि यह किस तरह का काम है",
 learn_unknown_sub:"नीचे सबसे नज़दीकी चुनिए, हम सिखाने वाले लोग ढूँढ देंगे।",
 
@@ -431,7 +470,7 @@ const S={lang:"en",role:"",offers:[],name:"",free:[],loc:null,photo:null,text:""
   aText:"",analysis:null,token:null,aLang:"en",source:"",note:"",model:"",provider:"",cached:false,photoUsed:"none",nlp:null,skillBy:"",agrees:false,
   blocked:null,pros:null,prosLoading:false,skillOverride:null,matches:null,matchSkill:null,plan:null,planFor:null,planLang:null,planLoading:false,planErr:"",
   repairedDone:false,answer:"",profiles:[],stats:null,repaired:0,busy:false,loading:"",errMsg:"",
-  aiOn:false,aiProv:"",models:[],proTotal:0,backMode:"wizard",sentTo:null,intent:"fix",statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
+  aiOn:false,aiProv:"",models:[],proTotal:0,backMode:"wizard",sentTo:null,intent:"fix",phone:"",reach:null,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false};
 
 const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==="function"?v(...a):(v===undefined?k:v)};
 const sk=s=>LBL.skill[S.lang][s]||s;
@@ -462,9 +501,13 @@ async function api(path,body,timeoutMs){
 }
 
 /* ================= wizard ================= */
-const stepsFor=role=>role==="seek"?["role","offers","name","free","city","photo","say","review"]:role==="offer"?["role","name","free","city","review"]:["role"];
+const stepsFor=role=>role==="seek"?["role","offers","name","phone","free","city","photo","say","review"]:role==="offer"?["role","name","phone","free","city","review"]:["role"];
 const curStep=()=>stepsFor(S.role)[S.step];
 const validName=n=>{n=(n||"").trim();return n.length>=2&&n.length<=30&&!/\d{5,}|@|https?:|www\./i.test(n)};
+/* A number is optional on purpose: this is a public demo, and nobody should have to hand over a real
+   number to try it. When it is given it is only put at the end of a message the user copies themselves;
+   it is never sent to the AI, never stored on the server and never listed in anyone's profile. */
+const validPhone=v=>{v=(v||"").trim();if(!v)return true;const d=v.replace(/\D/g,"");return d.length>=7&&d.length<=15};
 
 function renderHeader(){
   document.documentElement.lang=S.lang;document.title=t("title")+" · "+t("subtitle");
@@ -506,6 +549,14 @@ function stepContent(id){
       el("div",{class:"err",id:"step-err",role:"alert"},S.stepErr)];
   }
   if(id==="city")return [h("q_city","city_sub"),cityBox()];
+  if(id==="phone"){
+    return [h("q_phone","phone_sub"),el("label",{class:"lbl",for:"in-phone"},t("rv_phone")),
+      el("input",{type:"tel",id:"in-phone",maxlength:"20",autocomplete:"off",placeholder:t("phone_ph"),value:S.phone,
+        oninput:e=>{S.phone=e.target.value;S.stepErr="";$("step-err").textContent="";refreshNav()},
+        onkeydown:e=>{if(e.key==="Enter"){e.preventDefault();next()}}}),
+      el("p",{class:"muted",style:"font-size:.88rem;margin:8px 0 0"},t("phone_note")),
+      el("div",{class:"err",id:"step-err",role:"alert"},S.stepErr)];
+  }
   if(id==="photo")return [h("q_photo","photo_sub"),photoBox()];
   if(id==="say")return [h("q_say","say_sub"),el("p",{class:"notice",style:"margin:0 0 14px"},el("span",{"aria-hidden":"true"},"🛠"),el("span",null,t("scope_hint"))),sayBox()];
   if(id==="review")return [h("q_review","review_sub"),reviewBox(),el("div",{class:"err",id:"step-err",role:"alert"},S.stepErr)];
@@ -516,6 +567,7 @@ function stepOK(id){
   if(id==="role")return !!S.role;
   if(id==="offers")return S.role==="seek"||S.offers.length>0;
   if(id==="name")return validName(S.name);
+  if(id==="phone")return validPhone(S.phone);
   if(id==="free")return S.free.length>0;
   if(id==="city")return !!S.loc;
   if(id==="say")return S.text.trim().length>=2||(!!S.photo&&!STATIC);
@@ -524,6 +576,7 @@ function stepOK(id){
 function stepMsg(id){
   if(id==="offers")return t("offers_need");
   if(id==="name")return t("name_err");
+  if(id==="phone")return t("phone_err");
   if(id==="free")return t("free_need");
   if(id==="city")return t("city_pick");
   if(id==="say")return STATIC?t("say_need_static"):t("say_need");
@@ -532,7 +585,7 @@ function stepMsg(id){
 function renderStep(anim=true){
   const steps=stepsFor(S.role),id=steps[S.step],n=steps.length;
   const body=$("step");body.style.animation=anim?"":"none";body.replaceChildren(...stepContent(id).flat(Infinity).filter(Boolean));
-  $("step-label").textContent=S.role?t("step_of",S.step+1,n):t("step_of",1,"5–8");
+  $("step-label").textContent=S.role?t("step_of",S.step+1,n):t("step_of",1,"6–9");
   const pct=S.role?Math.round(S.step/(n-1)*100):0;$("bar-fill").style.width=Math.max(6,pct)+"%";$("progress").setAttribute("aria-valuenow",pct);
   refreshNav();
   if(anim){const f=body.querySelector("input[type=text]");if(f&&(id==="name"||id==="city"))setTimeout(()=>f.focus(),60)}
@@ -540,7 +593,7 @@ function renderStep(anim=true){
 function refreshNav(){
   const id=curStep(),last=id==="review";
   $("btn-back").textContent=t("back");$("btn-back").hidden=S.step===0;
-  const skippable=(id==="photo")||(id==="offers"&&S.role==="seek");
+  const skippable=(id==="photo")||(id==="phone")||(id==="offers"&&S.role==="seek");
   const hasVal=id==="photo"?!!S.photo:id==="offers"?S.offers.length>0:false;
   $("btn-skip").hidden=!(skippable&&!hasVal);$("btn-skip").textContent=id==="photo"?t("skip_photo"):t("skip");
   $("btn-next").hidden=id==="role";
@@ -715,7 +768,8 @@ function toggleMic(){
 /* ---- review ---- */
 function reviewBox(){
   const row=(label,val,stepId)=>el("div",null,el("dt",null,label),el("dd",null,val),el("button",{type:"button",class:"linkbtn",onclick:()=>jump(stepId)},t("rv_edit")));
-  const rows=[row(t("rv_name"),S.name.trim()||"–","name"),row(t("rv_city"),S.loc?locText(S.loc):"–","city"),
+  const rows=[row(t("rv_name"),S.name.trim()||"–","name"),row(t("rv_phone"),S.phone.trim()||t("rv_phone_none"),"phone"),
+    row(t("rv_city"),S.loc?locText(S.loc):"–","city"),
     row(t("rv_free"),S.free.map(s=>t("free_"+s)).join(", ")||"–","free")];
   if(S.role==="seek"){
     rows.push(row(t("rv_offers"),S.offers.length?S.offers.map(sk).join(", "):t("rv_none"),"offers"));
@@ -729,10 +783,64 @@ function reviewBox(){
 /* ================= actions ================= */
 const me=()=>({offers:S.offers.slice(),free:S.free.slice(),lang:S.lang,loc:S.loc});
 function showMode(m){S.mode=m;$("wizard").hidden=m!=="wizard";$("results").hidden=m!=="results";$("done").hidden=m!=="done";
-  $("skills").hidden=m!=="skills";$("sent").hidden=m!=="sent"}
+  $("skills").hidden=m!=="skills";$("sent").hidden=m!=="sent";$("reach").hidden=m!=="reach"}
 /* "Reach out" shows what a real version would do. Nothing is sent: there is no mail service here and every
    demo address ends in .invalid, which cannot receive mail. The screen says so plainly. */
 function reachOut(p,kind){S.sentTo={name:nameOf(p),contact:p.contact,kind:kind};showMode("sent");renderAll();window.scrollTo({top:0,behavior:"smooth"})}
+/* The volunteer writes to someone who asked for help. The AI writes the paragraph; the volunteer's own
+   number is added here, in the browser, so it never reaches the AI service or the server. */
+async function writeMessage(p){
+  if(S.busy)return;S.busy="reach";S.reach={loading:true,person:null,message:"",source:"",model:"",provider:""};
+  showMode("reach");renderAll();window.scrollTo({top:0,behavior:"smooth"});
+  try{
+    const d=await api("api/outreach",{lang:S.lang,person_id:p.id,name:S.name.trim(),offers:S.offers},60000);
+    S.reach={loading:false,person:d.person,message:d.message,source:d.source,model:d.model||"",provider:d.provider||""};
+  }catch(e){
+    S.reach={loading:false,person:{name:nameOf(p),phone:p.phone||"",city:(p.loc&&p.loc.city)||"",needs:p.needs||[]},
+      message:"",source:"error",model:"",provider:""};
+  }
+  S.busy=false;renderAll();
+}
+function fullMessage(){
+  const r=S.reach;if(!r||!r.message)return "";
+  return r.message+(S.phone.trim()?"\n\n"+t("msg_signoff",S.name.trim()||t("sum_you"),S.phone.trim()):"");
+}
+function copyBtn(text,label){
+  return el("button",{class:"btn alt small",type:"button",onclick:async e=>{
+    const b=e.currentTarget;
+    try{await navigator.clipboard.writeText(text)}catch(err){
+      const ta=el("textarea",{style:"position:fixed;opacity:0"});ta.value=text;document.body.append(ta);ta.select();
+      try{document.execCommand("copy")}catch(e2){}
+      ta.remove();
+    }
+    b.textContent="\u2713 "+t("copied");setTimeout(()=>{b.textContent=label},1800);
+  }},label);
+}
+function renderReach(){
+  const box=$("reach");box.replaceChildren();if(S.mode!=="reach"||!S.reach)return;
+  const r=S.reach;
+  if(r.loading){box.append(el("section",{class:"card",style:"max-width:720px"},
+    el("div",{class:"loading"},el("div",{class:"spin"}),el("b",null,t("msg_writing")))));return}
+  const msg=fullMessage(),who=r.person||{};
+  const ta=el("textarea",{id:"msg-text",rows:"8",style:"width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fffdf8;box-sizing:border-box"});
+  ta.value=msg;
+  box.append(el("section",{class:"card",style:"max-width:720px"},
+    el("h2",{style:"margin:0 0 4px;color:var(--g8);font-size:1.4rem"},t("msg_title",who.name||"")),
+    el("p",{class:"sub2"},t("msg_sub")),
+    r.source==="error"?el("div",{class:"notice"},el("span",{"aria-hidden":"true"},"\u26a0"),el("span",null,t("msg_failed"))):
+      el("div",{class:"chips",style:"margin-bottom:10px"},r.source==="ai"?
+        chip("\u2726 "+t("src_ai")+(r.provider?" \u00b7 "+(PROV[r.provider]||r.provider):"")+(r.model?" \u00b7 "+shortModel(r.model):""),"gold"):
+        chip(t("src_rules"),"soft")),
+    el("label",{class:"lbl",for:"msg-text"},t("msg_label")),ta,
+    el("div",{class:"row"},copyBtn(msg,t("copy_msg")),who.phone?copyBtn(who.phone,t("copy_num")):null),
+    who.phone?el("div",{class:"okbox",style:"margin-top:12px"},el("span",{"aria-hidden":"true"},"\ud83d\udcf1"),
+      el("span",null,el("b",null,t("msg_how")),el("div",{style:"margin-top:4px"},t("msg_how_sub",who.phone)))):null,
+    el("div",{class:"notice",style:"margin-top:12px"},el("span",{"aria-hidden":"true"},"\u2139\ufe0f"),el("span",null,t("msg_demo"))),
+    el("div",{class:"nav"},
+      el("button",{class:"btn alt",type:"button",onclick:()=>{showMode("done");renderAll();window.scrollTo({top:0,behavior:"smooth"})}},t("msg_back")),
+      el("span",{class:"spacer"}),
+      el("button",{class:"btn",type:"button",onclick:resetAll},t("sent_home")))));
+}
 function renderSent(){
   const box=$("sent");box.replaceChildren();if(S.mode!=="sent"||!S.sentTo)return;
   const s=S.sentTo;
@@ -769,7 +877,7 @@ function startSearch(){
 function editDetails(){S.step=Math.max(0,stepsFor(S.role).length-1);showMode("wizard");renderAll();window.scrollTo({top:0,behavior:"smooth"})}
 function resetAll(){
   if(listening&&recog)try{recog.stop()}catch(e){}
-  Object.assign(S,{role:"",offers:[],name:"",free:[],loc:null,photo:null,text:"",step:0,aText:"",analysis:null,token:null,matches:null,plan:null,blocked:null,pros:null,
+  Object.assign(S,{role:"",offers:[],name:"",phone:"",free:[],loc:null,photo:null,text:"",step:0,aText:"",analysis:null,token:null,matches:null,plan:null,blocked:null,pros:null,reach:null,
     skillOverride:null,answer:"",repairedDone:false,statusKey:"",statusBad:false,stepErr:"",done:null,needy:null,joinKey:"",doneOk:false,busy:false,loading:"",planLoading:false,errMsg:""});
   showMode("wizard");renderAll();window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -934,12 +1042,14 @@ function personCard(m,i,kind){
       kind==="peer"?el("div",null,el("b",null,t("needs")+": "),p.needs.length?p.needs.map(sk).join(", "):"–"):null,
       kind==="needy"?el("div",null,el("b",null,t("wants")+": "),m.wants.map(sk).join(", ")):null,
       el("div",null,el("b",null,t("avail")+": "),p.available.map(s=>t("free_"+s)).join(", ")),
-      p.contact?el("div",null,el("b",null,"✉ "+t("contact")+": "),p.contact):null),
+      p.contact?el("div",null,el("b",null,"✉ "+t("contact")+": "),p.contact):null,
+      p.phone?el("div",null,el("b",null,"☎ "+t("phone_label")+": "),p.phone,el("span",{class:"muted"}," · "+t("demo_number"))):null),
     el("div",{class:"muted"},t("why")),
     el("ul",{class:"reasons"},m.reasons.map(r=>el("li",null,chip(`+${pts[r]} ${label(r)}`,"soft")))),
     el("div",{class:"row",style:"margin-top:auto"},
       kind==="peer"?el("button",{class:"btn",type:"button",disabled:!!S.busy,onclick:()=>doPlan(p.id)},S.busy==="plan"&&S.planFor===p.id?t("planning"):t("make_plan")):null,
-      p.contact?el("button",{class:"btn alt",type:"button",onclick:()=>reachOut(p,kind)},"✉ "+t("reach_out")):null));
+      kind==="needy"?el("button",{class:"btn",type:"button",disabled:!!S.busy,onclick:()=>writeMessage(p)},"✍ "+t("write_msg")):null,
+      kind!=="needy"&&p.contact?el("button",{class:"btn alt",type:"button",onclick:()=>reachOut(p,kind)},"✉ "+t("reach_out")):null));
 }
 function renderPros(){
   const box=$("pros");box.replaceChildren();if(!S.blocked||S.mode!=="results")return;
@@ -1012,6 +1122,7 @@ function renderAll(){
   if(S.mode==="done")renderDone();
   if(S.mode==="skills")renderChart();
   if(S.mode==="sent")renderSent();
+  if(S.mode==="reach")renderReach();
 }
 
 /*ENGINE-START*/
@@ -1141,6 +1252,18 @@ function makeEngine(DATA){
     steps.push({who:"both",action:fill(two?tpl.swap:tpl.noswap)});
     return{steps,gain_me:fill(tpl.gain_me),gain_helper:fill(two?tpl.gain_h_swap:tpl.gain_h)};
   }
+  function outreachTemplate(helperName,person,offers,lang){
+    const i=lang==="en"?0:1;
+    const sk=offers.length?offers.map(s=>DATA.skill_name[s][i]).join(", "):(lang==="en"?"what I know":"जो मुझे आता है");
+    const city=lang==="hi"?((person.loc&&person.loc.city_hi)||(person.loc&&person.loc.city)||""):((person.loc&&person.loc.city)||"");
+    const who=lang==="hi"?(person.name_hi||person.name):person.name;
+    if(lang==="en")return "Hello "+who+", I am "+helperName+" from HunarSetu. I saw you are looking for help, and I can help with "+sk+
+      ". I am in "+city+", so meeting is easy. We could meet somewhere public at a time that suits you, and I will show you how it is done."+
+      " It is free, neighbour to neighbour. Reply if you would like to.";
+    return "नमस्ते "+who+", मैं "+helperName+", हुनरसेतु से। मैंने देखा कि आपको मदद चाहिए, और मैं "+sk+" में मदद कर सकता/सकती हूँ। "+
+      "मैं "+city+" में ही रहता/रहती हूँ, इसलिए मिलना आसान है। आप चाहें तो किसी सार्वजनिक जगह पर, आपके समय के अनुसार मिल सकते हैं, "+
+      "और मैं करके दिखा दूँगा/दूँगी। कोई पैसा नहीं लगेगा। दिलचस्पी हो तो बस जवाब दे दीजिए।";
+  }
   function tradesFor(cats){const out=[];[...cats].sort().forEach(c=>(DATA.trade_map[c]||[]).forEach(t=>{if(!out.includes(t))out.push(t)}));return out}
   function scorePro(p,trades,me){
     if(!trades.includes(p.trade))return null;
@@ -1161,7 +1284,7 @@ function makeEngine(DATA){
     picked.sort(cmp);return picked.slice(0,n).map(x=>({...x.r,profile:x.p}));
   }
   function stats(ps){const o={},n={};SK.forEach(s=>{o[s]=0;n[s]=0});ps.forEach(p=>{p.offers.forEach(s=>o[s]++);p.needs.forEach(s=>n[s]++)});return{offering:o,needing:n}}
-  return{norm,safetyCheck,planDanger,blockInfo,ruleAnalysis,nlp,analysisBlock,analyze,score,topMatches,isLearning,validateMe,validateJoin,validateLoc,needy,templatePlan,stats,cleanText,tradesFor,topPros,tradeCats:Object.keys(DATA.trade_map),SK};
+  return{norm,safetyCheck,planDanger,blockInfo,ruleAnalysis,nlp,analysisBlock,analyze,score,topMatches,isLearning,outreachTemplate,validateMe,validateJoin,validateLoc,needy,templatePlan,stats,cleanText,tradesFor,topPros,tradeCats:Object.keys(DATA.trade_map),SK};
 }
 /*ENGINE-END*/
 
@@ -1175,6 +1298,15 @@ function staticApi(path,d){
     return cats.size?E.blockInfo([...cats]):null};
   if(path==="api/profiles"){const ps=allProfiles();return{profiles:ps,stats:E.stats(ps),repaired:REPAIRED,ai_configured:false,provider:"",models:[],pro_count:PROS.length}}
   if(path==="api/analyze"){if(!LANGS.includes(d.lang))throw new Error("lang");return E.analyze(d.text,d.lang)}
+  if(path==="api/outreach"){
+    const person=allProfiles().find(x=>x.id===d.person_id);if(!person)throw new Error("person");
+    if(!LANGS.includes(d.lang))throw new Error("lang");
+    const offers=Array.isArray(d.offers)?d.offers.filter(x=>E.SK.includes(x)&&x!=="electrical"):[];
+    const nm=E.cleanText(d.name,30)||(d.lang==="en"?"A neighbour":"एक पड़ोसी");
+    return{message:E.outreachTemplate(nm,person,offers,d.lang),source:"rules",note:"static",model:"",provider:"",
+      person:{name:d.lang==="hi"?(person.name_hi||person.name):person.name,phone:person.phone||"",
+        city:(person.loc&&person.loc.city)||"",needs:person.needs||[]}};
+  }
   if(path==="api/repaired"){REPAIRED++;return{repaired:REPAIRED}}
   if(path==="api/pros"){const c=d.categories;if(!Array.isArray(c)||!c.length||c.length>12||c.some(x=>!E.tradeCats.includes(x)))throw new Error("categories");
     const me=E.validateMe(d.me);return{trades:E.tradesFor(c),pros:E.topPros(c,me,PROS)}}
@@ -1202,7 +1334,7 @@ async function enableStatic(){
 /* ---------- wire up ---------- */
 $("btn-en").onclick=()=>setLang("en");$("btn-hi").onclick=()=>setLang("hi");
 $("btn-back").onclick=()=>go(-1);$("btn-next").onclick=next;
-$("btn-skip").onclick=()=>{if(curStep()==="photo")S.photo=null;go(1)};
+$("btn-skip").onclick=()=>{const c=curStep();if(c==="photo")S.photo=null;if(c==="phone")S.phone="";go(1)};
 $("btn-skills").onclick=openSkills;$("btn-skills-back").onclick=closeSkills;
 window.addEventListener("hashchange",onHash);
 showMode("wizard");renderAll();onHash();loadProfiles();
