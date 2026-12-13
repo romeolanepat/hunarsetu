@@ -2,9 +2,8 @@
 cd /d "%~dp0"
 if not exist .env (
   copy .env.example .env >nul
-  echo Created .env - open it in Notepad and paste your key after OPENROUTER_API_KEY=
-  echo Using Gemini instead? Paste it after GEMINI_API_KEY= on the line further down.
-  echo Without a key the app still works, but with keyword rules, labelled not AI.
+  echo Created .env - open it in Notepad and paste your key after GEMINI_API_KEY=
+  echo Or paste an OpenRouter key after OPENROUTER_API_KEY=
 )
 set "PY="
 where py >nul 2>nul && set "PY=py -3"
@@ -14,6 +13,6 @@ if not defined PY (
   pause
   exit /b 1
 )
-REM server.py opens the browser itself, only after it is listening.
+echo Starting HunarSetu server...
 %PY% server.py --open
 if errorlevel 1 pause

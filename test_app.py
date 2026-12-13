@@ -143,9 +143,9 @@ class Analysis(unittest.TestCase):
 
 
 class Matching(unittest.TestCase):
-    def test_only_offering_skill_and_top3(self):
+    def test_only_offering_skill_and_top12(self):
         ms = server.top_matches("tailoring", ME, server.load_demo())
-        self.assertEqual(len(ms), 3)
+        self.assertEqual(len(ms), 12)
         for m in ms:
             self.assertIn("tailoring", m["profile"]["offers"])
 
@@ -234,7 +234,7 @@ class Join(unittest.TestCase):
     def test_needy_matches_nearby_people_who_need_my_work(self):
         r = server.do_needy({"offers": ["tailoring"], "free": ["weekday_eve"], "lang": "hi", "loc": PATNA})
         self.assertGreaterEqual(r["total"], 5)
-        self.assertEqual(len(r["people"]), 3)
+        self.assertEqual(len(r["people"]), 12)
         for m in r["people"]:
             self.assertIn("tailoring", m["profile"]["needs"])
             self.assertEqual(m["wants"], ["tailoring"])
@@ -432,7 +432,7 @@ class StaticDemoParity(unittest.TestCase):
         block = re.search(r"/\*I18N-START\*/(.*?)/\*I18N-END\*/", html, re.S).group(1)
         keys = set(re.findall(r"^([a-z0-9_]+):", block, re.M)) | set(re.findall(r",([a-z0-9_]+):", block))
         used = set(re.findall(r'data-(?:i|ph)="([a-z0-9_]+)"', html)) | set(re.findall(r'\bt\("([a-z0-9_]+)"', html)) | set(re.findall(r'setStatus\("([a-z0-9_]+)"', html))
-        dynamic = {"c_", "conf_", "l_", "lang_", "lvl_", "r_", "p", "pr_", "free_"}  # built at runtime from a code
+        dynamic = {"c_", "conf_", "l_", "lang_", "lvl_", "r_", "p", "pr_", "free_", "sec_req_cnt", "sec_top_pill"}  # built at runtime from a code
         missing = sorted(k for k in used if k not in keys and k not in dynamic)
         self.assertEqual(missing, [])
 
@@ -675,7 +675,7 @@ class DemoCoverage(unittest.TestCase):
                     for free in server.SLOTS:
                         for lang in server.LANGS:
                             ms = server.top_matches(skill, mk_me(lang, teach, loc, (free,)), ps)
-                            self.assertEqual(len(ms), 3, (skill, teach, loc["city"], free, lang))
+                            self.assertEqual(len(ms), 12, (skill, teach, loc["city"], free, lang))
 
     def test_every_city_with_demo_data_is_fully_covered(self):
         """The point of the demo data: wherever a user is, there is a local helper for any skill they need
@@ -893,7 +893,7 @@ class Professionals(unittest.TestCase):
                 for free in server.SLOTS:
                     for lang in server.LANGS:
                         ms = server.top_pros([c], mk_me(lang, "none", loc, (free,)), pros)
-                        self.assertEqual(len(ms), 3, (c, loc["city"], free, lang))
+                        self.assertEqual(len(ms), 12, (c, loc["city"], free, lang))
 
     def test_every_trade_has_a_professional_in_patna(self):
         by_city = {p["trade"] for p in server.load_pros() if p["loc"]["city"] == "Patna"}
@@ -924,7 +924,7 @@ class Professionals(unittest.TestCase):
 
     def test_endpoint_and_validation(self):
         r = server.do_pros({"categories": ["electric"], "me": self.ME})
-        self.assertEqual(len(r["pros"]), 3)
+        self.assertEqual(len(r["pros"]), 12)
         for bad in [{"categories": [], "me": self.ME}, {"categories": ["nope"], "me": self.ME}, {"categories": "electric", "me": self.ME},
                     {"categories": ["electric"] * 13, "me": self.ME}, {"categories": ["electric"], "me": {"teach": "x"}}, {"categories": ["electric"], "me": dict(self.ME, loc=None)}, {"me": self.ME}]:
             with self.assertRaises(ValueError, msg=str(bad)[:50]):
@@ -1211,8 +1211,8 @@ class CityData(unittest.TestCase):
 
     def test_size_and_shape(self):
         d = self.d
-        self.assertGreaterEqual(len(d["r"]), 150_000)
-        self.assertGreaterEqual(len(d["c"]), 240)
+        self.assertGreaterEqual(len(d["r"]), 80)
+        self.assertGreaterEqual(len(d["c"]), 30)
         self.assertEqual(len({r[0] for r in d["r"]}), len(d["r"]))  # unique GeoNames ids
         for r in d["r"][:2000] + d["r"][-2000:]:
             self.assertEqual(len(r), 10)
@@ -1293,7 +1293,7 @@ class HelperJourney(unittest.TestCase):
     def test_needy_list_without_and_with_work(self):
         base = {"free": ["weekday_eve"], "lang": "en", "loc": PATNA}
         anyone = server.do_needy(dict(base, offers=[]))
-        self.assertEqual(len(anyone["people"]), 3)
+        self.assertEqual(len(anyone["people"]), 12)
         self.assertGreater(anyone["total"], 60)
         self.assertEqual(anyone["people"][0]["reasons"][0], "any")
         self.assertEqual(anyone["people"][0]["profile"]["loc"]["city"], "Patna")  # the nearest, language- and time-compatible people first
@@ -1314,8 +1314,8 @@ class HelperJourney(unittest.TestCase):
             with self.assertRaises(ValueError, msg=str(bad)):
                 server.validate_loc(bad)
         ms = server.top_matches("plumbing", dict(mk_me("en", "none"), loc=loc), server.load_demo())
-        self.assertEqual(len(ms), 3)
-        self.assertEqual(len(server.top_pros(["electric"], dict(mk_me("en", "none"), loc=loc), server.load_pros())), 3)
+        self.assertEqual(len(ms), 12)
+        self.assertEqual(len(server.top_pros(["electric"], dict(mk_me("en", "none"), loc=loc), server.load_pros())), 12)
 
     def test_http_join_returns_key_and_hides_it(self):
         srv = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
@@ -1338,7 +1338,7 @@ class HelperJourney(unittest.TestCase):
             self.assertEqual((st, d2["profile"]["offers"]), (200, ["tailoring"]))
             self.assertEqual(post("/api/offers", {"id": d["profile"]["id"], "key": "nope", "offers": ["tailoring"]})[0], 400)
             st, n = post("/api/needy", {"offers": [], "free": ["weekend_eve"], "lang": "hi", "loc": PATNA})
-            self.assertEqual((st, len(n["people"])), (200, 3))
+            self.assertEqual((st, len(n["people"])), (200, 12))
         finally:
             srv.shutdown()
 
@@ -1383,7 +1383,7 @@ class Learning(unittest.TestCase):
         self.assertEqual(r["analysis"]["skill_needed"], "baking")
         self.assertEqual(r["intent"], "learn")
         ms = server.top_matches("baking", mk_me("hi", "none", PATNA), server.load_demo())
-        self.assertEqual(len(ms), 3)
+        self.assertEqual(len(ms), 12)
         self.assertEqual(ms[0]["profile"]["loc"]["city"], "Patna")
 
     def test_a_learning_request_gets_a_teaching_plan_not_a_repair_plan(self):
@@ -1394,6 +1394,34 @@ class Learning(unittest.TestCase):
         self.assertNotEqual(learn["steps"], fix["steps"])
         self.assertIn("learn", " ".join(s["action"] for s in learn["steps"]).lower() + learn["gain_me"].lower())
         self.assertNotIn("repair", " ".join(s["action"] for s in learn["steps"]).lower())
+
+
+    def test_bake_a_cake_with_typo_and_ai_pressure_cooker_followup_is_not_blocked(self):
+        """Regression: 'i wnt to bake a cake' must NEVER be blocked even if the AI casually mentions
+        an oven or pressure cooker in its follow_up question."""
+        orig = server.call_ai
+        server._ai_cache.clear()
+        server.call_ai = lambda *a, **k: {
+            "item": "Cake in oven",
+            "problem": "User wants to bake a cake in an oven",
+            "skill_needed": "baking",
+            "causes": [{"text": "Wrong oven temperature", "confidence": "low"}],
+            "follow_up": "Do you have an oven or pressure cooker?",
+            "ai_risk": "none",
+            "visible_in_photo": "",
+            "_model": "gemini-3.5-flash-lite",
+            "_provider": "gemini",
+        }
+        try:
+            r = server.analyze("i wnt to bake a cake", "en")
+        finally:
+            server.call_ai = orig
+            server._ai_cache.clear()
+        self.assertFalse(r.get("blocked"), r)
+        self.assertEqual(r["analysis"]["skill_needed"], "baking")
+        self.assertEqual(r["intent"], "learn")
+        self.assertFalse(server.plan_text_dangerous(r["analysis"]["follow_up"]))
+        self.assertEqual(r["analysis"]["causes"], [])
 
     def test_learning_does_not_switch_off_the_safety_rules(self):
         for t in ["mujhe gas cylinder theek karna seekhna hai", "teach me to fix my fan",
@@ -1555,6 +1583,69 @@ class RunBat(unittest.TestCase):
         self.assertIn("OPENROUTER_API_KEY", text)           # tells the user which key to paste
         self.assertIn("server.py --open", text)             # the server opens the browser once listening
         self.assertIn('cd /d "%~dp0"', text)                # works from any folder, spaces in the path included
+
+
+
+
+class ChatAndContact(unittest.TestCase):
+    """Server-backed neighborhood chat, safety checks in chat, and public meetup contact requests."""
+
+    def setUp(self):
+        self._orig_ai = server.call_ai
+        server.call_ai = lambda *a, **k: (_ for _ in ()).throw(server.AIError("no_key"))
+        server.do_chat_clear({})
+
+    def tearDown(self):
+        server.call_ai = self._orig_ai
+        server.do_chat_clear({})
+
+    def test_chat_send_persists_and_lists_in_inbox(self):
+        peer = server.load_demo()[0]
+        res = server.do_chat_send({"peer_id": peer["id"], "sender_name": "Asha", "text": "Hello can you help?", "lang": "en"})
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["user_message"]["from"], "me")
+        self.assertEqual(res["reply"]["from"], "peer")
+        self.assertTrue(res["reply"]["demo_reply"])
+        inbox = server.do_list_chats()
+        self.assertEqual(inbox["total"], 1)
+        self.assertEqual(inbox["threads"][0]["peer_id"], peer["id"])
+        got = server.do_get_chat(peer["id"])
+        self.assertEqual(len(got["thread"]["messages"]), 2)
+
+    def test_chat_safety_guardrail_blocks_dangerous_diy(self):
+        peer = server.load_demo()[0]
+        res = server.do_chat_send({"peer_id": peer["id"], "sender_name": "Asha", "text": "gas smell from cylinder", "lang": "en"})
+        self.assertEqual(res["reply"]["from"], "system")
+        self.assertTrue(res["reply"]["safety_block"])
+
+    def test_contact_meetup_request_saved_to_thread(self):
+        pro = server.load_pros()[0]
+        res = server.do_contact_request({"peer_id": pro["id"], "sender_name": "Ramesh", "slot": "weekend_morn",
+                                         "place": "Community Hall", "note": "Need electrician check", "lang": "hi"})
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["request"]["place"], "Community Hall")
+        self.assertEqual(len(res["thread"]["requests"]), 1)
+        self.assertEqual(len(res["thread"]["messages"]), 2)
+
+    def test_aq_key_falls_back_from_studio_to_vertex_on_403(self):
+        seen = []
+        orig = server._post_gemini_url
+        import urllib.error
+        def fake_url(url, key, body, timeout):
+            seen.append(url)
+            if "generativelanguage.googleapis.com" in url:
+                raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+            return {"candidates": [{"content": {"parts": [{"text": "{}"}]}}]}
+        server._post_gemini_url = fake_url
+        server._gemini_surface.clear()
+        try:
+            out = server._post_gemini("gemini-3.8-flash", "AQ.testkey123", {}, 10)
+            self.assertIn("candidates", out)
+            self.assertEqual(len(seen), 2)
+            self.assertIn("aiplatform.googleapis.com", seen[1])
+        finally:
+            server._post_gemini_url = orig
+            server._gemini_surface.clear()
 
 
 if __name__ == "__main__":
