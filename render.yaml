@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: hunarsetu
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_FALLBACK_MODELS
+        value: gemini-3.1-flash-lite,gemini-4-hydrogen,gemini-3.8-flash
+      - key: RATE_LIMIT_PER_MIN
+        value: "20"
+      - key: GEMINI_API_KEY
+        sync: false

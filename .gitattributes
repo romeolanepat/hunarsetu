@@ -1,2 +1,2 @@
-# Keep the Windows launcher as CRLF; cmd.exe mis-parses LF-only batch files.
+# Keep Windows launcher as CRLF
 run.bat text eol=crlf

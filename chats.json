@@ -1,0 +1,98 @@
+{
+  "threads": {
+    "d254": {
+      "peer_id": "d254",
+      "kind": "peer",
+      "name": "Pooja Mishra (demo)",
+      "name_hi": "पूजा मिश्रा (डेमो)",
+      "city": "Patna",
+      "city_hi": "पटना",
+      "phone": "+91 00000 10254",
+      "contact": "pooja.mishra.0254@demo.invalid",
+      "trade": "",
+      "offers": [
+        "tailoring",
+        "carpentry",
+        "cycle repair"
+      ],
+      "messages": [
+        {
+          "id": "ma27fe681",
+          "from": "me",
+          "sender": "waertguipo[",
+          "text": "Hello! Can you help me with this?",
+          "ts": 1797089871
+        },
+        {
+          "id": "m8ee2e412",
+          "from": "peer",
+          "sender": "Pooja Mishra (demo)",
+          "text": "Hello! I would be happy to help you fix your bicycle chain. Let's meet at the community park this Saturday morning, as my help is completely free. Please bring the bike along, and we can take a look together.",
+          "ts": 1797089872,
+          "source": "ai",
+          "model": "gemini-3.1-flash-lite",
+          "provider": "gemini",
+          "demo_reply": true
+        },
+        {
+          "id": "m5fe582cd",
+          "from": "me",
+          "sender": "waertguipo[",
+          "text": "jai hind",
+          "ts": 1797089878
+        },
+        {
+          "id": "mad2b16a5",
+          "from": "peer",
+          "sender": "Pooja Mishra (demo)",
+          "text": "Jai Hind! I would be happy to help you fix your bicycle chain. Let's meet at the community hall this weekend when we are both free. Please remember that my help is completely free of charge.",
+          "ts": 1797089879,
+          "source": "ai",
+          "model": "gemini-3.1-flash-lite",
+          "provider": "gemini",
+          "demo_reply": true
+        }
+      ],
+      "requests": [],
+      "updated_at": 1797089879
+    },
+    "d069": {
+      "peer_id": "d069",
+      "kind": "peer",
+      "name": "Sarita Das (demo)",
+      "name_hi": "सरिता दास (डेमो)",
+      "city": "Bengaluru",
+      "city_hi": "बेंगलुरु",
+      "phone": "+91 00000 10069",
+      "contact": "sarita.das.0069@demo.invalid",
+      "trade": "",
+      "offers": [
+        "plumbing",
+        "cooking",
+        "baking"
+      ],
+      "messages": [
+        {
+          "id": "m68f06b1b",
+          "from": "me",
+          "sender": "esdtfhjiok",
+          "text": "Can we meet at a public place this weekend?",
+          "ts": 1797161369
+        },
+        {
+          "id": "m918777a2",
+          "from": "peer",
+          "sender": "Sarita Das (demo)",
+          "text": "Hello! I would be happy to show you how to make sea salt spray. Let's meet this weekend at the community hall, as my help is completely free. Please let me know what time works best for you.",
+          "ts": 1797161370,
+          "source": "ai",
+          "model": "gemini-3.1-flash-lite",
+          "provider": "gemini",
+          "demo_reply": true
+        }
+      ],
+      "requests": [],
+      "updated_at": 1797161370
+    }
+  }
+}
